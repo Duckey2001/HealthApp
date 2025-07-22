@@ -96,12 +96,12 @@ export default function AIChat() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const generateAIResponse = (userMessage: string): Message => {
+  const generateAIResponse = async (userMessage: string): Promise<Message> => {
     const lowerMessage = userMessage.toLowerCase();
-    
-    // Check for emergency keywords
+
+    // Check for emergency keywords first
     const isEmergency = emergencyKeywords.some(keyword => lowerMessage.includes(keyword));
-    
+
     if (isEmergency) {
       return {
         id: Date.now().toString(),
@@ -112,6 +112,75 @@ export default function AIChat() {
         suggestions: ["Find nearest emergency room", "Call emergency services", "First aid guidance"]
       };
     }
+
+    // Use OpenAI API if available
+    if (openai && isAIEnabled) {
+      try {
+        const completion = await openai.chat.completions.create({
+          model: "gpt-3.5-turbo",
+          messages: [
+            {
+              role: "system",
+              content: `You are a helpful AI health assistant for HealthConnect+, a healthcare platform in Lesotho.
+                       Provide helpful, accurate health information while always emphasizing that you are not a replacement for professional medical advice.
+                       Keep responses concise and practical. Always remind users to consult healthcare professionals for serious concerns.
+                       If asked about emergencies, direct them to emergency services immediately.
+                       Focus on general health education, basic first aid, and when to seek medical care.
+                       Be culturally sensitive to Lesotho and Southern African context.`
+            },
+            {
+              role: "user",
+              content: userMessage
+            }
+          ],
+          max_tokens: 300,
+          temperature: 0.7,
+        });
+
+        const aiResponse = completion.choices[0]?.message?.content;
+
+        if (aiResponse) {
+          // Generate contextual suggestions based on the response
+          const suggestions = generateSuggestions(userMessage);
+
+          return {
+            id: Date.now().toString(),
+            text: aiResponse,
+            sender: "ai",
+            timestamp: new Date(),
+            type: "text",
+            suggestions: suggestions
+          };
+        }
+      } catch (error) {
+        console.error('OpenAI API Error:', error);
+        setApiError('AI service temporarily unavailable. Using fallback responses.');
+        // Fall through to fallback logic
+      }
+    }
+
+    // Fallback responses when API is not available
+    return generateFallbackResponse(userMessage);
+  };
+
+  const generateSuggestions = (userMessage: string): string[] => {
+    const lowerMessage = userMessage.toLowerCase();
+
+    if (lowerMessage.includes("pain") || lowerMessage.includes("hurt")) {
+      return ["Pain management tips", "Find pain clinic", "When to see doctor"];
+    }
+    if (lowerMessage.includes("cold") || lowerMessage.includes("cough")) {
+      return ["Cold remedies", "Symptom tracker", "Find pharmacy"];
+    }
+    if (lowerMessage.includes("medicine") || lowerMessage.includes("medication")) {
+      return ["Medication info", "Drug interactions", "Find pharmacy"];
+    }
+
+    return ["Find healthcare", "Book appointment", "Health tips", "Emergency help"];
+  };
+
+  const generateFallbackResponse = (userMessage: string): Message => {
+    const lowerMessage = userMessage.toLowerCase();
 
     // Generate contextual responses
     let response = "";
