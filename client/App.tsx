@@ -12,6 +12,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Placeholder from "./pages/Placeholder";
 import FindHealthcare from "./pages/FindHealthcare";
+import AIChat from "./pages/AIChat";
+import VideoCall from "./pages/VideoCall";
 
 const queryClient = new QueryClient();
 
