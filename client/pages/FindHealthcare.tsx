@@ -14,6 +14,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   MapPin,
   Search,
   Filter,
@@ -32,10 +39,48 @@ import {
   Activity,
   BookOpen,
   ChevronDown,
-  X
+  X,
+  Car,
+  Bike,
+  Footprints,
+  Shield,
+  AlertCircle,
+  CheckCircle2,
+  MessageSquare,
+  Video,
+  Eye
 } from "lucide-react";
 
-const mockProviders = [
+interface Provider {
+  id: number;
+  name: string;
+  type: string;
+  distance: string;
+  rating: number;
+  reviews: number;
+  services: string[];
+  openHours: string;
+  phone: string;
+  address: string;
+  status: 'Open' | 'Closed' | 'Busy' | 'Emergency Only';
+  icon: any;
+  coordinates: { x: number; y: number };
+  waitTime: string;
+  specialties?: string[];
+  verified: boolean;
+  isEmergency: boolean;
+  is24x7: boolean;
+  covidTesting: boolean;
+  travelTimes: {
+    walking: string;
+    cycling: string;
+    driving: string;
+  };
+  priceRange: '$' | '$$' | '$$$';
+  lastUpdated: string;
+}
+
+const mockProviders: Provider[] = [
   {
     id: 1,
     name: "Queen 'Mamohato Memorial Hospital",
@@ -52,7 +97,17 @@ const mockProviders = [
     coordinates: { x: 45, y: 35 },
     waitTime: "15 mins",
     specialties: ["Trauma", "Heart Surgery"],
-    verified: true
+    verified: true,
+    isEmergency: true,
+    is24x7: true,
+    covidTesting: true,
+    travelTimes: {
+      walking: "28 min",
+      cycling: "12 min", 
+      driving: "8 min"
+    },
+    priceRange: "$$$",
+    lastUpdated: "2 min ago"
   },
   {
     id: 2,
@@ -70,7 +125,17 @@ const mockProviders = [
     coordinates: { x: 65, y: 25 },
     waitTime: "25 mins",
     specialties: ["Maternity", "General Medicine"],
-    verified: true
+    verified: true,
+    isEmergency: true,
+    is24x7: true,
+    covidTesting: false,
+    travelTimes: {
+      walking: "45 min",
+      cycling: "18 min",
+      driving: "12 min"
+    },
+    priceRange: "$$",
+    lastUpdated: "5 min ago"
   },
   {
     id: 3,
@@ -88,7 +153,17 @@ const mockProviders = [
     coordinates: { x: 35, y: 55 },
     waitTime: "10 mins",
     specialties: ["Family Care"],
-    verified: true
+    verified: true,
+    isEmergency: false,
+    is24x7: false,
+    covidTesting: true,
+    travelTimes: {
+      walking: "22 min",
+      cycling: "8 min",
+      driving: "6 min"
+    },
+    priceRange: "$",
+    lastUpdated: "1 min ago"
   },
   {
     id: 4,
@@ -106,7 +181,17 @@ const mockProviders = [
     coordinates: { x: 55, y: 45 },
     waitTime: "5 mins",
     specialties: ["Pharmacy", "Home Delivery"],
-    verified: true
+    verified: true,
+    isEmergency: false,
+    is24x7: false,
+    covidTesting: false,
+    travelTimes: {
+      walking: "11 min",
+      cycling: "4 min",
+      driving: "3 min"
+    },
+    priceRange: "$",
+    lastUpdated: "30 sec ago"
   },
   {
     id: 5,
@@ -119,12 +204,22 @@ const mockProviders = [
     openHours: "9:00 AM - 6:00 PM",
     phone: "+266 2234 9876",
     address: "Old Europa, Maseru",
-    status: "Open",
+    status: "Busy",
     icon: Stethoscope,
     coordinates: { x: 25, y: 65 },
-    waitTime: "20 mins",
+    waitTime: "45 mins",
     specialties: ["General Practice", "Preventive Care"],
-    verified: true
+    verified: true,
+    isEmergency: false,
+    is24x7: false,
+    covidTesting: true,
+    travelTimes: {
+      walking: "38 min",
+      cycling: "15 min",
+      driving: "10 min"
+    },
+    priceRange: "$$",
+    lastUpdated: "3 min ago"
   },
   {
     id: 6,
@@ -137,12 +232,22 @@ const mockProviders = [
     openHours: "8:00 AM - 6:00 PM",
     phone: "+266 2234 5555",
     address: "Motebang, Maseru",
-    status: "Busy",
+    status: "Open",
     icon: Heart,
     coordinates: { x: 75, y: 55 },
-    waitTime: "45 mins",
+    waitTime: "20 mins",
     specialties: ["Dental", "Eye Care"],
-    verified: false
+    verified: false,
+    isEmergency: false,
+    is24x7: false,
+    covidTesting: false,
+    travelTimes: {
+      walking: "32 min",
+      cycling: "13 min",
+      driving: "8 min"
+    },
+    priceRange: "$",
+    lastUpdated: "8 min ago"
   }
 ];
 
@@ -166,20 +271,24 @@ const sortOptions = [
 
 export default function FindHealthcare() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState(searchQuery);
   const [selectedDistrict, setSelectedDistrict] = useState("All Districts");
   const [selectedService, setSelectedService] = useState("All Services");
   const [sortBy, setSortBy] = useState("distance");
   const [viewMode, setViewMode] = useState<"list" | "map">("list");
-  const [selectedProvider, setSelectedProvider] = useState<any>(null);
+  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
+  const [providerToBook, setProviderToBook] = useState<Provider | null>(null);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [onlyVerified, setOnlyVerified] = useState(false);
   const [onlyOpen, setOnlyOpen] = useState(false);
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
-  const [providerToBook, setProviderToBook] = useState<any>(null);
+  const [only24x7, setOnly24x7] = useState(false);
+  const [onlyEmergency, setOnlyEmergency] = useState(false);
+  const [onlyCovidTesting, setOnlyCovidTesting] = useState(false);
+  const [maxDistance, setMaxDistance] = useState("10");
+  const [travelMode, setTravelMode] = useState<"walking" | "cycling" | "driving">("driving");
 
   // Real-time search with debouncing
-  const [debouncedSearch, setDebouncedSearch] = useState(searchQuery);
-  
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(searchQuery);
@@ -205,8 +314,13 @@ export default function FindHealthcare() {
       
       const matchesVerified = !onlyVerified || provider.verified;
       const matchesOpen = !onlyOpen || provider.status === "Open";
+      const matches24x7 = !only24x7 || provider.is24x7;
+      const matchesEmergency = !onlyEmergency || provider.isEmergency;
+      const matchesCovidTesting = !onlyCovidTesting || provider.covidTesting;
+      const matchesDistance = parseFloat(provider.distance) <= parseFloat(maxDistance);
       
-      return matchesSearch && matchesDistrict && matchesService && matchesVerified && matchesOpen;
+      return matchesSearch && matchesDistrict && matchesService && matchesVerified && 
+             matchesOpen && matches24x7 && matchesEmergency && matchesCovidTesting && matchesDistance;
     });
 
     // Sort providers
@@ -225,7 +339,7 @@ export default function FindHealthcare() {
     });
 
     return filtered;
-  }, [debouncedSearch, selectedDistrict, selectedService, sortBy, onlyVerified, onlyOpen]);
+  }, [debouncedSearch, selectedDistrict, selectedService, sortBy, onlyVerified, onlyOpen, only24x7, onlyEmergency, onlyCovidTesting, maxDistance]);
 
   const clearFilters = () => {
     setSearchQuery("");
@@ -234,14 +348,28 @@ export default function FindHealthcare() {
     setSortBy("distance");
     setOnlyVerified(false);
     setOnlyOpen(false);
+    setOnly24x7(false);
+    setOnlyEmergency(false);
+    setOnlyCovidTesting(false);
+    setMaxDistance("10");
   };
 
-  const hasActiveFilters = searchQuery || selectedDistrict !== "All Districts" ||
-                          selectedService !== "All Services" || onlyVerified || onlyOpen;
+  const hasActiveFilters = searchQuery || selectedDistrict !== "All Districts" || 
+                          selectedService !== "All Services" || onlyVerified || onlyOpen ||
+                          only24x7 || onlyEmergency || onlyCovidTesting || maxDistance !== "10";
 
-  const handleBookAppointment = (provider: any) => {
+  const handleBookAppointment = (provider: Provider) => {
     setProviderToBook(provider);
     setBookingModalOpen(true);
+  };
+
+  const getTravelIcon = (mode: string) => {
+    switch (mode) {
+      case 'walking': return Footprints;
+      case 'cycling': return Bike;
+      case 'driving': return Car;
+      default: return Car;
+    }
   };
 
   return (
@@ -254,18 +382,18 @@ export default function FindHealthcare() {
               <MapPin className="w-6 h-6 text-white" />
             </div>
             <h1 className="text-3xl lg:text-4xl font-bold text-health-text">
-              Find Healthcare Near You
+              Live Healthcare Map
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Discover quality healthcare providers across Lesotho with real-time locations, 
-            services, and availability.
+            Discover healthcare providers near you with real-time availability, 
+            wait times, and instant booking capabilities.
           </p>
           
-          {/* Quick Stats */}
+          {/* Real-time Stats */}
           <div className="flex items-center justify-center space-x-6 mt-6 text-sm">
             <div className="flex items-center space-x-1">
-              <Activity className="w-4 h-4 text-green-500" />
+              <Activity className="w-4 h-4 text-green-500 animate-pulse" />
               <span className="text-muted-foreground">{filteredAndSortedProviders.filter(p => p.status === 'Open').length} Open Now</span>
             </div>
             <div className="flex items-center space-x-1">
@@ -273,8 +401,12 @@ export default function FindHealthcare() {
               <span className="text-muted-foreground">{filteredAndSortedProviders.filter(p => p.verified).length} Verified</span>
             </div>
             <div className="flex items-center space-x-1">
-              <Zap className="w-4 h-4 text-primary" />
-              <span className="text-muted-foreground">Real-time Updates</span>
+              <AlertCircle className="w-4 h-4 text-red-500" />
+              <span className="text-muted-foreground">{filteredAndSortedProviders.filter(p => p.isEmergency).length} Emergency</span>
+            </div>
+            <div className="flex items-center space-x-1">
+              <Zap className="w-4 h-4 text-primary animate-pulse" />
+              <span className="text-muted-foreground">Live Updates</span>
             </div>
           </div>
         </div>
@@ -337,15 +469,36 @@ export default function FindHealthcare() {
               </div>
             </div>
 
-            {/* Expandable Filters */}
-            <div className="flex items-center justify-between">
+            {/* Travel Mode Selection */}
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center space-x-4">
+                <span className="text-sm font-medium text-muted-foreground">Travel by:</span>
+                <div className="flex space-x-2">
+                  {(['walking', 'cycling', 'driving'] as const).map((mode) => {
+                    const Icon = getTravelIcon(mode);
+                    return (
+                      <Button
+                        key={mode}
+                        variant={travelMode === mode ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setTravelMode(mode)}
+                        className="flex items-center space-x-1"
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span className="capitalize">{mode}</span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <Button
                 variant="outline"
                 onClick={() => setShowFilters(!showFilters)}
                 className="flex items-center space-x-2"
               >
                 <Filter className="w-4 h-4" />
-                <span>Filters</span>
+                <span>Smart Filters</span>
                 <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
                 {hasActiveFilters && (
                   <Badge variant="secondary" className="ml-2">
@@ -353,16 +506,9 @@ export default function FindHealthcare() {
                   </Badge>
                 )}
               </Button>
-
-              {hasActiveFilters && (
-                <Button variant="ghost" onClick={clearFilters} size="sm">
-                  <X className="w-4 h-4 mr-2" />
-                  Clear All
-                </Button>
-              )}
             </div>
 
-            {/* Filter Options */}
+            {/* Expandable Smart Filters */}
             {showFilters && (
               <div className="mt-4 space-y-4 border-t pt-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -392,6 +538,22 @@ export default function FindHealthcare() {
                     </SelectContent>
                   </Select>
 
+                  <Select value={maxDistance} onValueChange={setMaxDistance}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Max Distance" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">Within 1 km</SelectItem>
+                      <SelectItem value="5">Within 5 km</SelectItem>
+                      <SelectItem value="10">Within 10 km</SelectItem>
+                      <SelectItem value="20">Within 20 km</SelectItem>
+                      <SelectItem value="50">Within 50 km</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Smart Filter Checkboxes */}
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   <div className="flex items-center space-x-2">
                     <input
                       type="checkbox"
@@ -400,7 +562,8 @@ export default function FindHealthcare() {
                       onChange={(e) => setOnlyVerified(e.target.checked)}
                       className="rounded"
                     />
-                    <label htmlFor="verified" className="text-sm font-medium">
+                    <label htmlFor="verified" className="text-sm font-medium flex items-center">
+                      <Shield className="w-4 h-4 mr-1" />
                       Verified Only
                     </label>
                   </div>
@@ -413,11 +576,63 @@ export default function FindHealthcare() {
                       onChange={(e) => setOnlyOpen(e.target.checked)}
                       className="rounded"
                     />
-                    <label htmlFor="open" className="text-sm font-medium">
+                    <label htmlFor="open" className="text-sm font-medium flex items-center">
+                      <CheckCircle2 className="w-4 h-4 mr-1" />
                       Open Now
                     </label>
                   </div>
+
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id="24x7"
+                      checked={only24x7}
+                      onChange={(e) => setOnly24x7(e.target.checked)}
+                      className="rounded"
+                    />
+                    <label htmlFor="24x7" className="text-sm font-medium flex items-center">
+                      <Clock className="w-4 h-4 mr-1" />
+                      24/7 Open
+                    </label>
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id="emergency"
+                      checked={onlyEmergency}
+                      onChange={(e) => setOnlyEmergency(e.target.checked)}
+                      className="rounded"
+                    />
+                    <label htmlFor="emergency" className="text-sm font-medium flex items-center">
+                      <AlertTriangle className="w-4 h-4 mr-1" />
+                      Emergency
+                    </label>
+                  </div>
+
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="checkbox"
+                      id="covid"
+                      checked={onlyCovidTesting}
+                      onChange={(e) => setOnlyCovidTesting(e.target.checked)}
+                      className="rounded"
+                    />
+                    <label htmlFor="covid" className="text-sm font-medium flex items-center">
+                      <Activity className="w-4 h-4 mr-1" />
+                      COVID Testing
+                    </label>
+                  </div>
                 </div>
+
+                {hasActiveFilters && (
+                  <div className="flex justify-end">
+                    <Button variant="ghost" onClick={clearFilters} size="sm">
+                      <X className="w-4 h-4 mr-2" />
+                      Clear All Filters
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
           </CardContent>
@@ -435,13 +650,15 @@ export default function FindHealthcare() {
                   </Badge>
                 )}
               </p>
-              <div className="text-sm text-muted-foreground">
-                Updated 2 min ago
+              <div className="text-sm text-muted-foreground flex items-center space-x-1">
+                <Activity className="w-3 h-3 text-green-500 animate-pulse" />
+                <span>Updated live</span>
               </div>
             </div>
 
             {filteredAndSortedProviders.map((provider, index) => {
               const Icon = provider.icon;
+              const TravelIcon = getTravelIcon(travelMode);
               const isSelected = selectedProvider?.id === provider.id;
               
               return (
@@ -470,11 +687,12 @@ export default function FindHealthcare() {
                                 <span>{provider.name}</span>
                                 {provider.verified && (
                                   <Badge variant="secondary" className="text-xs bg-green-100 text-green-700">
+                                    <Shield className="w-3 h-3 mr-1" />
                                     Verified
                                   </Badge>
                                 )}
                               </h3>
-                              <div className="flex items-center space-x-2">
+                              <div className="flex items-center space-x-2 mt-1">
                                 <Badge variant="secondary" className="text-xs">
                                   {provider.type}
                                 </Badge>
@@ -485,45 +703,58 @@ export default function FindHealthcare() {
                                       ? 'border-green-500 text-green-700 bg-green-50' 
                                       : provider.status === 'Busy'
                                       ? 'border-orange-500 text-orange-700 bg-orange-50'
+                                      : provider.status === 'Emergency Only'
+                                      ? 'border-red-500 text-red-700 bg-red-50'
                                       : 'border-red-500 text-red-700 bg-red-50'
                                   }`}
                                 >
+                                  <Activity className="w-3 h-3 mr-1" />
                                   {provider.status}
                                 </Badge>
-                                <Badge variant="outline" className="text-xs">
-                                  <Clock className="w-3 h-3 mr-1" />
-                                  {provider.waitTime}
-                                </Badge>
+                                {provider.is24x7 && (
+                                  <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700">
+                                    24/7
+                                  </Badge>
+                                )}
+                                {provider.isEmergency && (
+                                  <Badge variant="outline" className="text-xs bg-red-50 text-red-700">
+                                    <AlertTriangle className="w-3 h-3 mr-1" />
+                                    Emergency
+                                  </Badge>
+                                )}
                               </div>
                             </div>
                           </div>
                           <div className="text-right">
                             <div className="flex items-center text-primary font-semibold">
-                              <Navigation className="w-4 h-4 mr-1" />
-                              {provider.distance}
+                              <TravelIcon className="w-4 h-4 mr-1" />
+                              {provider.travelTimes[travelMode]}
                             </div>
                             <div className="flex items-center text-sm text-muted-foreground mt-1">
                               <Star className="w-4 h-4 text-yellow-500 fill-current mr-1" />
                               {provider.rating} ({provider.reviews})
                             </div>
+                            <div className="text-xs text-muted-foreground mt-1">
+                              {provider.distance} away
+                            </div>
                           </div>
                         </div>
 
-                        {/* Contact Info */}
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3 text-sm text-muted-foreground">
-                          <div className="flex items-center">
-                            <MapPin className="w-4 h-4 mr-1" />
-                            {provider.address}
-                          </div>
-                          <Separator orientation="vertical" className="hidden sm:block h-4" />
-                          <div className="flex items-center">
+                        {/* Real-time Info */}
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 mb-3 text-sm">
+                          <div className="flex items-center text-muted-foreground">
                             <Clock className="w-4 h-4 mr-1" />
-                            {provider.openHours}
+                            Wait: {provider.waitTime}
                           </div>
                           <Separator orientation="vertical" className="hidden sm:block h-4" />
-                          <div className="flex items-center">
+                          <div className="flex items-center text-muted-foreground">
                             <Phone className="w-4 h-4 mr-1" />
                             {provider.phone}
+                          </div>
+                          <Separator orientation="vertical" className="hidden sm:block h-4" />
+                          <div className="flex items-center text-muted-foreground">
+                            <MapPin className="w-4 h-4 mr-1" />
+                            {provider.address}
                           </div>
                         </div>
 
@@ -544,36 +775,52 @@ export default function FindHealthcare() {
                           </div>
                         </div>
 
-                        {/* Specialties */}
-                        {provider.specialties && (
-                          <div className="mb-4">
-                            <p className="text-sm font-medium text-health-text mb-2">Specialties:</p>
-                            <div className="flex flex-wrap gap-1">
-                              {provider.specialties.map((specialty, specIndex) => (
-                                <Badge key={specIndex} className="text-xs bg-primary/10 text-primary">
-                                  {specialty}
-                                </Badge>
-                              ))}
-                            </div>
+                        {/* Specialties & Features */}
+                        <div className="mb-4">
+                          <div className="flex flex-wrap gap-1">
+                            {provider.specialties?.map((specialty, specIndex) => (
+                              <Badge key={specIndex} className="text-xs bg-primary/10 text-primary">
+                                {specialty}
+                              </Badge>
+                            ))}
+                            {provider.covidTesting && (
+                              <Badge className="text-xs bg-blue-100 text-blue-700">
+                                <Activity className="w-3 h-3 mr-1" />
+                                COVID Testing
+                              </Badge>
+                            )}
                           </div>
-                        )}
+                        </div>
+
+                        {/* Real-time Update */}
+                        <div className="text-xs text-muted-foreground mb-3">
+                          <Activity className="w-3 h-3 inline mr-1 text-green-500" />
+                          Updated {provider.lastUpdated}
+                        </div>
 
                         {/* Actions */}
                         <div className="flex flex-col sm:flex-row gap-2">
-                          <Button
+                          <Button 
                             className="flex-1 bg-gradient-to-r from-primary to-secondary"
-                            onClick={() => handleBookAppointment(provider)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleBookAppointment(provider);
+                            }}
                           >
                             <Calendar className="w-4 h-4 mr-2" />
-                            Book Appointment
+                            Book Now
                           </Button>
                           <Button variant="outline" className="flex-1">
                             <Phone className="w-4 h-4 mr-2" />
-                            Call Now
+                            Call
                           </Button>
                           <Button variant="outline">
                             <Navigation className="w-4 h-4 mr-2" />
                             Directions
+                          </Button>
+                          <Button variant="outline">
+                            <Eye className="w-4 h-4 mr-2" />
+                            Profile
                           </Button>
                         </div>
                       </div>
@@ -601,7 +848,7 @@ export default function FindHealthcare() {
             )}
           </div>
 
-          {/* Interactive Map */}
+          {/* Enhanced Interactive Map */}
           <div className={`${viewMode === "map" ? "lg:col-span-2" : "lg:col-span-1"}`}>
             <div className="sticky top-24">
               <InteractiveMap 
