@@ -71,10 +71,14 @@ export default function AIChat() {
     : null;
 
   useEffect(() => {
-    // Welcome message
+    // Welcome message with API status
+    const welcomeText = openai && isAIEnabled
+      ? "Hello! I'm your advanced AI Health Assistant powered by ChatGPT. I can provide detailed health guidance, symptom analysis, and personalized recommendations. How can I help you today?"
+      : "Hello! I'm your AI Health Assistant. I can help you with basic health questions, symptoms guidance, and first aid information. For enhanced AI capabilities, configure the OpenAI API key. How can I assist you today?";
+
     const welcomeMessage: Message = {
       id: "welcome",
-      text: "Hello! I'm your AI Health Assistant. I can help you with basic health questions, symptoms guidance, and first aid information. How can I assist you today?",
+      text: welcomeText,
       sender: "ai",
       timestamp: new Date(),
       type: "suggestions",
@@ -86,7 +90,7 @@ export default function AIChat() {
       ]
     };
     setMessages([welcomeMessage]);
-  }, []);
+  }, [openai, isAIEnabled]);
 
   useEffect(() => {
     scrollToBottom();
