@@ -57,6 +57,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        health: {
+          primary: "hsl(var(--health-primary))",
+          secondary: "hsl(var(--health-secondary))",
+          accent: "hsl(var(--health-accent))",
+          "bg-light": "hsl(var(--health-bg-light))",
+          text: "hsl(var(--health-text))",
+          border: "hsl(var(--health-border))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
