@@ -187,6 +187,43 @@ export default function Emergency() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-orange-50">
+      {/* Emergency Page Header */}
+      <PageHeader
+        title="Emergency Services"
+        subtitle="Quick access to emergency contacts and assistance"
+        showBackButton={true}
+        backTo="/app"
+        backLabel="Dashboard"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/app" },
+          { label: "Emergency", active: true }
+        ]}
+        actions={
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="text-red-600 border-red-200 hover:bg-red-50"
+              onClick={() => window.location.href = 'tel:911'}
+            >
+              <Phone className="w-4 h-4 mr-2" />
+              Call 911
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={requestLocation}
+              disabled={isLocationLoading}
+            >
+              <MapPin className="w-4 h-4 mr-2" />
+              {isLocationLoading ? "Locating..." : "My Location"}
+            </Button>
+          </div>
+        }
+        variant="solid"
+        className="border-b border-red-100"
+      />
+
       <div className="container mx-auto px-4 py-8">
         {/* Emergency Header */}
         <div className="text-center mb-8">
