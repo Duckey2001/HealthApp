@@ -30,8 +30,8 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/find" element={<FindHealthcare />} />
               <Route path="/book" element={<Placeholder />} />
-              <Route path="/chat" element={<Placeholder />} />
-              <Route path="/video" element={<Placeholder />} />
+              <Route path="/chat" element={<AIChat />} />
+              <Route path="/video" element={<VideoCall />} />
               <Route path="/login" element={<Placeholder />} />
               <Route path="/register" element={<Placeholder />} />
               <Route path="/provider-register" element={<Placeholder />} />
