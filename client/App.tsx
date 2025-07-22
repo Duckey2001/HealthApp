@@ -30,13 +30,23 @@ const App = () => (
             <Route path="/register" element={<Register />} />
             
             {/* Protected App Routes */}
-            <Route 
-              path="/app/*" 
+            <Route
+              path="/app/*"
               element={
                 <ProtectedRoute>
                   <MainApp />
                 </ProtectedRoute>
-              } 
+              }
+            />
+
+            {/* Provider Dashboard Routes */}
+            <Route
+              path="/provider/*"
+              element={
+                <ProtectedRoute requiredRole="provider">
+                  <ProviderDashboard />
+                </ProtectedRoute>
+              }
             />
             
             {/* Legacy redirects for backward compatibility */}
