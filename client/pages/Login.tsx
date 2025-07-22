@@ -56,12 +56,18 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!isFormValid) return;
-    
+
     const success = await login(formData.email, formData.password);
     if (success) {
-      navigate('/app');
+      // Check user role and redirect accordingly
+      const userData = JSON.parse(localStorage.getItem('healthconnect_user') || '{}');
+      if (userData.role === 'provider') {
+        navigate('/provider');
+      } else {
+        navigate('/app');
+      }
     }
   };
 
