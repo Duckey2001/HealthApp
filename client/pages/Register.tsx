@@ -111,7 +111,13 @@ export default function Register() {
     });
     
     if (success) {
-      navigate('/app');
+      // Check user role and redirect accordingly
+      const userData = JSON.parse(localStorage.getItem('healthconnect_user') || '{}');
+      if (userData.role === 'provider') {
+        navigate('/provider');
+      } else {
+        navigate('/app');
+      }
     }
   };
 
