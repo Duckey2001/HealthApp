@@ -182,25 +182,25 @@ export default function AIChat() {
   const generateFallbackResponse = (userMessage: string): Message => {
     const lowerMessage = userMessage.toLowerCase();
 
-    // Generate contextual responses
+    // Fallback health responses when OpenAI API is not available
     let response = "";
     let suggestions: string[] = [];
 
     if (lowerMessage.includes("headache") || lowerMessage.includes("fever")) {
-      response = "For headaches and fever, here are some general recommendations:\n\n• Rest in a quiet, dark room\n• Stay hydrated with water or herbal tea\n• Apply a cold compress to your forehead\n• Consider over-the-counter pain relievers (follow package instructions)\n• Monitor your temperature\n\nSeek medical attention if fever exceeds 39°C (102°F) or symptoms worsen.";
+      response = "For headaches and fever, here are some general recommendations:\n\n• Rest in a quiet, dark room\n• Stay hydrated with water or herbal tea\n• Apply a cold compress to your forehead\n• Consider over-the-counter pain relievers (follow package instructions)\n• Monitor your temperature\n\nSeek medical attention if fever exceeds 39°C (102°F) or symptoms worsen.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
       suggestions = ["Find nearby clinic", "Medication information", "When to see a doctor"];
     } else if (lowerMessage.includes("cut") || lowerMessage.includes("wound")) {
-      response = "For minor cuts and wounds:\n\n• Clean your hands first\n• Apply pressure to stop bleeding\n• Clean the wound with water\n• Apply antibiotic ointment if available\n• Cover with a clean bandage\n• Keep the wound dry and clean\n\nSeek medical care for deep cuts, excessive bleeding, or signs of infection.";
+      response = "For minor cuts and wounds:\n\n• Clean your hands first\n• Apply pressure to stop bleeding\n• Clean the wound with water\n• Apply antibiotic ointment if available\n• Cover with a clean bandage\n• Keep the wound dry and clean\n\nSeek medical care for deep cuts, excessive bleeding, or signs of infection.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
       suggestions = ["First aid kit essentials", "Signs of infection", "Find pharmacy"];
     } else if (lowerMessage.includes("covid") || lowerMessage.includes("coronavirus")) {
-      response = "Common COVID-19 symptoms include:\n\n• Fever or chills\n• Cough (usually dry)\n• Shortness of breath\n• Fatigue\n• Body aches\n• Loss of taste or smell\n• Sore throat\n• Runny nose\n\nIf you have symptoms, get tested and isolate yourself. Seek immediate care for severe symptoms like difficulty breathing.";
+      response = "Common COVID-19 symptoms include:\n\n• Fever or chills\n• Cough (usually dry)\n• Shortness of breath\n• Fatigue\n• Body aches\n• Loss of taste or smell\n• Sore throat\n• Runny nose\n\nIf you have symptoms, get tested and isolate yourself. Seek immediate care for severe symptoms like difficulty breathing.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
       suggestions = ["COVID testing locations", "Isolation guidelines", "Find healthcare provider"];
     } else if (lowerMessage.includes("burn")) {
-      response = "For minor burns:\n\n• Remove from heat source immediately\n• Cool with running water for 10-20 minutes\n• Remove jewelry/clothing from burned area\n• Don't use ice, butter, or ointments initially\n• Cover with sterile bandage\n• Take over-the-counter pain relief\n\nSeek medical attention for large burns, burns on face/hands/genitals, or if blisters develop.";
+      response = "For minor burns:\n\n• Remove from heat source immediately\n• Cool with running water for 10-20 minutes\n• Remove jewelry/clothing from burned area\n• Don't use ice, butter, or ointments initially\n• Cover with sterile bandage\n• Take over-the-counter pain relief\n\nSeek medical attention for large burns, burns on face/hands/genitals, or if blisters develop.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
       suggestions = ["Emergency burn care", "Find burn treatment center", "When burns need surgery"];
     } else {
       // Generic health response
-      response = "I understand you're looking for health information. While I can provide general guidance, it's important to remember that I'm not a replacement for professional medical advice.\n\nFor specific symptoms or concerns, I recommend:\n• Consulting with a healthcare provider\n• Visiting a clinic for proper diagnosis\n• Calling emergency services for urgent situations\n\nCould you tell me more about what you're experiencing?";
+      response = "I understand you're looking for health information. While I can provide general guidance, it's important to remember that I'm not a replacement for professional medical advice.\n\nFor specific symptoms or concerns, I recommend:\n• Consulting with a healthcare provider\n• Visiting a clinic for proper diagnosis\n• Calling emergency services for urgent situations\n\nCould you tell me more about what you're experiencing?\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
       suggestions = ["Find healthcare provider", "Book appointment", "Emergency contacts", "Common symptoms"];
     }
 
