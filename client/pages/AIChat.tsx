@@ -251,8 +251,8 @@ export default function AIChat() {
 
   const handleSuggestionClick = (suggestion: string) => {
     setInputMessage(suggestion);
-    setTimeout(() => {
-      handleSendMessage();
+    setTimeout(async () => {
+      await handleSendMessage();
     }, 100);
   };
 
