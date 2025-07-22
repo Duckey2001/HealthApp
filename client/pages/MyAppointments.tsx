@@ -297,16 +297,45 @@ export default function MyAppointments() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
+      {/* Page Header with Navigation */}
+      <PageHeader
+        title="My Appointments"
+        subtitle="Manage your healthcare visits and consultations"
+        showBackButton={true}
+        backTo="/app"
+        backLabel="Dashboard"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/app" },
+          { label: "My Appointments", active: true }
+        ]}
+        actions={
+          <div className="flex items-center space-x-2">
+            <Button
+              variant={activeTab === "upcoming" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setActiveTab("upcoming")}
+            >
+              Upcoming ({upcomingAppointments.length})
+            </Button>
+            <Button
+              variant={activeTab === "completed" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setActiveTab("completed")}
+            >
+              Completed ({completedAppointments.length})
+            </Button>
+          </div>
+        }
+      />
+
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
+        {/* Quick Stats Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0 mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-health-text">
-              My Appointments
-            </h1>
-            <p className="text-muted-foreground">
-              Manage your healthcare visits and consultations
-            </p>
+          <div className="text-right">
+            <div className="text-2xl font-bold text-health-text">
+              {currentTime.toLocaleTimeString()}
+            </div>
+            <div className="text-sm text-muted-foreground">Current Time</div>
           </div>
           <div className="flex items-center space-x-4">
             <div className="text-right">
