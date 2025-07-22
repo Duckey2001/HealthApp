@@ -65,6 +65,7 @@ function AppContent() {
       {/* Global Navigation Components */}
       <FloatingActionButtons />
       <QuickNavigation />
+      <KeyboardShortcutsHelp />
     </>
   );
 }
