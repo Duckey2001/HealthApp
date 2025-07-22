@@ -612,6 +612,13 @@ export default function FindHealthcare() {
           </div>
         </div>
       </div>
+
+      {/* Booking Modal */}
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+        provider={providerToBook}
+      />
     </div>
   );
 }
