@@ -107,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             theme: 'light'
           }
         };
-        
+
         setUser(doctorData);
         localStorage.setItem('healthconnect_user', JSON.stringify(doctorData));
         return true;
