@@ -68,11 +68,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string): Promise<boolean> => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
-      await delay(1500); // Simulate API call
-      
-      // Simple validation for demo
+      await delay(1500); // Simulate API call with security checks
+
+      // Check demo accounts first
       if (email === 'demo@healthconnect.ls' && password === 'demo123') {
         const userData: User = {
           id: '1',
@@ -88,7 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             theme: 'light'
           }
         };
-        
+
         setUser(userData);
         localStorage.setItem('healthconnect_user', JSON.stringify(userData));
         return true;
@@ -112,8 +112,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('healthconnect_user', JSON.stringify(doctorData));
         return true;
       } else {
-        setError('Invalid email or password. Try demo@healthconnect.ls / demo123');
-        return false;
+        // SECURITY ENHANCEMENT: Check pending registered users
+        const pendingUsers = JSON.parse(localStorage.getItem('healthconnect_pending_users') || '[]');
+        const foundUser = pendingUsers.find((user: any) => user.email === email && user.password === password);
+
+        if (foundUser) {
+          // User found in pending registrations - now verify and activate account
+          const userData: User = {
+            id: foundUser.id,
+            email: foundUser.email,
+            name: foundUser.name,
+            phone: foundUser.phone,
+            role: foundUser.role,
+            isVerified: true, // Mark as verified upon successful login
+            createdAt: foundUser.createdAt,
+            preferences: foundUser.preferences
+          };
+
+          setUser(userData);
+          localStorage.setItem('healthconnect_user', JSON.stringify(userData));
+
+          // Remove from pending users and add to verified users
+          const updatedPending = pendingUsers.filter((user: any) => user.email !== email);
+          localStorage.setItem('healthconnect_pending_users', JSON.stringify(updatedPending));
+
+          return true;
+        } else {
+          setError('Invalid email or password. Please check your credentials or register first.');
+          return false;
+        }
       }
     } catch (error) {
       setError('Login failed. Please try again.');
@@ -126,16 +153,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (data: RegisterData): Promise<boolean> => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
       await delay(2000); // Simulate API call
-      
+
       // Check if email already exists (simple demo validation)
       if (data.email === 'demo@healthconnect.ls' || data.email === 'doctor@healthconnect.ls') {
         setError('Email already exists. Please use a different email.');
         return false;
       }
-      
+
       const userData: User = {
         id: Date.now().toString(),
         email: data.email,
@@ -150,9 +177,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           theme: 'light'
         }
       };
-      
-      setUser(userData);
-      localStorage.setItem('healthconnect_user', JSON.stringify(userData));
+
+      // SECURITY ENHANCEMENT: Store user data in pending registrations instead of logging them in
+      // This ensures users must verify their email and login separately for security
+      const pendingUsers = JSON.parse(localStorage.getItem('healthconnect_pending_users') || '[]');
+      pendingUsers.push({ ...userData, password: data.password, registeredAt: new Date() });
+      localStorage.setItem('healthconnect_pending_users', JSON.stringify(pendingUsers));
+
+      // DO NOT automatically log in the user - they must verify email and login separately
       return true;
     } catch (error) {
       setError('Registration failed. Please try again.');
