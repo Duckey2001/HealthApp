@@ -112,9 +112,19 @@ This guide will help you configure the required API keys to enable all features 
 ## 🔍 Troubleshooting
 
 ### Google Maps Issues:
+
+**InvalidKeyMapError (Most Common):**
+- ❌ **Invalid API key format**: Must start with `AIzaSy` and be exactly 39 characters
+- ❌ **Demo/placeholder key**: Replace demo keys with real ones from Google Cloud Console
+- ❌ **Maps JavaScript API not enabled**: Enable it in Google Cloud Console
+- ❌ **No billing account**: Google Maps requires billing setup even for free tier
+- ❌ **Domain restrictions**: If using restrictions, add your domain (localhost for dev)
+
+**Other Issues:**
 - **Map not loading**: Check API key and billing account
 - **Markers not showing**: Verify Maps JavaScript API is enabled
 - **No directions**: Enable Directions API
+- **RefererNotAllowedMapError**: Check domain restrictions in API key settings
 
 ### OpenAI Issues:
 - **Basic responses only**: Check API key format and billing
