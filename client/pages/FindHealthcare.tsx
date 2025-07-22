@@ -466,6 +466,37 @@ export default function FindHealthcare() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
+      {/* Page Header with Navigation */}
+      <PageHeader
+        title="Find Healthcare"
+        subtitle="Discover providers near you with real-time availability"
+        showBackButton={true}
+        backTo="/app"
+        backLabel="Dashboard"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/app" },
+          { label: "Find Healthcare", active: true }
+        ]}
+        actions={
+          <div className="flex items-center space-x-2">
+            <Button
+              variant={viewMode === "list" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("list")}
+            >
+              List
+            </Button>
+            <Button
+              variant={viewMode === "map" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("map")}
+            >
+              Map
+            </Button>
+          </div>
+        }
+      />
+
       <div className="container mx-auto px-4 py-8">
         {/* Enhanced Header */}
         <div className="text-center mb-8">
