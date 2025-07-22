@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import OpenAI from "openai";
+import { PageHeader } from "@/components/PageHeader";
+import { BackButton } from "@/components/BackButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
