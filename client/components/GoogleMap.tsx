@@ -92,56 +92,107 @@ export function GoogleMap({
 
   // Initialize Google Maps
   useEffect(() => {
-    if (!mapRef.current || !isGoogleMapsEnabled) {
+    if (!mapRef.current) {
       setIsLoading(false);
-      if (!isGoogleMapsEnabled) {
-        setError('Google Maps is disabled. Enable it in environment variables.');
-      }
       return;
     }
 
-    if (!apiKey || apiKey.includes('demo') || apiKey.includes('your_')) {
+    // Check if Google Maps is enabled
+    if (!isGoogleMapsEnabled) {
       setIsLoading(false);
-      setError('Google Maps API key not configured. Please add your API key to environment variables.');
+      setError('Google Maps is disabled. Enable VITE_ENABLE_GOOGLE_MAPS=true in environment variables.');
       return;
     }
+
+    // Validate API key
+    if (!apiKey || apiKey.trim() === '' || apiKey.includes('demo') || apiKey.includes('your_') || apiKey.includes('replace') || apiKey.length < 20) {
+      setIsLoading(false);
+      setError('Invalid Google Maps API key. Please configure a valid API key in your .env.local file.');
+      return;
+    }
+
+    // Add global error handler for Google Maps
+    window.gm_authFailure = () => {
+      setError('Google Maps authentication failed. Please check your API key and billing settings.');
+      setIsLoading(false);
+    };
 
     const loader = new Loader({
       apiKey: apiKey,
       version: 'weekly',
-      libraries: ['places']
+      libraries: ['places'],
+      retries: 3,
+      timeout: 10000
     });
 
-    loader.load().then(() => {
-      const mapInstance = new google.maps.Map(mapRef.current!, {
-        center: center,
-        zoom: zoom,
-        styles: [
-          {
-            featureType: 'poi.medical',
-            elementType: 'geometry',
-            stylers: [{ color: '#ffeaa7' }]
-          },
-          {
-            featureType: 'poi.medical',
-            elementType: 'labels.text.fill',
-            stylers: [{ color: '#d63031' }]
-          }
-        ]
+    loader.load()
+      .then(() => {
+        try {
+          const mapInstance = new google.maps.Map(mapRef.current!, {
+            center: center,
+            zoom: zoom,
+            mapTypeControl: true,
+            fullscreenControl: true,
+            streetViewControl: true,
+            zoomControl: true,
+            styles: [
+              {
+                featureType: 'poi.medical',
+                elementType: 'geometry',
+                stylers: [{ color: '#ffeaa7' }]
+              },
+              {
+                featureType: 'poi.medical',
+                elementType: 'labels.text.fill',
+                stylers: [{ color: '#d63031' }]
+              }
+            ]
+          });
+
+          // Test if map is working by adding a listener
+          const testListener = google.maps.event.addListener(mapInstance, 'tilesloaded', () => {
+            google.maps.event.removeListener(testListener);
+            setMap(mapInstance);
+            setIsLoading(false);
+            setError(null);
+
+            // Initialize InfoWindow
+            const infoWindowInstance = new google.maps.InfoWindow();
+            setInfoWindow(infoWindowInstance);
+          });
+
+          // Timeout fallback
+          setTimeout(() => {
+            if (isLoading) {
+              setError('Google Maps is taking too long to load. Please check your internet connection.');
+              setIsLoading(false);
+            }
+          }, 15000);
+
+        } catch (mapError) {
+          console.error('Error creating Google Map instance:', mapError);
+          setError('Failed to create map instance. Please check your API key permissions.');
+          setIsLoading(false);
+        }
+      })
+      .catch((error) => {
+        console.error('Error loading Google Maps API:', error);
+
+        // Provide specific error messages based on error type
+        if (error.message.includes('InvalidKeyMapError')) {
+          setError('Invalid Google Maps API key. Please check your API key in the Google Cloud Console.');
+        } else if (error.message.includes('RefererNotAllowedMapError')) {
+          setError('API key domain restriction error. Please add your domain to the API key restrictions.');
+        } else if (error.message.includes('QuotaExceededError')) {
+          setError('Google Maps API quota exceeded. Please check your billing and usage limits.');
+        } else if (error.message.includes('RequestDeniedMapError')) {
+          setError('Google Maps API request denied. Please check that Maps JavaScript API is enabled.');
+        } else {
+          setError(`Google Maps error: ${error.message}. Please check your API configuration.`);
+        }
+
+        setIsLoading(false);
       });
-
-      setMap(mapInstance);
-      setIsLoading(false);
-
-      // Initialize InfoWindow
-      const infoWindowInstance = new google.maps.InfoWindow();
-      setInfoWindow(infoWindowInstance);
-
-    }).catch((error) => {
-      console.error('Error loading Google Maps:', error);
-      setError('Failed to load Google Maps. Please check your API key and internet connection.');
-      setIsLoading(false);
-    });
   }, [apiKey, isGoogleMapsEnabled, center, zoom]);
 
   // Add markers for providers
