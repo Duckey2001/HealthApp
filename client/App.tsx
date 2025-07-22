@@ -5,15 +5,13 @@ import { createRoot } from "react-dom/client";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import Placeholder from "./pages/Placeholder";
-import FindHealthcare from "./pages/FindHealthcare";
-import AIChat from "./pages/AIChat";
-import VideoCall from "./pages/VideoCall";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import MainApp from "./pages/App";
 
 const queryClient = new QueryClient();
 
@@ -22,31 +20,35 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <div className="min-h-screen flex flex-col">
-          <Navigation />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/find" element={<FindHealthcare />} />
-              <Route path="/book" element={<Placeholder />} />
-              <Route path="/chat" element={<AIChat />} />
-              <Route path="/video" element={<VideoCall />} />
-              <Route path="/login" element={<Placeholder />} />
-              <Route path="/register" element={<Placeholder />} />
-              <Route path="/provider-register" element={<Placeholder />} />
-              <Route path="/provider-dashboard" element={<Placeholder />} />
-              <Route path="/admin" element={<Placeholder />} />
-              <Route path="/help" element={<Placeholder />} />
-              <Route path="/privacy" element={<Placeholder />} />
-              <Route path="/terms" element={<Placeholder />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            
+            {/* Protected App Routes */}
+            <Route 
+              path="/app/*" 
+              element={
+                <ProtectedRoute>
+                  <MainApp />
+                </ProtectedRoute>
+              } 
+            />
+            
+            {/* Legacy redirects for backward compatibility */}
+            <Route path="/find" element={<Navigate to="/app/find" replace />} />
+            <Route path="/book" element={<Navigate to="/app/book" replace />} />
+            <Route path="/chat" element={<Navigate to="/app/chat" replace />} />
+            <Route path="/video" element={<Navigate to="/app/video" replace />} />
+            
+            {/* Catch all - redirect to landing */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
