@@ -60,14 +60,14 @@ export function FloatingActionButtons() {
     },
     {
       icon: Calendar,
-      label: "Book Appointment",
-      action: () => navigate('/find-healthcare'),
+      label: user?.role === 'provider' ? "Manage Appointments" : "Book Appointment",
+      action: () => navigate(user?.role === 'provider' ? '/provider/appointments' : '/find-healthcare'),
       color: "bg-green-500 hover:bg-green-600",
-      show: user?.role === 'patient'
+      show: user && !location.pathname.includes('/appointments')
     },
     {
       icon: MessageSquare,
-      label: "AI Chat",
+      label: "AI Assistant",
       action: () => navigate('/ai-chat'),
       color: "bg-purple-500 hover:bg-purple-600",
       show: user && !location.pathname.includes('/ai-chat')
@@ -75,16 +75,21 @@ export function FloatingActionButtons() {
     {
       icon: Phone,
       label: "Emergency",
-      action: () => navigate('/emergency'),
-      color: "bg-red-500 hover:bg-red-600",
+      action: () => {
+        if (navigator.vibrate) {
+          navigator.vibrate(200); // Haptic feedback for emergency
+        }
+        navigate('/emergency');
+      },
+      color: "bg-red-500 hover:bg-red-600 animate-pulse",
       show: user && !location.pathname.includes('/emergency')
     },
     {
-      icon: Stethoscope,
-      label: "Provider Portal",
-      action: () => navigate('/provider'),
+      icon: User,
+      label: user?.role === 'provider' ? "Patient Records" : "My Profile",
+      action: () => navigate(user?.role === 'provider' ? '/provider/patients' : '/profile'),
       color: "bg-blue-500 hover:bg-blue-600",
-      show: user?.role === 'provider' && !location.pathname.includes('/provider')
+      show: user && !location.pathname.includes('/profile') && !location.pathname.includes('/patients')
     }
   ].filter(action => action.show !== false);
 
