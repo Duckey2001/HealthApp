@@ -236,8 +236,13 @@ export default function FindHealthcare() {
     setOnlyOpen(false);
   };
 
-  const hasActiveFilters = searchQuery || selectedDistrict !== "All Districts" || 
+  const hasActiveFilters = searchQuery || selectedDistrict !== "All Districts" ||
                           selectedService !== "All Services" || onlyVerified || onlyOpen;
+
+  const handleBookAppointment = (provider: any) => {
+    setProviderToBook(provider);
+    setBookingModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
