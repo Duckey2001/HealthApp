@@ -871,6 +871,9 @@ export default function FindHealthcare() {
         onClose={() => setBookingModalOpen(false)}
         provider={providerToBook}
       />
+
+      {/* API Status for Debugging */}
+      <ApiStatus />
     </div>
   );
 }
