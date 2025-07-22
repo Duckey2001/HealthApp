@@ -193,6 +193,12 @@ export function GoogleMap({
 
         setIsLoading(false);
       });
+    // Cleanup function
+    return () => {
+      if (window.gm_authFailure) {
+        delete window.gm_authFailure;
+      }
+    };
   }, [apiKey, isGoogleMapsEnabled, center, zoom]);
 
   // Add markers for providers
