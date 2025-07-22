@@ -295,8 +295,10 @@ export default function AIChat() {
           {/* Status Indicators */}
           <div className="flex items-center justify-center space-x-6 mt-6 text-sm">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-muted-foreground">AI Online</span>
+              <div className={`w-3 h-3 rounded-full ${openai && isAIEnabled ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
+              <span className="text-muted-foreground">
+                {openai && isAIEnabled ? 'Advanced AI' : 'Basic AI'}
+              </span>
             </div>
             <div className="flex items-center space-x-2">
               <Shield className="w-4 h-4 text-primary" />
@@ -307,6 +309,24 @@ export default function AIChat() {
               <span className="text-muted-foreground">Instant Response</span>
             </div>
           </div>
+
+          {/* API Configuration Notice */}
+          {(!openai || !isAIEnabled) && (
+            <div className="mt-4 mx-auto max-w-md">
+              <div className="text-xs text-center p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
+                💡 For enhanced AI assistance, configure OpenAI API key in environment variables
+              </div>
+            </div>
+          )}
+
+          {/* API Error Notice */}
+          {apiError && (
+            <div className="mt-4 mx-auto max-w-md">
+              <div className="text-xs text-center p-2 bg-orange-50 border border-orange-200 rounded-lg text-orange-700">
+                ⚠️ {apiError}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="max-w-4xl mx-auto">
