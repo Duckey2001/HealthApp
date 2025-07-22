@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Dialog,
   DialogContent,
@@ -33,7 +34,8 @@ import {
   Stethoscope,
   AlertCircle,
   Star,
-  MapPin
+  MapPin,
+  Loader2
 } from "lucide-react";
 
 interface Provider {
@@ -58,20 +60,52 @@ interface TimeSlot {
   urgent?: boolean;
 }
 
+interface BookingData {
+  providerId: number;
+  providerName: string;
+  service: string;
+  date: Date;
+  time: string;
+  patientInfo: {
+    name: string;
+    phone: string;
+    email: string;
+    symptoms: string;
+    urgency: string;
+  };
+  bookingReference: string;
+  estimatedFee: number;
+  createdAt: Date;
+}
+
 export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
+  const { user } = useAuth();
   const [step, setStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [selectedService, setSelectedService] = useState<string>("");
   const [patientInfo, setPatientInfo] = useState({
-    name: "",
-    phone: "",
-    email: "",
+    name: user?.name || "",
+    phone: user?.phone || "",
+    email: user?.email || "",
     symptoms: "",
     urgency: "normal"
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [bookingData, setBookingData] = useState<BookingData | null>(null);
+
+  // Update patient info when user changes
+  useEffect(() => {
+    if (user) {
+      setPatientInfo(prev => ({
+        ...prev,
+        name: user.name,
+        phone: user.phone || "",
+        email: user.email
+      }));
+    }
+  }, [user]);
 
   // Generate calendar dates (next 30 days)
   const generateCalendarDates = () => {
@@ -131,15 +165,79 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
     }
   };
 
+  const generateBookingReference = () => {
+    return 'HC-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+  };
+
+  const calculateEstimatedFee = (service: string) => {
+    const baseFees: Record<string, number> = {
+      'General Medicine': 150,
+      'Consultation': 200,
+      'Emergency Care': 500,
+      'Surgery': 1000,
+      'Laboratory': 100,
+      'X-Ray': 250,
+      'Pediatrics': 180,
+      'Maternity': 300,
+      'Cardiology': 400,
+      'Physiotherapy': 120,
+      'Dental Care': 200,
+      'Eye Care': 180,
+      'Vaccinations': 50,
+      'Health Screening': 300,
+      'Minor Procedures': 350,
+      'Family Medicine': 160,
+      'Basic Surgery': 400,
+      'Prescription Drugs': 80,
+      'OTC Medicine': 40,
+      'Health Consultation': 150,
+      'Delivery': 50
+    };
+    
+    return baseFees[service] || 150;
+  };
+
   const handleSubmitBooking = async () => {
+    if (!provider || !selectedDate || !selectedTime || !selectedService) return;
+    
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setBookingConfirmed(true);
-    setStep(5);
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      const bookingReference = generateBookingReference();
+      const estimatedFee = calculateEstimatedFee(selectedService);
+      
+      const newBookingData: BookingData = {
+        providerId: provider.id,
+        providerName: provider.name,
+        service: selectedService,
+        date: selectedDate,
+        time: selectedTime,
+        patientInfo: patientInfo,
+        bookingReference,
+        estimatedFee,
+        createdAt: new Date()
+      };
+      
+      // Store booking in localStorage (in real app, this would be sent to API)
+      const existingBookings = JSON.parse(localStorage.getItem('healthconnect_bookings') || '[]');
+      existingBookings.push(newBookingData);
+      localStorage.setItem('healthconnect_bookings', JSON.stringify(existingBookings));
+      
+      setBookingData(newBookingData);
+      setBookingConfirmed(true);
+      setStep(5);
+      
+      // Send confirmation notifications (simulated)
+      console.log('Booking confirmed:', newBookingData);
+      
+    } catch (error) {
+      console.error('Booking failed:', error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetModal = () => {
@@ -148,14 +246,15 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
     setSelectedTime("");
     setSelectedService("");
     setPatientInfo({
-      name: "",
-      phone: "",
-      email: "",
+      name: user?.name || "",
+      phone: user?.phone || "",
+      email: user?.email || "",
       symptoms: "",
       urgency: "normal"
     });
     setBookingConfirmed(false);
     setIsSubmitting(false);
+    setBookingData(null);
   };
 
   const handleClose = () => {
@@ -201,6 +300,11 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                   </div>
                 </div>
               </div>
+              <div className="text-right">
+                <Badge className="bg-green-100 text-green-700">
+                  ✓ Verified Provider
+                </Badge>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -235,36 +339,47 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
           {step === 1 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-health-text mb-4">Select Service</h3>
+                <h3 className="text-lg font-semibold text-health-text mb-4 flex items-center">
+                  <FileText className="w-5 h-5 mr-2" />
+                  Select Service
+                </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {provider.services.map((service, index) => (
-                    <Card 
-                      key={index}
-                      className={`cursor-pointer transition-all hover:shadow-md ${
-                        selectedService === service 
-                          ? 'ring-2 ring-primary bg-primary/5' 
-                          : 'hover:bg-gray-50'
-                      }`}
-                      onClick={() => setSelectedService(service)}
-                    >
-                      <CardContent className="p-4">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <h4 className="font-medium text-health-text">{service}</h4>
-                            <p className="text-sm text-muted-foreground">
-                              Duration: {Math.floor(Math.random() * 30) + 15} min
-                            </p>
+                  {provider.services.map((service, index) => {
+                    const estimatedFee = calculateEstimatedFee(service);
+                    return (
+                      <Card 
+                        key={index}
+                        className={`cursor-pointer transition-all hover:shadow-md ${
+                          selectedService === service 
+                            ? 'ring-2 ring-primary bg-primary/5 shadow-lg' 
+                            : 'hover:bg-gray-50'
+                        }`}
+                        onClick={() => setSelectedService(service)}
+                      >
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h4 className="font-medium text-health-text">{service}</h4>
+                              <p className="text-sm text-muted-foreground">
+                                Duration: {Math.floor(Math.random() * 30) + 15} min
+                              </p>
+                              <div className="flex items-center space-x-2 mt-1">
+                                <Badge variant="outline" className="text-xs">
+                                  Available today
+                                </Badge>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <p className="font-semibold text-primary text-lg">
+                                M{estimatedFee}
+                              </p>
+                              <p className="text-xs text-muted-foreground">Estimated fee</p>
+                            </div>
                           </div>
-                          <div className="text-right">
-                            <p className="font-semibold text-primary">
-                              M{Math.floor(Math.random() * 500) + 100}
-                            </p>
-                            <p className="text-xs text-muted-foreground">Fee</p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -274,7 +389,10 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
           {step === 2 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-health-text mb-4">Select Date</h3>
+                <h3 className="text-lg font-semibold text-health-text mb-4 flex items-center">
+                  <Calendar className="w-5 h-5 mr-2" />
+                  Select Date
+                </h3>
                 <div className="grid grid-cols-7 gap-2">
                   {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
                     <div key={day} className="text-center text-sm font-medium text-muted-foreground p-2">
@@ -296,7 +414,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                             : isToday 
                             ? 'border-2 border-primary' 
                             : ''
-                        }`}
+                        } ${isSelected ? 'bg-gradient-to-r from-primary to-secondary' : ''}`}
                         onClick={() => !isPast && handleDateSelect(date)}
                         disabled={isPast}
                       >
@@ -316,7 +434,8 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
           {step === 3 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-semibold text-health-text mb-4">
+                <h3 className="text-lg font-semibold text-health-text mb-4 flex items-center">
+                  <Clock className="w-5 h-5 mr-2" />
                   Select Time
                   {selectedDate && (
                     <span className="text-base font-normal text-muted-foreground ml-2">
@@ -337,7 +456,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                             : slot.urgent 
                             ? 'border-red-500 text-red-700 hover:bg-red-50' 
                             : ''
-                        }`}
+                        } ${selectedTime === slot.time ? 'bg-gradient-to-r from-primary to-secondary' : ''}`}
                         onClick={() => slot.available && setSelectedTime(slot.time)}
                         disabled={!slot.available}
                       >
@@ -362,7 +481,10 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
           {/* Step 4: Patient Information */}
           {step === 4 && (
             <div className="space-y-6">
-              <h3 className="text-lg font-semibold text-health-text mb-4">Patient Information</h3>
+              <h3 className="text-lg font-semibold text-health-text mb-4 flex items-center">
+                <User className="w-5 h-5 mr-2" />
+                Patient Information
+              </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -372,6 +494,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                     value={patientInfo.name}
                     onChange={(e) => setPatientInfo({...patientInfo, name: e.target.value})}
                     placeholder="Enter your full name"
+                    className="h-12"
                   />
                 </div>
                 
@@ -383,6 +506,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                     value={patientInfo.phone}
                     onChange={(e) => setPatientInfo({...patientInfo, phone: e.target.value})}
                     placeholder="+266 XXXX XXXX"
+                    className="h-12"
                   />
                 </div>
                 
@@ -394,13 +518,15 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                     value={patientInfo.email}
                     onChange={(e) => setPatientInfo({...patientInfo, email: e.target.value})}
                     placeholder="your.email@example.com"
+                    className="h-12"
+                    disabled
                   />
                 </div>
                 
                 <div className="space-y-2">
                   <Label htmlFor="urgency">Urgency Level</Label>
                   <Select value={patientInfo.urgency} onValueChange={(value) => setPatientInfo({...patientInfo, urgency: value})}>
-                    <SelectTrigger>
+                    <SelectTrigger className="h-12">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -420,6 +546,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                   onChange={(e) => setPatientInfo({...patientInfo, symptoms: e.target.value})}
                   placeholder="Please describe your symptoms or reason for the visit..."
                   rows={3}
+                  className="resize-none"
                 />
               </div>
 
@@ -447,7 +574,11 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                   </div>
                   <div className="flex justify-between">
                     <span>Estimated Fee:</span>
-                    <span className="font-medium text-primary">M{Math.floor(Math.random() * 500) + 100}</span>
+                    <span className="font-medium text-primary">M{calculateEstimatedFee(selectedService)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Patient:</span>
+                    <span className="font-medium">{patientInfo.name}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -455,9 +586,9 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
           )}
 
           {/* Step 5: Confirmation */}
-          {step === 5 && bookingConfirmed && (
+          {step === 5 && bookingConfirmed && bookingData && (
             <div className="text-center space-y-6 py-8">
-              <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto animate-bounce">
                 <CheckCircle2 className="w-8 h-8 text-white" />
               </div>
               <div>
@@ -465,25 +596,39 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                   Booking Confirmed!
                 </h3>
                 <p className="text-muted-foreground">
-                  Your appointment has been successfully booked. You will receive a confirmation SMS and email shortly.
+                  Your appointment has been successfully booked. You will receive confirmation notifications via SMS and email.
                 </p>
               </div>
               
               <Card className="bg-gradient-to-r from-green-50 to-green-100 border-green-200">
-                <CardContent className="p-6 space-y-3">
+                <CardContent className="p-6 space-y-4">
                   <div className="text-center">
                     <p className="font-semibold text-green-800">Booking Reference</p>
-                    <p className="text-2xl font-bold text-green-600">HC-{Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+                    <p className="text-2xl font-bold text-green-600">{bookingData.bookingReference}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="text-green-700 font-medium">Date & Time</p>
-                      <p className="text-green-800">{selectedDate?.toLocaleDateString()} at {selectedTime}</p>
+                      <p className="text-green-800">{bookingData.date.toLocaleDateString()} at {bookingData.time}</p>
                     </div>
                     <div>
                       <p className="text-green-700 font-medium">Provider</p>
-                      <p className="text-green-800">{provider.name}</p>
+                      <p className="text-green-800">{bookingData.providerName}</p>
                     </div>
+                    <div>
+                      <p className="text-green-700 font-medium">Service</p>
+                      <p className="text-green-800">{bookingData.service}</p>
+                    </div>
+                    <div>
+                      <p className="text-green-700 font-medium">Fee</p>
+                      <p className="text-green-800">M{bookingData.estimatedFee}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="pt-4 border-t border-green-200">
+                    <p className="text-xs text-green-700 text-center">
+                      Please arrive 15 minutes early and bring a valid ID. You can view this booking in your appointments section.
+                    </p>
                   </div>
                 </CardContent>
               </Card>
@@ -498,6 +643,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
               variant="outline" 
               onClick={handlePrevStep}
               disabled={step === 1}
+              className="flex items-center"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
               Previous
@@ -511,7 +657,7 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
                   (step === 2 && !selectedDate) ||
                   (step === 3 && !selectedTime)
                 }
-                className="bg-gradient-to-r from-primary to-secondary"
+                className="bg-gradient-to-r from-primary to-secondary flex items-center"
               >
                 Next
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -520,11 +666,11 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
               <Button 
                 onClick={handleSubmitBooking}
                 disabled={!patientInfo.name || !patientInfo.phone || isSubmitting}
-                className="bg-gradient-to-r from-primary to-secondary"
+                className="bg-gradient-to-r from-primary to-secondary flex items-center"
               >
                 {isSubmitting ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                     Booking...
                   </>
                 ) : (
@@ -544,7 +690,8 @@ export function BookingModal({ isOpen, onClose, provider }: BookingModalProps) {
               onClick={handleClose}
               className="bg-gradient-to-r from-primary to-secondary"
             >
-              Close
+              <CheckCircle2 className="w-4 h-4 mr-2" />
+              Done
             </Button>
           </div>
         )}
