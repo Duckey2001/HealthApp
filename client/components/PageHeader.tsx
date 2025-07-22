@@ -110,10 +110,13 @@ export function PageHeader({
             {/* User Menu for Authenticated Users */}
             {user ? (
               <>
-                {/* Notifications */}
-                <Button variant="ghost" size="sm" className="hidden sm:flex">
-                  <Bell className="w-4 h-4" />
-                </Button>
+                {/* Real-time Status */}
+                <div className="hidden lg:block">
+                  <RealTimeStatus variant="badge" />
+                </div>
+
+                {/* Real-time Notifications */}
+                <RealTimeNotifications variant="bell" />
 
                 {/* User Dropdown */}
                 <div className="flex items-center space-x-2">
@@ -124,9 +127,9 @@ export function PageHeader({
                     <User className="w-4 h-4" />
                     <span className="hidden sm:block">{user.name.split(' ')[0]}</span>
                   </Button>
-                  <Button 
-                    variant="ghost" 
-                    size="sm" 
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     onClick={logout}
                     className="text-red-600 hover:text-red-700 hover:bg-red-50"
                   >
