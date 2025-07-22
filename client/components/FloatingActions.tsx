@@ -33,7 +33,7 @@ export function FloatingActionButtons() {
   const { user } = useAuth();
 
   // Show scroll to top button when user scrolls down
-  React.useEffect(() => {
+  useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 300);
     };
