@@ -104,30 +104,27 @@ export default function Login() {
         ></div>
       </div>
 
-      {/* Header */}
-      <header className="relative z-10 bg-white/80 backdrop-blur-md border-b border-white/20">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            <Link to="/" className="flex items-center space-x-2 group">
-              <Button variant="ghost" size="sm" className="mr-2">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Heart className="w-5 h-5 text-white" fill="currentColor" />
-              </div>
-              <span className="font-bold text-xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                HealthConnect+
-              </span>
-            </Link>
-
+      {/* Enhanced Header with Navigation */}
+      <PageHeader
+        title="Welcome Back"
+        subtitle="Sign in to your HealthConnect+ account"
+        showBackButton={true}
+        backTo="/"
+        backLabel="Back to Home"
+        actions={
+          <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <Shield className="w-4 h-4" />
-              <span>Secure Login</span>
+              <span className="hidden sm:block">Secure Login</span>
             </div>
+            <Link to="/register">
+              <Button variant="outline" size="sm">
+                Create Account
+              </Button>
+            </Link>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       <div className="relative z-10 container mx-auto px-4 py-12">
         <div className="max-w-md mx-auto">
