@@ -34,7 +34,7 @@ import {
   MessageSquare,
   MapPin,
   AlertCircle,
-  CalendarPlus
+  CalendarPlus,
 } from "lucide-react";
 
 interface Appointment {
@@ -45,12 +45,12 @@ interface Appointment {
   date: string;
   time: string;
   service: string;
-  type: 'in-person' | 'video';
-  status: 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'no-show';
+  type: "in-person" | "video";
+  status: "pending" | "confirmed" | "completed" | "cancelled" | "no-show";
   duration: string;
   notes?: string;
   symptoms?: string;
-  urgency: 'normal' | 'urgent' | 'emergency';
+  urgency: "normal" | "urgent" | "emergency";
   bookingReference: string;
   createdAt: string;
 }
@@ -59,7 +59,8 @@ export default function AppointmentsManager() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
-  const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<Appointment | null>(null);
   const [activeTab, setActiveTab] = useState("today");
 
   // Mock data - in real app, this would come from API
@@ -78,7 +79,7 @@ export default function AppointmentsManager() {
       symptoms: "Headache and fever for 3 days",
       urgency: "normal",
       bookingReference: "HC-ABC123",
-      createdAt: "2024-01-10"
+      createdAt: "2024-01-10",
     },
     {
       id: "APT-002",
@@ -94,7 +95,7 @@ export default function AppointmentsManager() {
       symptoms: "Diabetes follow-up check",
       urgency: "normal",
       bookingReference: "HC-DEF456",
-      createdAt: "2024-01-12"
+      createdAt: "2024-01-12",
     },
     {
       id: "APT-003",
@@ -110,7 +111,7 @@ export default function AppointmentsManager() {
       symptoms: "High blood pressure monitoring",
       urgency: "urgent",
       bookingReference: "HC-GHI789",
-      createdAt: "2024-01-14"
+      createdAt: "2024-01-14",
     },
     {
       id: "APT-004",
@@ -126,7 +127,7 @@ export default function AppointmentsManager() {
       symptoms: "Blood sugar level consultation",
       urgency: "normal",
       bookingReference: "HC-JKL012",
-      createdAt: "2024-01-13"
+      createdAt: "2024-01-13",
     },
     {
       id: "APT-005",
@@ -142,64 +143,82 @@ export default function AppointmentsManager() {
       symptoms: "Chest pain and breathing issues",
       urgency: "urgent",
       bookingReference: "HC-MNO345",
-      createdAt: "2024-01-14"
-    }
+      createdAt: "2024-01-14",
+    },
   ];
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'confirmed': return 'bg-green-100 text-green-700';
-      case 'pending': return 'bg-yellow-100 text-yellow-700';
-      case 'completed': return 'bg-blue-100 text-blue-700';
-      case 'cancelled': return 'bg-red-100 text-red-700';
-      case 'no-show': return 'bg-gray-100 text-gray-700';
-      default: return 'bg-gray-100 text-gray-700';
+      case "confirmed":
+        return "bg-green-100 text-green-700";
+      case "pending":
+        return "bg-yellow-100 text-yellow-700";
+      case "completed":
+        return "bg-blue-100 text-blue-700";
+      case "cancelled":
+        return "bg-red-100 text-red-700";
+      case "no-show":
+        return "bg-gray-100 text-gray-700";
+      default:
+        return "bg-gray-100 text-gray-700";
     }
   };
 
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
-      case 'emergency': return 'bg-red-100 text-red-700 border-red-300';
-      case 'urgent': return 'bg-orange-100 text-orange-700 border-orange-300';
-      default: return 'bg-gray-100 text-gray-700 border-gray-300';
+      case "emergency":
+        return "bg-red-100 text-red-700 border-red-300";
+      case "urgent":
+        return "bg-orange-100 text-orange-700 border-orange-300";
+      default:
+        return "bg-gray-100 text-gray-700 border-gray-300";
     }
   };
 
   const getTypeIcon = (type: string) => {
-    return type === 'video' ? Video : Users;
+    return type === "video" ? Video : Users;
   };
 
   const handleStatusChange = (appointmentId: string, newStatus: string) => {
     // In real app, this would update the database
-    console.log(`Updating appointment ${appointmentId} to status: ${newStatus}`);
+    console.log(
+      `Updating appointment ${appointmentId} to status: ${newStatus}`,
+    );
   };
 
   const filterAppointments = (appointments: Appointment[]) => {
-    return appointments.filter(appointment => {
-      const matchesSearch = appointment.patientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           appointment.service.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                           appointment.bookingReference.toLowerCase().includes(searchQuery.toLowerCase());
-      
-      const matchesStatus = statusFilter === "all" || appointment.status === statusFilter;
-      const matchesType = typeFilter === "all" || appointment.type === typeFilter;
-      
+    return appointments.filter((appointment) => {
+      const matchesSearch =
+        appointment.patientName
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase()) ||
+        appointment.service.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        appointment.bookingReference
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase());
+
+      const matchesStatus =
+        statusFilter === "all" || appointment.status === statusFilter;
+      const matchesType =
+        typeFilter === "all" || appointment.type === typeFilter;
+
       return matchesSearch && matchesStatus && matchesType;
     });
   };
 
   const getTodayAppointments = () => {
-    const today = new Date().toISOString().split('T')[0];
-    return filterAppointments(appointments.filter(apt => apt.date === today));
+    const today = new Date().toISOString().split("T")[0];
+    return filterAppointments(appointments.filter((apt) => apt.date === today));
   };
 
   const getUpcomingAppointments = () => {
-    const today = new Date().toISOString().split('T')[0];
-    return filterAppointments(appointments.filter(apt => apt.date > today));
+    const today = new Date().toISOString().split("T")[0];
+    return filterAppointments(appointments.filter((apt) => apt.date > today));
   };
 
   const getPastAppointments = () => {
-    const today = new Date().toISOString().split('T')[0];
-    return filterAppointments(appointments.filter(apt => apt.date < today));
+    const today = new Date().toISOString().split("T")[0];
+    return filterAppointments(appointments.filter((apt) => apt.date < today));
   };
 
   const exportToCalendar = () => {
@@ -212,8 +231,12 @@ export default function AppointmentsManager() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
         <div>
-          <h1 className="text-3xl font-bold text-health-text">Appointments Manager</h1>
-          <p className="text-muted-foreground">Manage all your patient appointments</p>
+          <h1 className="text-3xl font-bold text-health-text">
+            Appointments Manager
+          </h1>
+          <p className="text-muted-foreground">
+            Manage all your patient appointments
+          </p>
         </div>
         <div className="flex items-center space-x-3">
           <Button variant="outline" onClick={exportToCalendar}>
@@ -240,7 +263,7 @@ export default function AppointmentsManager() {
                 className="pl-10"
               />
             </div>
-            
+
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-full lg:w-48">
                 <SelectValue placeholder="Filter by status" />
@@ -275,32 +298,42 @@ export default function AppointmentsManager() {
       </Card>
 
       {/* Appointments Tabs */}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="space-y-6"
+      >
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="today">Today ({getTodayAppointments().length})</TabsTrigger>
-          <TabsTrigger value="upcoming">Upcoming ({getUpcomingAppointments().length})</TabsTrigger>
-          <TabsTrigger value="past">Past ({getPastAppointments().length})</TabsTrigger>
+          <TabsTrigger value="today">
+            Today ({getTodayAppointments().length})
+          </TabsTrigger>
+          <TabsTrigger value="upcoming">
+            Upcoming ({getUpcomingAppointments().length})
+          </TabsTrigger>
+          <TabsTrigger value="past">
+            Past ({getPastAppointments().length})
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="today">
-          <AppointmentsList 
-            appointments={getTodayAppointments()} 
+          <AppointmentsList
+            appointments={getTodayAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
           />
         </TabsContent>
 
         <TabsContent value="upcoming">
-          <AppointmentsList 
-            appointments={getUpcomingAppointments()} 
+          <AppointmentsList
+            appointments={getUpcomingAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
           />
         </TabsContent>
 
         <TabsContent value="past">
-          <AppointmentsList 
-            appointments={getPastAppointments()} 
+          <AppointmentsList
+            appointments={getPastAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
           />
@@ -308,7 +341,10 @@ export default function AppointmentsManager() {
       </Tabs>
 
       {/* Appointment Details Modal */}
-      <Dialog open={!!selectedAppointment} onOpenChange={() => setSelectedAppointment(null)}>
+      <Dialog
+        open={!!selectedAppointment}
+        onOpenChange={() => setSelectedAppointment(null)}
+      >
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Appointment Details</DialogTitle>
@@ -316,25 +352,39 @@ export default function AppointmentsManager() {
               Booking Reference: {selectedAppointment?.bookingReference}
             </DialogDescription>
           </DialogHeader>
-          
+
           {selectedAppointment && (
             <div className="space-y-6">
               {/* Patient Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Patient Name</label>
-                  <p className="font-medium text-health-text">{selectedAppointment.patientName}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Patient Name
+                  </label>
+                  <p className="font-medium text-health-text">
+                    {selectedAppointment.patientName}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Phone</label>
-                  <p className="font-medium text-health-text">{selectedAppointment.patientPhone}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Phone
+                  </label>
+                  <p className="font-medium text-health-text">
+                    {selectedAppointment.patientPhone}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Email</label>
-                  <p className="font-medium text-health-text">{selectedAppointment.patientEmail}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Email
+                  </label>
+                  <p className="font-medium text-health-text">
+                    {selectedAppointment.patientEmail}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Status</label>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Status
+                  </label>
                   <Badge className={getStatusColor(selectedAppointment.status)}>
                     {selectedAppointment.status}
                   </Badge>
@@ -344,24 +394,43 @@ export default function AppointmentsManager() {
               {/* Appointment Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Date & Time</label>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Date & Time
+                  </label>
                   <p className="font-medium text-health-text">
-                    {new Date(selectedAppointment.date).toLocaleDateString()} at {selectedAppointment.time}
+                    {new Date(selectedAppointment.date).toLocaleDateString()} at{" "}
+                    {selectedAppointment.time}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Duration</label>
-                  <p className="font-medium text-health-text">{selectedAppointment.duration}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Duration
+                  </label>
+                  <p className="font-medium text-health-text">
+                    {selectedAppointment.duration}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Service</label>
-                  <p className="font-medium text-health-text">{selectedAppointment.service}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Service
+                  </label>
+                  <p className="font-medium text-health-text">
+                    {selectedAppointment.service}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Type</label>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Type
+                  </label>
                   <div className="flex items-center space-x-2">
-                    {selectedAppointment.type === 'video' ? <Video className="w-4 h-4" /> : <Users className="w-4 h-4" />}
-                    <span className="font-medium text-health-text capitalize">{selectedAppointment.type}</span>
+                    {selectedAppointment.type === "video" ? (
+                      <Video className="w-4 h-4" />
+                    ) : (
+                      <Users className="w-4 h-4" />
+                    )}
+                    <span className="font-medium text-health-text capitalize">
+                      {selectedAppointment.type}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -369,16 +438,24 @@ export default function AppointmentsManager() {
               {/* Symptoms */}
               {selectedAppointment.symptoms && (
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Symptoms / Reason</label>
-                  <p className="font-medium text-health-text mt-1">{selectedAppointment.symptoms}</p>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Symptoms / Reason
+                  </label>
+                  <p className="font-medium text-health-text mt-1">
+                    {selectedAppointment.symptoms}
+                  </p>
                 </div>
               )}
 
               {/* Urgency */}
-              {selectedAppointment.urgency !== 'normal' && (
+              {selectedAppointment.urgency !== "normal" && (
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Urgency Level</label>
-                  <Badge className={getUrgencyColor(selectedAppointment.urgency)}>
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Urgency Level
+                  </label>
+                  <Badge
+                    className={getUrgencyColor(selectedAppointment.urgency)}
+                  >
                     <AlertCircle className="w-3 h-3 mr-1" />
                     {selectedAppointment.urgency}
                   </Badge>
@@ -387,24 +464,30 @@ export default function AppointmentsManager() {
 
               {/* Actions */}
               <div className="flex space-x-3 pt-4 border-t">
-                <Button 
+                <Button
                   className="flex-1 bg-green-600 hover:bg-green-700"
-                  onClick={() => handleStatusChange(selectedAppointment.id, 'confirmed')}
+                  onClick={() =>
+                    handleStatusChange(selectedAppointment.id, "confirmed")
+                  }
                 >
                   <CheckCircle2 className="w-4 h-4 mr-2" />
                   Confirm
                 </Button>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="flex-1"
-                  onClick={() => handleStatusChange(selectedAppointment.id, 'completed')}
+                  onClick={() =>
+                    handleStatusChange(selectedAppointment.id, "completed")
+                  }
                 >
                   Mark Complete
                 </Button>
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="flex-1 text-red-600 border-red-300 hover:bg-red-50"
-                  onClick={() => handleStatusChange(selectedAppointment.id, 'cancelled')}
+                  onClick={() =>
+                    handleStatusChange(selectedAppointment.id, "cancelled")
+                  }
                 >
                   <X className="w-4 h-4 mr-2" />
                   Cancel
@@ -424,14 +507,22 @@ interface AppointmentsListProps {
   onViewDetails: (appointment: Appointment) => void;
 }
 
-function AppointmentsList({ appointments, onStatusChange, onViewDetails }: AppointmentsListProps) {
+function AppointmentsList({
+  appointments,
+  onStatusChange,
+  onViewDetails,
+}: AppointmentsListProps) {
   if (appointments.length === 0) {
     return (
       <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm">
         <CardContent className="p-12 text-center">
           <Calendar className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-health-text mb-2">No appointments found</h3>
-          <p className="text-muted-foreground">No appointments match your current filters.</p>
+          <h3 className="text-lg font-semibold text-health-text mb-2">
+            No appointments found
+          </h3>
+          <p className="text-muted-foreground">
+            No appointments match your current filters.
+          </p>
         </CardContent>
       </Card>
     );
@@ -441,29 +532,40 @@ function AppointmentsList({ appointments, onStatusChange, onViewDetails }: Appoi
     <div className="space-y-4">
       {appointments.map((appointment) => {
         const TypeIcon = getTypeIcon(appointment.type);
-        
+
         return (
-          <Card key={appointment.id} className="border-0 shadow-lg bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-300">
+          <Card
+            key={appointment.id}
+            className="border-0 shadow-lg bg-white/80 backdrop-blur-sm hover:shadow-xl transition-all duration-300"
+          >
             <CardContent className="p-6">
               <div className="flex items-center space-x-4">
                 {/* Type Icon */}
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                  appointment.type === 'video' 
-                    ? 'bg-purple-100 text-purple-600' 
-                    : 'bg-blue-100 text-blue-600'
-                }`}>
+                <div
+                  className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                    appointment.type === "video"
+                      ? "bg-purple-100 text-purple-600"
+                      : "bg-blue-100 text-blue-600"
+                  }`}
+                >
                   <TypeIcon className="w-6 h-6" />
                 </div>
 
                 {/* Patient Info */}
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-1">
-                    <h3 className="font-semibold text-health-text">{appointment.patientName}</h3>
-                    <Badge className={`${getStatusColor(appointment.status)} text-xs`}>
+                    <h3 className="font-semibold text-health-text">
+                      {appointment.patientName}
+                    </h3>
+                    <Badge
+                      className={`${getStatusColor(appointment.status)} text-xs`}
+                    >
                       {appointment.status}
                     </Badge>
-                    {appointment.urgency !== 'normal' && (
-                      <Badge className={`${getUrgencyColor(appointment.urgency)} text-xs`}>
+                    {appointment.urgency !== "normal" && (
+                      <Badge
+                        className={`${getUrgencyColor(appointment.urgency)} text-xs`}
+                      >
                         <AlertCircle className="w-3 h-3 mr-1" />
                         {appointment.urgency}
                       </Badge>
@@ -492,22 +594,26 @@ function AppointmentsList({ appointments, onStatusChange, onViewDetails }: Appoi
 
                 {/* Actions */}
                 <div className="flex flex-col space-y-2">
-                  <Button 
-                    size="sm" 
+                  <Button
+                    size="sm"
                     variant="outline"
                     onClick={() => onViewDetails(appointment)}
                   >
                     <Eye className="w-4 h-4 mr-1" />
                     Details
                   </Button>
-                  
-                  {appointment.type === 'video' && appointment.status === 'confirmed' && (
-                    <Button size="sm" className="bg-gradient-to-r from-purple-500 to-purple-600">
-                      <Video className="w-4 h-4 mr-1" />
-                      Join
-                    </Button>
-                  )}
-                  
+
+                  {appointment.type === "video" &&
+                    appointment.status === "confirmed" && (
+                      <Button
+                        size="sm"
+                        className="bg-gradient-to-r from-purple-500 to-purple-600"
+                      >
+                        <Video className="w-4 h-4 mr-1" />
+                        Join
+                      </Button>
+                    )}
+
                   <Button size="sm" variant="outline">
                     <Phone className="w-4 h-4" />
                   </Button>

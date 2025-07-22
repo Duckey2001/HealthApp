@@ -27,7 +27,7 @@ import {
   Monitor,
   Maximize,
   Minimize,
-  User
+  User,
 } from "lucide-react";
 
 interface Doctor {
@@ -47,7 +47,7 @@ const mockDoctor: Doctor = {
   rating: 4.9,
   experience: "12 years",
   hospital: "Queen 'Mamohato Memorial Hospital",
-  avatar: "LM"
+  avatar: "LM",
 };
 
 export default function VideoCall() {
@@ -57,11 +57,21 @@ export default function VideoCall() {
   const [callDuration, setCallDuration] = useState(0);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [connectionQuality, setConnectionQuality] = useState<"excellent" | "good" | "poor">("excellent");
+  const [connectionQuality, setConnectionQuality] = useState<
+    "excellent" | "good" | "poor"
+  >("excellent");
   const [isScreenSharing, setIsScreenSharing] = useState(false);
   const [chatMessages, setChatMessages] = useState([
-    { sender: "doctor", message: "Hello! I'll be with you shortly.", timestamp: new Date() },
-    { sender: "system", message: "Doctor has joined the call", timestamp: new Date() }
+    {
+      sender: "doctor",
+      message: "Hello! I'll be with you shortly.",
+      timestamp: new Date(),
+    },
+    {
+      sender: "system",
+      message: "Doctor has joined the call",
+      timestamp: new Date(),
+    },
   ]);
 
   // Simulate call timer
@@ -69,7 +79,7 @@ export default function VideoCall() {
     let interval: NodeJS.Timeout;
     if (isCallActive) {
       interval = setInterval(() => {
-        setCallDuration(prev => prev + 1);
+        setCallDuration((prev) => prev + 1);
       }, 1000);
     }
     return () => clearInterval(interval);
@@ -78,8 +88,14 @@ export default function VideoCall() {
   // Simulate connection quality changes
   useEffect(() => {
     const interval = setInterval(() => {
-      const qualities: ("excellent" | "good" | "poor")[] = ["excellent", "good", "poor"];
-      setConnectionQuality(qualities[Math.floor(Math.random() * qualities.length)]);
+      const qualities: ("excellent" | "good" | "poor")[] = [
+        "excellent",
+        "good",
+        "poor",
+      ];
+      setConnectionQuality(
+        qualities[Math.floor(Math.random() * qualities.length)],
+      );
     }, 10000);
     return () => clearInterval(interval);
   }, []);
@@ -87,7 +103,7 @@ export default function VideoCall() {
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
   const startCall = () => {
@@ -102,17 +118,23 @@ export default function VideoCall() {
 
   const getConnectionIcon = () => {
     switch (connectionQuality) {
-      case "excellent": return <SignalHigh className="w-4 h-4 text-green-500" />;
-      case "good": return <Wifi className="w-4 h-4 text-yellow-500" />;
-      case "poor": return <Wifi className="w-4 h-4 text-red-500" />;
+      case "excellent":
+        return <SignalHigh className="w-4 h-4 text-green-500" />;
+      case "good":
+        return <Wifi className="w-4 h-4 text-yellow-500" />;
+      case "poor":
+        return <Wifi className="w-4 h-4 text-red-500" />;
     }
   };
 
   const getConnectionColor = () => {
     switch (connectionQuality) {
-      case "excellent": return "text-green-500";
-      case "good": return "text-yellow-500";
-      case "poor": return "text-red-500";
+      case "excellent":
+        return "text-green-500";
+      case "good":
+        return "text-yellow-500";
+      case "poor":
+        return "text-red-500";
     }
   };
 
@@ -130,8 +152,8 @@ export default function VideoCall() {
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Connect with healthcare providers through secure, high-quality video consultations 
-            from the comfort of your home.
+            Connect with healthcare providers through secure, high-quality video
+            consultations from the comfort of your home.
           </p>
         </div>
 
@@ -155,8 +177,12 @@ export default function VideoCall() {
                       </AvatarFallback>
                     </Avatar>
                     <div>
-                      <h3 className="text-xl font-semibold text-health-text">{mockDoctor.name}</h3>
-                      <p className="text-muted-foreground">{mockDoctor.specialty}</p>
+                      <h3 className="text-xl font-semibold text-health-text">
+                        {mockDoctor.name}
+                      </h3>
+                      <p className="text-muted-foreground">
+                        {mockDoctor.specialty}
+                      </p>
                       <div className="flex items-center space-x-4 mt-2">
                         <div className="flex items-center">
                           <Star className="w-4 h-4 text-yellow-500 fill-current mr-1" />
@@ -169,7 +195,7 @@ export default function VideoCall() {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="space-y-3">
                     <div className="flex items-center text-sm text-muted-foreground">
                       <MapPin className="w-4 h-4 mr-2" />
@@ -182,15 +208,21 @@ export default function VideoCall() {
                   </div>
 
                   <div className="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-lg p-4">
-                    <h4 className="font-semibold text-health-text mb-2">Appointment Details</h4>
+                    <h4 className="font-semibold text-health-text mb-2">
+                      Appointment Details
+                    </h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
                         <span>Date:</span>
-                        <span className="font-medium">{new Date().toLocaleDateString()}</span>
+                        <span className="font-medium">
+                          {new Date().toLocaleDateString()}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span>Time:</span>
-                        <span className="font-medium">{new Date().toLocaleTimeString()}</span>
+                        <span className="font-medium">
+                          {new Date().toLocaleTimeString()}
+                        </span>
                       </div>
                       <div className="flex justify-between">
                         <span>Duration:</span>
@@ -198,7 +230,9 @@ export default function VideoCall() {
                       </div>
                       <div className="flex justify-between">
                         <span>Type:</span>
-                        <span className="font-medium">Follow-up Consultation</span>
+                        <span className="font-medium">
+                          Follow-up Consultation
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -222,19 +256,25 @@ export default function VideoCall() {
                           <div className="w-24 h-24 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
                             <User className="w-12 h-12 text-white" />
                           </div>
-                          <p className="text-sm text-muted-foreground">Video Preview</p>
+                          <p className="text-sm text-muted-foreground">
+                            Video Preview
+                          </p>
                         </div>
                       ) : (
                         <div className="text-center">
                           <VideoOff className="w-12 h-12 text-muted-foreground mx-auto mb-2" />
-                          <p className="text-sm text-muted-foreground">Video is off</p>
+                          <p className="text-sm text-muted-foreground">
+                            Video is off
+                          </p>
                         </div>
                       )}
                     </div>
-                    
+
                     {/* Connection Quality Indicator */}
                     <div className="absolute top-4 left-4">
-                      <div className={`flex items-center space-x-1 px-2 py-1 bg-black/50 rounded text-white text-xs ${getConnectionColor()}`}>
+                      <div
+                        className={`flex items-center space-x-1 px-2 py-1 bg-black/50 rounded text-white text-xs ${getConnectionColor()}`}
+                      >
                         {getConnectionIcon()}
                         <span className="capitalize">{connectionQuality}</span>
                       </div>
@@ -247,24 +287,34 @@ export default function VideoCall() {
                       variant={isVideoOn ? "default" : "outline"}
                       size="lg"
                       onClick={() => setIsVideoOn(!isVideoOn)}
-                      className={`w-14 h-14 rounded-full ${isVideoOn ? 'bg-primary' : 'bg-gray-500'}`}
+                      className={`w-14 h-14 rounded-full ${isVideoOn ? "bg-primary" : "bg-gray-500"}`}
                     >
-                      {isVideoOn ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
+                      {isVideoOn ? (
+                        <Video className="w-6 h-6" />
+                      ) : (
+                        <VideoOff className="w-6 h-6" />
+                      )}
                     </Button>
-                    
+
                     <Button
                       variant={isAudioOn ? "default" : "outline"}
                       size="lg"
                       onClick={() => setIsAudioOn(!isAudioOn)}
-                      className={`w-14 h-14 rounded-full ${isAudioOn ? 'bg-primary' : 'bg-gray-500'}`}
+                      className={`w-14 h-14 rounded-full ${isAudioOn ? "bg-primary" : "bg-gray-500"}`}
                     >
-                      {isAudioOn ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
+                      {isAudioOn ? (
+                        <Mic className="w-6 h-6" />
+                      ) : (
+                        <MicOff className="w-6 h-6" />
+                      )}
                     </Button>
                   </div>
 
                   {/* Technical Requirements */}
                   <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <h4 className="font-semibold text-blue-800 mb-2">Before You Start</h4>
+                    <h4 className="font-semibold text-blue-800 mb-2">
+                      Before You Start
+                    </h4>
                     <ul className="text-sm text-blue-700 space-y-1">
                       <li>✓ Stable internet connection</li>
                       <li>✓ Camera and microphone access</li>
@@ -290,26 +340,46 @@ export default function VideoCall() {
         {/* Active Call Interface */}
         {isCallActive && (
           <div className="max-w-7xl mx-auto">
-            <div className={`grid ${isChatOpen ? 'lg:grid-cols-4' : 'lg:grid-cols-1'} gap-6`}>
+            <div
+              className={`grid ${isChatOpen ? "lg:grid-cols-4" : "lg:grid-cols-1"} gap-6`}
+            >
               {/* Main Video Area */}
-              <div className={`${isChatOpen ? 'lg:col-span-3' : 'lg:col-span-1'} space-y-4`}>
+              <div
+                className={`${isChatOpen ? "lg:col-span-3" : "lg:col-span-1"} space-y-4`}
+              >
                 {/* Call Header */}
                 <div className="flex items-center justify-between bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg">
                   <div className="flex items-center space-x-4">
                     <div className="flex items-center space-x-2">
                       <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
-                      <span className="font-semibold text-health-text">Call in Progress</span>
+                      <span className="font-semibold text-health-text">
+                        Call in Progress
+                      </span>
                     </div>
-                    <Badge variant="secondary">{formatDuration(callDuration)}</Badge>
-                    <div className={`flex items-center space-x-1 ${getConnectionColor()}`}>
+                    <Badge variant="secondary">
+                      {formatDuration(callDuration)}
+                    </Badge>
+                    <div
+                      className={`flex items-center space-x-1 ${getConnectionColor()}`}
+                    >
                       {getConnectionIcon()}
-                      <span className="text-sm capitalize">{connectionQuality}</span>
+                      <span className="text-sm capitalize">
+                        {connectionQuality}
+                      </span>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-2">
-                    <Button variant="ghost" size="sm" onClick={() => setIsFullScreen(!isFullScreen)}>
-                      {isFullScreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsFullScreen(!isFullScreen)}
+                    >
+                      {isFullScreen ? (
+                        <Minimize className="w-4 h-4" />
+                      ) : (
+                        <Maximize className="w-4 h-4" />
+                      )}
                     </Button>
                     <Button variant="ghost" size="sm">
                       <Settings className="w-4 h-4" />
@@ -318,7 +388,10 @@ export default function VideoCall() {
                 </div>
 
                 {/* Video Grid */}
-                <div className="relative bg-black rounded-lg overflow-hidden" style={{ aspectRatio: '16/9' }}>
+                <div
+                  className="relative bg-black rounded-lg overflow-hidden"
+                  style={{ aspectRatio: "16/9" }}
+                >
                   {/* Doctor's Video (Main) */}
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-blue-800 flex items-center justify-center">
                     <div className="text-center text-white">
@@ -327,7 +400,9 @@ export default function VideoCall() {
                           {mockDoctor.avatar}
                         </AvatarFallback>
                       </Avatar>
-                      <h3 className="text-xl font-semibold">{mockDoctor.name}</h3>
+                      <h3 className="text-xl font-semibold">
+                        {mockDoctor.name}
+                      </h3>
                       <p className="text-blue-200">{mockDoctor.specialty}</p>
                     </div>
                   </div>
@@ -369,16 +444,24 @@ export default function VideoCall() {
                       onClick={() => setIsVideoOn(!isVideoOn)}
                       className="w-14 h-14 rounded-full"
                     >
-                      {isVideoOn ? <Video className="w-6 h-6" /> : <VideoOff className="w-6 h-6" />}
+                      {isVideoOn ? (
+                        <Video className="w-6 h-6" />
+                      ) : (
+                        <VideoOff className="w-6 h-6" />
+                      )}
                     </Button>
-                    
+
                     <Button
                       variant={isAudioOn ? "default" : "destructive"}
                       size="lg"
                       onClick={() => setIsAudioOn(!isAudioOn)}
                       className="w-14 h-14 rounded-full"
                     >
-                      {isAudioOn ? <Mic className="w-6 h-6" /> : <MicOff className="w-6 h-6" />}
+                      {isAudioOn ? (
+                        <Mic className="w-6 h-6" />
+                      ) : (
+                        <MicOff className="w-6 h-6" />
+                      )}
                     </Button>
 
                     <Button
@@ -418,7 +501,11 @@ export default function VideoCall() {
                     <CardHeader>
                       <CardTitle className="text-base flex items-center justify-between">
                         <span>Chat</span>
-                        <Button variant="ghost" size="sm" onClick={() => setIsChatOpen(false)}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setIsChatOpen(false)}
+                        >
                           ×
                         </Button>
                       </CardTitle>
@@ -426,14 +513,25 @@ export default function VideoCall() {
                     <CardContent className="p-0 h-96 flex flex-col">
                       <div className="flex-1 overflow-y-auto p-4 space-y-3">
                         {chatMessages.map((msg, index) => (
-                          <div key={index} className={`text-sm ${
-                            msg.sender === 'system' ? 'text-center text-muted-foreground italic' :
-                            msg.sender === 'doctor' ? 'text-left' : 'text-right'
-                          }`}>
-                            <div className={`inline-block p-2 rounded-lg ${
-                              msg.sender === 'doctor' ? 'bg-gray-100' :
-                              msg.sender === 'patient' ? 'bg-primary text-white' : ''
-                            }`}>
+                          <div
+                            key={index}
+                            className={`text-sm ${
+                              msg.sender === "system"
+                                ? "text-center text-muted-foreground italic"
+                                : msg.sender === "doctor"
+                                  ? "text-left"
+                                  : "text-right"
+                            }`}
+                          >
+                            <div
+                              className={`inline-block p-2 rounded-lg ${
+                                msg.sender === "doctor"
+                                  ? "bg-gray-100"
+                                  : msg.sender === "patient"
+                                    ? "bg-primary text-white"
+                                    : ""
+                              }`}
+                            >
                               {msg.message}
                             </div>
                           </div>

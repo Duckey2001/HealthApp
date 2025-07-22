@@ -11,23 +11,27 @@ export default function VideoConsultations() {
       time: "10:30 AM",
       date: "Today",
       duration: "15 min",
-      status: "scheduled"
+      status: "scheduled",
     },
     {
       id: 2,
-      patientName: "Lerato Mohapi", 
+      patientName: "Lerato Mohapi",
       time: "02:00 PM",
       date: "Today",
       duration: "45 min",
-      status: "scheduled"
-    }
+      status: "scheduled",
+    },
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-health-text">Video Consultations</h1>
-        <p className="text-muted-foreground">Manage your telemedicine sessions</p>
+        <h1 className="text-3xl font-bold text-health-text">
+          Video Consultations
+        </h1>
+        <p className="text-muted-foreground">
+          Manage your telemedicine sessions
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -60,12 +64,20 @@ export default function VideoConsultations() {
           <CardContent>
             <div className="space-y-4">
               {scheduledSessions.map((session) => (
-                <div key={session.id} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                <div
+                  key={session.id}
+                  className="flex items-center justify-between p-3 border border-gray-200 rounded-lg"
+                >
                   <div>
                     <p className="font-medium">{session.patientName}</p>
-                    <p className="text-sm text-muted-foreground">{session.time} • {session.duration}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {session.time} • {session.duration}
+                    </p>
                   </div>
-                  <Button size="sm" className="bg-gradient-to-r from-purple-500 to-purple-600">
+                  <Button
+                    size="sm"
+                    className="bg-gradient-to-r from-purple-500 to-purple-600"
+                  >
                     <Play className="w-4 h-4 mr-1" />
                     Join
                   </Button>
@@ -83,8 +95,8 @@ export default function VideoConsultations() {
             Advanced Video Platform
           </h3>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Secure, HIPAA-compliant video consultations with real-time note-taking, 
-            screen sharing, and integrated patient records.
+            Secure, HIPAA-compliant video consultations with real-time
+            note-taking, screen sharing, and integrated patient records.
           </p>
         </CardContent>
       </Card>

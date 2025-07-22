@@ -20,17 +20,17 @@ import {
   MessageSquare,
   Video,
   Info,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 
 interface EmergencyContact {
   id: string;
   name: string;
-  type: 'hospital' | 'ambulance' | 'police' | 'fire';
+  type: "hospital" | "ambulance" | "police" | "fire";
   phone: string;
   address: string;
   distance: string;
-  availability: '24/7' | 'limited';
+  availability: "24/7" | "limited";
   rating?: number;
   waitTime?: string;
   specialties?: string[];
@@ -60,37 +60,37 @@ export default function Emergency() {
       availability: "24/7",
       rating: 4.8,
       waitTime: "15 min",
-      specialties: ["Emergency Care", "Trauma", "Surgery", "ICU"]
+      specialties: ["Emergency Care", "Trauma", "Surgery", "ICU"],
     },
     {
-      id: "EMG-002", 
+      id: "EMG-002",
       name: "Lesotho Ambulance Service",
       type: "ambulance",
       phone: "112",
       address: "National Emergency Service",
       distance: "N/A",
-      availability: "24/7"
+      availability: "24/7",
     },
     {
       id: "EMG-003",
       name: "Maluti Adventist Hospital",
-      type: "hospital", 
+      type: "hospital",
       phone: "+266 2235 0000",
       address: "Mapoteng, Berea",
       distance: "4.1 km",
       availability: "24/7",
       rating: 4.6,
       waitTime: "25 min",
-      specialties: ["Emergency Care", "Maternity", "General Medicine"]
+      specialties: ["Emergency Care", "Maternity", "General Medicine"],
     },
     {
       id: "EMG-004",
       name: "Lesotho Police Emergency",
       type: "police",
       phone: "123",
-      address: "National Emergency Service", 
+      address: "National Emergency Service",
       distance: "N/A",
-      availability: "24/7"
+      availability: "24/7",
     },
     {
       id: "EMG-005",
@@ -98,9 +98,9 @@ export default function Emergency() {
       type: "fire",
       phone: "122",
       address: "National Emergency Service",
-      distance: "N/A", 
-      availability: "24/7"
-    }
+      distance: "N/A",
+      availability: "24/7",
+    },
   ];
 
   const emergencyTips: EmergencyTip[] = [
@@ -108,45 +108,56 @@ export default function Emergency() {
       title: "Stay Calm",
       description: "Take deep breaths and assess the situation calmly",
       icon: Heart,
-      color: "from-blue-500 to-blue-600"
+      color: "from-blue-500 to-blue-600",
     },
     {
       title: "Call for Help",
-      description: "Dial emergency numbers immediately for life-threatening situations",
+      description:
+        "Dial emergency numbers immediately for life-threatening situations",
       icon: Phone,
-      color: "from-red-500 to-red-600"
+      color: "from-red-500 to-red-600",
     },
     {
       title: "Provide Location",
       description: "Share your exact location with emergency responders",
       icon: MapPin,
-      color: "from-green-500 to-green-600"
+      color: "from-green-500 to-green-600",
     },
     {
       title: "Follow Instructions",
       description: "Listen carefully to emergency operator instructions",
       icon: Users,
-      color: "from-purple-500 to-purple-600"
-    }
+      color: "from-purple-500 to-purple-600",
+    },
   ];
 
   const getContactIcon = (type: string) => {
     switch (type) {
-      case 'hospital': return Building;
-      case 'ambulance': return Ambulance;
-      case 'police': return Shield;
-      case 'fire': return AlertTriangle;
-      default: return Phone;
+      case "hospital":
+        return Building;
+      case "ambulance":
+        return Ambulance;
+      case "police":
+        return Shield;
+      case "fire":
+        return AlertTriangle;
+      default:
+        return Phone;
     }
   };
 
   const getContactColor = (type: string) => {
     switch (type) {
-      case 'hospital': return 'from-blue-500 to-blue-600';
-      case 'ambulance': return 'from-red-500 to-red-600';
-      case 'police': return 'from-indigo-500 to-indigo-600';
-      case 'fire': return 'from-orange-500 to-orange-600';
-      default: return 'from-gray-500 to-gray-600';
+      case "hospital":
+        return "from-blue-500 to-blue-600";
+      case "ambulance":
+        return "from-red-500 to-red-600";
+      case "police":
+        return "from-indigo-500 to-indigo-600";
+      case "fire":
+        return "from-orange-500 to-orange-600";
+      default:
+        return "from-gray-500 to-gray-600";
     }
   };
 
@@ -160,7 +171,7 @@ export default function Emergency() {
   const handleGetDirections = (address: string) => {
     // In a real app, this would open maps with directions
     const googleMapsUrl = `https://maps.google.com/?q=${encodeURIComponent(address)}`;
-    window.open(googleMapsUrl, '_blank');
+    window.open(googleMapsUrl, "_blank");
   };
 
   const requestLocation = () => {
@@ -185,14 +196,18 @@ export default function Emergency() {
               <h1 className="text-3xl lg:text-4xl font-bold text-red-600">
                 Emergency Mode
               </h1>
-              <p className="text-red-500 font-medium">Quick access to emergency services</p>
+              <p className="text-red-500 font-medium">
+                Quick access to emergency services
+              </p>
             </div>
           </div>
-          
+
           <div className="bg-red-100 border border-red-300 rounded-lg p-4 max-w-2xl mx-auto">
             <div className="flex items-center justify-center space-x-2 text-red-800">
               <AlertTriangle className="w-5 h-5" />
-              <span className="font-semibold">For life-threatening emergencies, call 112 immediately</span>
+              <span className="font-semibold">
+                For life-threatening emergencies, call 112 immediately
+              </span>
             </div>
           </div>
         </div>
@@ -206,12 +221,16 @@ export default function Emergency() {
                   <MapPin className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">Your current location</p>
-                  <p className="font-semibold text-health-text">{userLocation}</p>
+                  <p className="text-sm text-muted-foreground">
+                    Your current location
+                  </p>
+                  <p className="font-semibold text-health-text">
+                    {userLocation}
+                  </p>
                 </div>
               </div>
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={requestLocation}
                 disabled={isLocationLoading}
               >
@@ -235,9 +254,11 @@ export default function Emergency() {
               </div>
               <h3 className="text-xl font-bold mb-2">Call Ambulance</h3>
               <p className="text-red-100 mb-4">Emergency medical response</p>
-              <Button 
+              <Button
                 className="w-full bg-white text-red-600 hover:bg-red-50"
-                onClick={() => handleEmergencyCall("112", "Emergency Ambulance")}
+                onClick={() =>
+                  handleEmergencyCall("112", "Emergency Ambulance")
+                }
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call 112
@@ -252,9 +273,14 @@ export default function Emergency() {
               </div>
               <h3 className="text-xl font-bold mb-2">Nearest Hospital</h3>
               <p className="text-blue-100 mb-4">Queen 'Mamohato Memorial</p>
-              <Button 
+              <Button
                 className="w-full bg-white text-blue-600 hover:bg-blue-50"
-                onClick={() => handleEmergencyCall("+266 2232 3000", "Queen 'Mamohato Memorial Hospital")}
+                onClick={() =>
+                  handleEmergencyCall(
+                    "+266 2232 3000",
+                    "Queen 'Mamohato Memorial Hospital",
+                  )
+                }
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call Hospital
@@ -269,9 +295,9 @@ export default function Emergency() {
               </div>
               <h3 className="text-xl font-bold mb-2">AI Emergency Help</h3>
               <p className="text-purple-100 mb-4">Get immediate guidance</p>
-              <Button 
+              <Button
                 className="w-full bg-white text-purple-600 hover:bg-purple-50"
-                onClick={() => window.location.href = '/app/chat'}
+                onClick={() => (window.location.href = "/app/chat")}
               >
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Chat Now
@@ -295,23 +321,30 @@ export default function Emergency() {
                   {emergencyContacts.map((contact) => {
                     const Icon = getContactIcon(contact.type);
                     const colorGradient = getContactColor(contact.type);
-                    
+
                     return (
-                      <Card key={contact.id} className="border border-gray-200 hover:shadow-md transition-all">
+                      <Card
+                        key={contact.id}
+                        className="border border-gray-200 hover:shadow-md transition-all"
+                      >
                         <CardContent className="p-4">
                           <div className="flex items-center space-x-4">
-                            <div className={`w-12 h-12 bg-gradient-to-br ${colorGradient} rounded-xl flex items-center justify-center`}>
+                            <div
+                              className={`w-12 h-12 bg-gradient-to-br ${colorGradient} rounded-xl flex items-center justify-center`}
+                            >
                               <Icon className="w-6 h-6 text-white" />
                             </div>
-                            
+
                             <div className="flex-1">
                               <div className="flex items-center space-x-2 mb-1">
-                                <h4 className="font-semibold text-health-text">{contact.name}</h4>
+                                <h4 className="font-semibold text-health-text">
+                                  {contact.name}
+                                </h4>
                                 <Badge className="bg-green-100 text-green-700 text-xs">
                                   {contact.availability}
                                 </Badge>
                               </div>
-                              
+
                               <div className="text-sm text-muted-foreground space-y-1">
                                 <div className="flex items-center">
                                   <Phone className="w-3 h-3 mr-1" />
@@ -319,9 +352,11 @@ export default function Emergency() {
                                 </div>
                                 <div className="flex items-center">
                                   <MapPin className="w-3 h-3 mr-1" />
-                                  {contact.address} 
-                                  {contact.distance !== 'N/A' && (
-                                    <span className="ml-2 text-primary font-medium">({contact.distance})</span>
+                                  {contact.address}
+                                  {contact.distance !== "N/A" && (
+                                    <span className="ml-2 text-primary font-medium">
+                                      ({contact.distance})
+                                    </span>
                                   )}
                                 </div>
                                 {contact.rating && (
@@ -331,17 +366,26 @@ export default function Emergency() {
                                   </div>
                                 )}
                               </div>
-                              
+
                               {contact.specialties && (
                                 <div className="mt-2">
                                   <div className="flex flex-wrap gap-1">
-                                    {contact.specialties.slice(0, 2).map((specialty, index) => (
-                                      <Badge key={index} variant="outline" className="text-xs">
-                                        {specialty}
-                                      </Badge>
-                                    ))}
+                                    {contact.specialties
+                                      .slice(0, 2)
+                                      .map((specialty, index) => (
+                                        <Badge
+                                          key={index}
+                                          variant="outline"
+                                          className="text-xs"
+                                        >
+                                          {specialty}
+                                        </Badge>
+                                      ))}
                                     {contact.specialties.length > 2 && (
-                                      <Badge variant="outline" className="text-xs">
+                                      <Badge
+                                        variant="outline"
+                                        className="text-xs"
+                                      >
                                         +{contact.specialties.length - 2} more
                                       </Badge>
                                     )}
@@ -349,22 +393,29 @@ export default function Emergency() {
                                 </div>
                               )}
                             </div>
-                            
+
                             <div className="flex flex-col space-y-2">
-                              <Button 
-                                size="sm" 
+                              <Button
+                                size="sm"
                                 className={`bg-gradient-to-r ${colorGradient}`}
-                                onClick={() => handleEmergencyCall(contact.phone, contact.name)}
+                                onClick={() =>
+                                  handleEmergencyCall(
+                                    contact.phone,
+                                    contact.name,
+                                  )
+                                }
                               >
                                 <Phone className="w-4 h-4 mr-1" />
                                 Call
                               </Button>
-                              
-                              {contact.distance !== 'N/A' && (
-                                <Button 
-                                  size="sm" 
+
+                              {contact.distance !== "N/A" && (
+                                <Button
+                                  size="sm"
                                   variant="outline"
-                                  onClick={() => handleGetDirections(contact.address)}
+                                  onClick={() =>
+                                    handleGetDirections(contact.address)
+                                  }
                                 >
                                   <Navigation className="w-4 h-4 mr-1" />
                                   Directions
@@ -397,12 +448,18 @@ export default function Emergency() {
                     const Icon = tip.icon;
                     return (
                       <div key={index} className="flex items-start space-x-3">
-                        <div className={`w-8 h-8 bg-gradient-to-br ${tip.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
+                        <div
+                          className={`w-8 h-8 bg-gradient-to-br ${tip.color} rounded-lg flex items-center justify-center flex-shrink-0`}
+                        >
                           <Icon className="w-4 h-4 text-white" />
                         </div>
                         <div>
-                          <h4 className="font-medium text-health-text">{tip.title}</h4>
-                          <p className="text-sm text-muted-foreground">{tip.description}</p>
+                          <h4 className="font-medium text-health-text">
+                            {tip.title}
+                          </h4>
+                          <p className="text-sm text-muted-foreground">
+                            {tip.description}
+                          </p>
                         </div>
                       </div>
                     );
@@ -427,19 +484,29 @@ export default function Emergency() {
                   </div>
                   <div>
                     <span className="font-medium text-blue-800">Phone:</span>
-                    <span className="ml-2 text-blue-700">{user?.phone || 'Not provided'}</span>
+                    <span className="ml-2 text-blue-700">
+                      {user?.phone || "Not provided"}
+                    </span>
                   </div>
                   <div>
-                    <span className="font-medium text-blue-800">Blood Type:</span>
+                    <span className="font-medium text-blue-800">
+                      Blood Type:
+                    </span>
                     <span className="ml-2 text-blue-700">O+ (Mock)</span>
                   </div>
                   <div>
-                    <span className="font-medium text-blue-800">Allergies:</span>
+                    <span className="font-medium text-blue-800">
+                      Allergies:
+                    </span>
                     <span className="ml-2 text-blue-700">None known</span>
                   </div>
                 </div>
-                
-                <Button variant="outline" size="sm" className="w-full mt-4 border-blue-300 text-blue-700 hover:bg-blue-50">
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full mt-4 border-blue-300 text-blue-700 hover:bg-blue-50"
+                >
                   <ChevronRight className="w-4 h-4 mr-2" />
                   Update Medical Info
                 </Button>
@@ -455,15 +522,27 @@ export default function Emergency() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button variant="outline" className="w-full justify-start" onClick={() => window.location.href = '/app/chat'}>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start"
+                  onClick={() => (window.location.href = "/app/chat")}
+                >
                   <MessageSquare className="w-4 h-4 mr-2" />
                   Emergency AI Chat
                 </Button>
-                <Button variant="outline" className="w-full justify-start" onClick={() => window.location.href = '/app/video'}>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start"
+                  onClick={() => (window.location.href = "/app/video")}
+                >
                   <Video className="w-4 h-4 mr-2" />
                   Video Consultation
                 </Button>
-                <Button variant="outline" className="w-full justify-start" onClick={() => window.location.href = '/app/find'}>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start"
+                  onClick={() => (window.location.href = "/app/find")}
+                >
                   <MapPin className="w-4 h-4 mr-2" />
                   Find Nearest Clinic
                 </Button>
@@ -476,11 +555,15 @@ export default function Emergency() {
         <Card className="mt-8 border-2 border-red-200 bg-red-50">
           <CardContent className="p-6 text-center">
             <AlertTriangle className="w-8 h-8 text-red-600 mx-auto mb-3" />
-            <h3 className="font-semibold text-red-800 mb-2">Important Notice</h3>
+            <h3 className="font-semibold text-red-800 mb-2">
+              Important Notice
+            </h3>
             <p className="text-red-700 text-sm leading-relaxed">
-              This emergency feature is designed to help you quickly contact emergency services. 
-              For immediate life-threatening emergencies, always call 112 or your local emergency number directly. 
-              HealthConnect+ is not a substitute for professional emergency medical services.
+              This emergency feature is designed to help you quickly contact
+              emergency services. For immediate life-threatening emergencies,
+              always call 112 or your local emergency number directly.
+              HealthConnect+ is not a substitute for professional emergency
+              medical services.
             </p>
           </CardContent>
         </Card>

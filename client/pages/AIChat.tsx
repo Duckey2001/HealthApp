@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import OpenAI from 'openai';
+import OpenAI from "openai";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -22,7 +22,7 @@ import {
   Sparkles,
   Mic,
   Phone,
-  MoreVertical
+  MoreVertical,
 } from "lucide-react";
 
 interface Message {
@@ -42,12 +42,21 @@ const quickSuggestions = [
   "Chest pain - what should I do?",
   "How to check blood pressure?",
   "Fever in children",
-  "Stomach pain after eating"
+  "Stomach pain after eating",
 ];
 
 const emergencyKeywords = [
-  "chest pain", "heart attack", "stroke", "breathing", "unconscious", 
-  "bleeding", "severe pain", "emergency", "urgent", "911", "ambulance"
+  "chest pain",
+  "heart attack",
+  "stroke",
+  "breathing",
+  "unconscious",
+  "bleeding",
+  "severe pain",
+  "emergency",
+  "urgent",
+  "911",
+  "ambulance",
 ];
 
 export default function AIChat() {
@@ -61,20 +70,22 @@ export default function AIChat() {
 
   // Initialize OpenAI (client-side - for demo only, should be server-side in production)
   const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
-  const isAIEnabled = import.meta.env.VITE_ENABLE_AI_CHAT === 'true';
+  const isAIEnabled = import.meta.env.VITE_ENABLE_AI_CHAT === "true";
 
-  const openai = apiKey && !apiKey.includes('demo') && !apiKey.includes('your_')
-    ? new OpenAI({
-        apiKey: apiKey,
-        dangerouslyAllowBrowser: true // Only for demo - use server-side in production
-      })
-    : null;
+  const openai =
+    apiKey && !apiKey.includes("demo") && !apiKey.includes("your_")
+      ? new OpenAI({
+          apiKey: apiKey,
+          dangerouslyAllowBrowser: true, // Only for demo - use server-side in production
+        })
+      : null;
 
   useEffect(() => {
     // Welcome message with API status
-    const welcomeText = openai && isAIEnabled
-      ? "Hello! I'm your advanced AI Health Assistant powered by ChatGPT. I can provide detailed health guidance, symptom analysis, and personalized recommendations. How can I help you today?"
-      : "Hello! I'm your AI Health Assistant. I can help you with basic health questions, symptoms guidance, and first aid information. For enhanced AI capabilities, configure the OpenAI API key. How can I assist you today?";
+    const welcomeText =
+      openai && isAIEnabled
+        ? "Hello! I'm your advanced AI Health Assistant powered by ChatGPT. I can provide detailed health guidance, symptom analysis, and personalized recommendations. How can I help you today?"
+        : "Hello! I'm your AI Health Assistant. I can help you with basic health questions, symptoms guidance, and first aid information. For enhanced AI capabilities, configure the OpenAI API key. How can I assist you today?";
 
     const welcomeMessage: Message = {
       id: "welcome",
@@ -86,8 +97,8 @@ export default function AIChat() {
         "Check symptoms",
         "First aid help",
         "Medication info",
-        "Emergency guidance"
-      ]
+        "Emergency guidance",
+      ],
     };
     setMessages([welcomeMessage]);
   }, [openai, isAIEnabled]);
@@ -104,7 +115,9 @@ export default function AIChat() {
     const lowerMessage = userMessage.toLowerCase();
 
     // Check for emergency keywords first
-    const isEmergency = emergencyKeywords.some(keyword => lowerMessage.includes(keyword));
+    const isEmergency = emergencyKeywords.some((keyword) =>
+      lowerMessage.includes(keyword),
+    );
 
     if (isEmergency) {
       return {
@@ -113,7 +126,11 @@ export default function AIChat() {
         sender: "ai",
         timestamp: new Date(),
         type: "emergency",
-        suggestions: ["Find nearest emergency room", "Call emergency services", "First aid guidance"]
+        suggestions: [
+          "Find nearest emergency room",
+          "Call emergency services",
+          "First aid guidance",
+        ],
       };
     }
 
@@ -130,12 +147,12 @@ export default function AIChat() {
                        Keep responses concise and practical. Always remind users to consult healthcare professionals for serious concerns.
                        If asked about emergencies, direct them to emergency services immediately.
                        Focus on general health education, basic first aid, and when to seek medical care.
-                       Be culturally sensitive to Lesotho and Southern African context.`
+                       Be culturally sensitive to Lesotho and Southern African context.`,
             },
             {
               role: "user",
-              content: userMessage
-            }
+              content: userMessage,
+            },
           ],
           max_tokens: 300,
           temperature: 0.7,
@@ -153,12 +170,14 @@ export default function AIChat() {
             sender: "ai",
             timestamp: new Date(),
             type: "text",
-            suggestions: suggestions
+            suggestions: suggestions,
           };
         }
       } catch (error) {
-        console.error('OpenAI API Error:', error);
-        setApiError('AI service temporarily unavailable. Using fallback responses.');
+        console.error("OpenAI API Error:", error);
+        setApiError(
+          "AI service temporarily unavailable. Using fallback responses.",
+        );
         // Fall through to fallback logic
       }
     }
@@ -176,11 +195,19 @@ export default function AIChat() {
     if (lowerMessage.includes("cold") || lowerMessage.includes("cough")) {
       return ["Cold remedies", "Symptom tracker", "Find pharmacy"];
     }
-    if (lowerMessage.includes("medicine") || lowerMessage.includes("medication")) {
+    if (
+      lowerMessage.includes("medicine") ||
+      lowerMessage.includes("medication")
+    ) {
       return ["Medication info", "Drug interactions", "Find pharmacy"];
     }
 
-    return ["Find healthcare", "Book appointment", "Health tips", "Emergency help"];
+    return [
+      "Find healthcare",
+      "Book appointment",
+      "Health tips",
+      "Emergency help",
+    ];
   };
 
   const generateFallbackResponse = (userMessage: string): Message => {
@@ -191,21 +218,50 @@ export default function AIChat() {
     let suggestions: string[] = [];
 
     if (lowerMessage.includes("headache") || lowerMessage.includes("fever")) {
-      response = "For headaches and fever, here are some general recommendations:\n\n• Rest in a quiet, dark room\n• Stay hydrated with water or herbal tea\n• Apply a cold compress to your forehead\n• Consider over-the-counter pain relievers (follow package instructions)\n• Monitor your temperature\n\nSeek medical attention if fever exceeds 39°C (102°F) or symptoms worsen.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
-      suggestions = ["Find nearby clinic", "Medication information", "When to see a doctor"];
+      response =
+        "For headaches and fever, here are some general recommendations:\n\n• Rest in a quiet, dark room\n• Stay hydrated with water or herbal tea\n• Apply a cold compress to your forehead\n• Consider over-the-counter pain relievers (follow package instructions)\n• Monitor your temperature\n\nSeek medical attention if fever exceeds 39°C (102°F) or symptoms worsen.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
+      suggestions = [
+        "Find nearby clinic",
+        "Medication information",
+        "When to see a doctor",
+      ];
     } else if (lowerMessage.includes("cut") || lowerMessage.includes("wound")) {
-      response = "For minor cuts and wounds:\n\n• Clean your hands first\n• Apply pressure to stop bleeding\n• Clean the wound with water\n• Apply antibiotic ointment if available\n• Cover with a clean bandage\n• Keep the wound dry and clean\n\nSeek medical care for deep cuts, excessive bleeding, or signs of infection.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
-      suggestions = ["First aid kit essentials", "Signs of infection", "Find pharmacy"];
-    } else if (lowerMessage.includes("covid") || lowerMessage.includes("coronavirus")) {
-      response = "Common COVID-19 symptoms include:\n\n• Fever or chills\n• Cough (usually dry)\n• Shortness of breath\n• Fatigue\n• Body aches\n• Loss of taste or smell\n• Sore throat\n• Runny nose\n\nIf you have symptoms, get tested and isolate yourself. Seek immediate care for severe symptoms like difficulty breathing.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
-      suggestions = ["COVID testing locations", "Isolation guidelines", "Find healthcare provider"];
+      response =
+        "For minor cuts and wounds:\n\n• Clean your hands first\n• Apply pressure to stop bleeding\n• Clean the wound with water\n• Apply antibiotic ointment if available\n• Cover with a clean bandage\n• Keep the wound dry and clean\n\nSeek medical care for deep cuts, excessive bleeding, or signs of infection.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
+      suggestions = [
+        "First aid kit essentials",
+        "Signs of infection",
+        "Find pharmacy",
+      ];
+    } else if (
+      lowerMessage.includes("covid") ||
+      lowerMessage.includes("coronavirus")
+    ) {
+      response =
+        "Common COVID-19 symptoms include:\n\n• Fever or chills\n• Cough (usually dry)\n• Shortness of breath\n• Fatigue\n• Body aches\n• Loss of taste or smell\n• Sore throat\n• Runny nose\n\nIf you have symptoms, get tested and isolate yourself. Seek immediate care for severe symptoms like difficulty breathing.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
+      suggestions = [
+        "COVID testing locations",
+        "Isolation guidelines",
+        "Find healthcare provider",
+      ];
     } else if (lowerMessage.includes("burn")) {
-      response = "For minor burns:\n\n• Remove from heat source immediately\n• Cool with running water for 10-20 minutes\n• Remove jewelry/clothing from burned area\n• Don't use ice, butter, or ointments initially\n• Cover with sterile bandage\n• Take over-the-counter pain relief\n\nSeek medical attention for large burns, burns on face/hands/genitals, or if blisters develop.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
-      suggestions = ["Emergency burn care", "Find burn treatment center", "When burns need surgery"];
+      response =
+        "For minor burns:\n\n• Remove from heat source immediately\n• Cool with running water for 10-20 minutes\n• Remove jewelry/clothing from burned area\n• Don't use ice, butter, or ointments initially\n• Cover with sterile bandage\n• Take over-the-counter pain relief\n\nSeek medical attention for large burns, burns on face/hands/genitals, or if blisters develop.\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
+      suggestions = [
+        "Emergency burn care",
+        "Find burn treatment center",
+        "When burns need surgery",
+      ];
     } else {
       // Generic health response
-      response = "I understand you're looking for health information. While I can provide general guidance, it's important to remember that I'm not a replacement for professional medical advice.\n\nFor specific symptoms or concerns, I recommend:\n• Consulting with a healthcare provider\n• Visiting a clinic for proper diagnosis\n• Calling emergency services for urgent situations\n\nCould you tell me more about what you're experiencing?\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
-      suggestions = ["Find healthcare provider", "Book appointment", "Emergency contacts", "Common symptoms"];
+      response =
+        "I understand you're looking for health information. While I can provide general guidance, it's important to remember that I'm not a replacement for professional medical advice.\n\nFor specific symptoms or concerns, I recommend:\n• Consulting with a healthcare provider\n• Visiting a clinic for proper diagnosis\n• Calling emergency services for urgent situations\n\nCould you tell me more about what you're experiencing?\n\n⚠️ Note: AI service is using fallback responses. Configure OpenAI API key for enhanced AI assistance.";
+      suggestions = [
+        "Find healthcare provider",
+        "Book appointment",
+        "Emergency contacts",
+        "Common symptoms",
+      ];
     }
 
     return {
@@ -214,7 +270,7 @@ export default function AIChat() {
       sender: "ai",
       timestamp: new Date(),
       type: "suggestions",
-      suggestions
+      suggestions,
     };
   };
 
@@ -225,10 +281,10 @@ export default function AIChat() {
       id: Date.now().toString() + "_user",
       text: inputMessage,
       sender: "user",
-      timestamp: new Date()
+      timestamp: new Date(),
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    setMessages((prev) => [...prev, userMessage]);
     const currentMessage = inputMessage;
     setInputMessage("");
     setIsTyping(true);
@@ -237,17 +293,17 @@ export default function AIChat() {
     try {
       // Generate AI response (with real API or fallback)
       const aiResponse = await generateAIResponse(currentMessage);
-      setMessages(prev => [...prev, aiResponse]);
+      setMessages((prev) => [...prev, aiResponse]);
     } catch (error) {
-      console.error('Error generating AI response:', error);
+      console.error("Error generating AI response:", error);
       const errorMessage: Message = {
         id: Date.now().toString(),
         text: "I'm sorry, I'm having trouble processing your request right now. Please try again or contact our support team if the issue persists.",
         sender: "ai",
         timestamp: new Date(),
-        suggestions: ["Try again", "Contact support", "Find healthcare"]
+        suggestions: ["Try again", "Contact support", "Find healthcare"],
       };
-      setMessages(prev => [...prev, errorMessage]);
+      setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsTyping(false);
     }
@@ -292,16 +348,18 @@ export default function AIChat() {
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Get instant health guidance 24/7. Our AI assistant can help with symptoms, 
-            first aid, and general health questions.
+            Get instant health guidance 24/7. Our AI assistant can help with
+            symptoms, first aid, and general health questions.
           </p>
 
           {/* Status Indicators */}
           <div className="flex items-center justify-center space-x-6 mt-6 text-sm">
             <div className="flex items-center space-x-2">
-              <div className={`w-3 h-3 rounded-full ${openai && isAIEnabled ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`}></div>
+              <div
+                className={`w-3 h-3 rounded-full ${openai && isAIEnabled ? "bg-green-500 animate-pulse" : "bg-yellow-500"}`}
+              ></div>
               <span className="text-muted-foreground">
-                {openai && isAIEnabled ? 'Advanced AI' : 'Basic AI'}
+                {openai && isAIEnabled ? "Advanced AI" : "Basic AI"}
               </span>
             </div>
             <div className="flex items-center space-x-2">
@@ -318,7 +376,8 @@ export default function AIChat() {
           {(!openai || !isAIEnabled) && (
             <div className="mt-4 mx-auto max-w-md">
               <div className="text-xs text-center p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
-                💡 For enhanced AI assistance, configure OpenAI API key in environment variables
+                💡 For enhanced AI assistance, configure OpenAI API key in
+                environment variables
               </div>
             </div>
           )}
@@ -370,7 +429,10 @@ export default function AIChat() {
                   <p className="text-sm text-red-700 mb-3">
                     For life-threatening emergencies, call immediately:
                   </p>
-                  <Button className="w-full bg-red-600 hover:bg-red-700" size="sm">
+                  <Button
+                    className="w-full bg-red-600 hover:bg-red-700"
+                    size="sm"
+                  >
                     <Phone className="w-4 h-4 mr-2" />
                     Call Emergency
                   </Button>
@@ -390,7 +452,9 @@ export default function AIChat() {
                         </AvatarFallback>
                       </Avatar>
                       <div>
-                        <h3 className="font-semibold text-health-text">HealthBot AI</h3>
+                        <h3 className="font-semibold text-health-text">
+                          HealthBot AI
+                        </h3>
                         <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                           <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                           <span>Online</span>
@@ -410,31 +474,48 @@ export default function AIChat() {
                       key={message.id}
                       className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}
                     >
-                      <div className={`flex space-x-3 max-w-[80%] ${message.sender === "user" ? "flex-row-reverse space-x-reverse" : ""}`}>
+                      <div
+                        className={`flex space-x-3 max-w-[80%] ${message.sender === "user" ? "flex-row-reverse space-x-reverse" : ""}`}
+                      >
                         <Avatar className="w-8 h-8 flex-shrink-0">
-                          <AvatarFallback className={message.sender === "user" 
-                            ? "bg-gradient-to-br from-primary to-secondary text-white" 
-                            : "bg-gradient-to-br from-purple-500 to-purple-600 text-white"
-                          }>
-                            {message.sender === "user" ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+                          <AvatarFallback
+                            className={
+                              message.sender === "user"
+                                ? "bg-gradient-to-br from-primary to-secondary text-white"
+                                : "bg-gradient-to-br from-purple-500 to-purple-600 text-white"
+                            }
+                          >
+                            {message.sender === "user" ? (
+                              <User className="w-4 h-4" />
+                            ) : (
+                              <Bot className="w-4 h-4" />
+                            )}
                           </AvatarFallback>
                         </Avatar>
-                        
+
                         <div className="space-y-2">
-                          <div className={`rounded-2xl px-4 py-3 ${
-                            message.sender === "user"
-                              ? "bg-gradient-to-r from-primary to-secondary text-white"
-                              : message.type === "emergency"
-                              ? "bg-gradient-to-r from-red-100 to-red-200 text-red-800 border-2 border-red-300"
-                              : "bg-gray-100 text-health-text"
-                          }`}>
-                            <p className="text-sm whitespace-pre-line">{message.text}</p>
+                          <div
+                            className={`rounded-2xl px-4 py-3 ${
+                              message.sender === "user"
+                                ? "bg-gradient-to-r from-primary to-secondary text-white"
+                                : message.type === "emergency"
+                                  ? "bg-gradient-to-r from-red-100 to-red-200 text-red-800 border-2 border-red-300"
+                                  : "bg-gray-100 text-health-text"
+                            }`}
+                          >
+                            <p className="text-sm whitespace-pre-line">
+                              {message.text}
+                            </p>
                           </div>
-                          
+
                           <div className="flex items-center space-x-2 text-xs text-muted-foreground">
                             <Clock className="w-3 h-3" />
-                            <span>{message.timestamp.toLocaleTimeString()}</span>
-                            {message.sender === "ai" && <CheckCircle2 className="w-3 h-3 text-green-500" />}
+                            <span>
+                              {message.timestamp.toLocaleTimeString()}
+                            </span>
+                            {message.sender === "ai" && (
+                              <CheckCircle2 className="w-3 h-3 text-green-500" />
+                            )}
                           </div>
 
                           {/* Suggestions */}
@@ -446,7 +527,9 @@ export default function AIChat() {
                                   variant="outline"
                                   size="sm"
                                   className="text-xs h-7 hover:bg-primary/5"
-                                  onClick={() => handleSuggestionClick(suggestion)}
+                                  onClick={() =>
+                                    handleSuggestionClick(suggestion)
+                                  }
                                 >
                                   {suggestion}
                                 </Button>
@@ -477,7 +560,7 @@ export default function AIChat() {
                       </div>
                     </div>
                   )}
-                  
+
                   <div ref={messagesEndRef} />
                 </div>
 
@@ -497,10 +580,12 @@ export default function AIChat() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 ${isListening ? 'text-red-500' : 'text-muted-foreground'}`}
+                        className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 ${isListening ? "text-red-500" : "text-muted-foreground"}`}
                         onClick={toggleVoiceInput}
                       >
-                        <Mic className={`w-4 h-4 ${isListening ? 'animate-pulse' : ''}`} />
+                        <Mic
+                          className={`w-4 h-4 ${isListening ? "animate-pulse" : ""}`}
+                        />
                       </Button>
                     </div>
                     <Button
@@ -511,7 +596,7 @@ export default function AIChat() {
                       <Send className="w-4 h-4" />
                     </Button>
                   </div>
-                  
+
                   {isListening && (
                     <div className="mt-2 text-center">
                       <Badge className="bg-red-100 text-red-700 animate-pulse">
@@ -519,9 +604,10 @@ export default function AIChat() {
                       </Badge>
                     </div>
                   )}
-                  
+
                   <p className="text-xs text-muted-foreground mt-2 text-center">
-                    ⚠️ AI responses are for informational purposes only. Always consult healthcare professionals for medical advice.
+                    ⚠️ AI responses are for informational purposes only. Always
+                    consult healthcare professionals for medical advice.
                   </p>
                 </div>
               </Card>

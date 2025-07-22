@@ -22,7 +22,7 @@ import {
   LogOut,
   Building,
   UserCheck,
-  Activity
+  Activity,
 } from "lucide-react";
 
 // Import dashboard components
@@ -38,70 +38,70 @@ import ReportsAnalytics from "./provider/ReportsAnalytics";
 import ClinicProfile from "./provider/ClinicProfile";
 
 const sidebarItems = [
-  { 
-    name: "Dashboard", 
-    href: "/provider", 
-    icon: Home, 
+  {
+    name: "Dashboard",
+    href: "/provider",
+    icon: Home,
     exact: true,
-    description: "Overview & Statistics"
+    description: "Overview & Statistics",
   },
-  { 
-    name: "Appointments", 
-    href: "/provider/appointments", 
+  {
+    name: "Appointments",
+    href: "/provider/appointments",
     icon: Calendar,
     badge: "12",
-    description: "Manage bookings"
+    description: "Manage bookings",
   },
-  { 
-    name: "Patient Records", 
-    href: "/provider/patients", 
+  {
+    name: "Patient Records",
+    href: "/provider/patients",
     icon: Users,
-    description: "Medical history"
+    description: "Medical history",
   },
-  { 
-    name: "Video Calls", 
-    href: "/provider/video", 
+  {
+    name: "Video Calls",
+    href: "/provider/video",
     icon: Video,
     badge: "Live",
-    description: "Telemedicine"
+    description: "Telemedicine",
   },
-  { 
-    name: "Services", 
-    href: "/provider/services", 
+  {
+    name: "Services",
+    href: "/provider/services",
     icon: Stethoscope,
-    description: "Manage offerings"
+    description: "Manage offerings",
   },
-  { 
-    name: "Schedule", 
-    href: "/provider/schedule", 
+  {
+    name: "Schedule",
+    href: "/provider/schedule",
     icon: Clock,
-    description: "Working hours"
+    description: "Working hours",
   },
-  { 
-    name: "Messages", 
-    href: "/provider/messages", 
+  {
+    name: "Messages",
+    href: "/provider/messages",
     icon: MessageSquare,
     badge: "3",
-    description: "Patient queries"
+    description: "Patient queries",
   },
-  { 
-    name: "Reviews", 
-    href: "/provider/reviews", 
+  {
+    name: "Reviews",
+    href: "/provider/reviews",
     icon: Star,
-    description: "Feedback"
+    description: "Feedback",
   },
-  { 
-    name: "Analytics", 
-    href: "/provider/analytics", 
+  {
+    name: "Analytics",
+    href: "/provider/analytics",
     icon: BarChart3,
-    description: "Reports & insights"
+    description: "Reports & insights",
   },
-  { 
-    name: "Profile", 
-    href: "/provider/profile", 
+  {
+    name: "Profile",
+    href: "/provider/profile",
     icon: Building,
-    description: "Clinic settings"
-  }
+    description: "Clinic settings",
+  },
 ];
 
 export default function ProviderDashboard() {
@@ -110,12 +110,16 @@ export default function ProviderDashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Redirect if not a provider
-  if (user?.role !== 'provider') {
+  if (user?.role !== "provider") {
     return <Navigate to="/app" replace />;
   }
 
   const getUserInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase();
   };
 
   const isActiveRoute = (href: string, exact?: boolean) => {
@@ -136,14 +140,20 @@ export default function ProviderDashboard() {
               size="sm"
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
             >
-              {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isSidebarOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </Button>
             <div className="flex items-center space-x-2">
               <UserCheck className="w-6 h-6 text-primary" />
-              <span className="font-semibold text-health-text">Provider Portal</span>
+              <span className="font-semibold text-health-text">
+                Provider Portal
+              </span>
             </div>
           </div>
-          
+
           <div className="flex items-center space-x-2">
             <Button variant="ghost" size="sm" className="relative">
               <Bell className="w-4 h-4" />
@@ -151,7 +161,7 @@ export default function ProviderDashboard() {
             </Button>
             <Avatar className="w-8 h-8">
               <AvatarFallback className="bg-green-500 text-white text-sm">
-                {getUserInitials(user?.name || '')}
+                {getUserInitials(user?.name || "")}
               </AvatarFallback>
             </Avatar>
           </div>
@@ -160,10 +170,11 @@ export default function ProviderDashboard() {
 
       <div className="flex">
         {/* Sidebar */}
-        <div className={`fixed inset-y-0 left-0 z-40 w-64 bg-white/95 backdrop-blur-md border-r border-health-border transform ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}>
-          
+        <div
+          className={`fixed inset-y-0 left-0 z-40 w-64 bg-white/95 backdrop-blur-md border-r border-health-border transform ${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0`}
+        >
           {/* Sidebar Header */}
           <div className="p-6 border-b border-health-border">
             <div className="flex items-center space-x-3">
@@ -171,8 +182,12 @@ export default function ProviderDashboard() {
                 <UserCheck className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="font-bold text-lg text-health-text">Provider Portal</h2>
-                <p className="text-sm text-muted-foreground">Healthcare Management</p>
+                <h2 className="font-bold text-lg text-health-text">
+                  Provider Portal
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Healthcare Management
+                </p>
               </div>
             </div>
           </div>
@@ -182,12 +197,16 @@ export default function ProviderDashboard() {
             <div className="flex items-center space-x-3">
               <Avatar className="w-12 h-12">
                 <AvatarFallback className="bg-green-500 text-white">
-                  {getUserInitials(user?.name || '')}
+                  {getUserInitials(user?.name || "")}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1">
-                <div className="font-semibold text-health-text">{user?.name}</div>
-                <div className="text-sm text-muted-foreground">{user?.email}</div>
+                <div className="font-semibold text-health-text">
+                  {user?.name}
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {user?.email}
+                </div>
                 <div className="flex items-center space-x-2 mt-1">
                   <Badge className="bg-green-100 text-green-700 text-xs">
                     <Activity className="w-3 h-3 mr-1" />
@@ -206,7 +225,7 @@ export default function ProviderDashboard() {
             {sidebarItems.map((item) => {
               const Icon = item.icon;
               const isActive = isActiveRoute(item.href, item.exact);
-              
+
               return (
                 <Link
                   key={item.href}
@@ -218,17 +237,21 @@ export default function ProviderDashboard() {
                       : "text-health-text hover:bg-health-bg-light hover:text-primary hover:shadow-sm"
                   }`}
                 >
-                  <Icon className={`w-5 h-5 transition-all duration-300 ${
-                    isActive ? 'text-primary animate-pulse' : 'group-hover:scale-110'
-                  }`} />
+                  <Icon
+                    className={`w-5 h-5 transition-all duration-300 ${
+                      isActive
+                        ? "text-primary animate-pulse"
+                        : "group-hover:scale-110"
+                    }`}
+                  />
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span>{item.name}</span>
                       {item.badge && (
-                        <Badge 
-                          variant={isActive ? "default" : "secondary"} 
+                        <Badge
+                          variant={isActive ? "default" : "secondary"}
                           className={`text-xs px-2 py-0.5 ${
-                            isActive ? 'bg-primary/20 text-primary' : ''
+                            isActive ? "bg-primary/20 text-primary" : ""
                           }`}
                         >
                           {item.badge}

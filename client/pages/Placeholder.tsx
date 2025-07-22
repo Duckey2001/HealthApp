@@ -9,9 +9,13 @@ interface PlaceholderPageProps {
   icon?: React.ReactNode;
 }
 
-export function PlaceholderPage({ title, description, icon }: PlaceholderPageProps) {
+export function PlaceholderPage({
+  title,
+  description,
+  icon,
+}: PlaceholderPageProps) {
   const location = useLocation();
-  
+
   const getPageTitle = () => {
     switch (location.pathname) {
       case "/find":
@@ -83,10 +87,11 @@ export function PlaceholderPage({ title, description, icon }: PlaceholderPagePro
                 🚧 This page is under development
               </p>
               <p className="text-sm text-muted-foreground">
-                We're working hard to bring you this feature. Check back soon or continue exploring other parts of the platform.
+                We're working hard to bring you this feature. Check back soon or
+                continue exploring other parts of the platform.
               </p>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild variant="outline" className="border-primary/20">
                 <Link to="/">
@@ -94,10 +99,11 @@ export function PlaceholderPage({ title, description, icon }: PlaceholderPagePro
                   Back to Home
                 </Link>
               </Button>
-              <Button asChild className="bg-gradient-to-r from-primary to-secondary">
-                <Link to="/find">
-                  Start Exploring
-                </Link>
+              <Button
+                asChild
+                className="bg-gradient-to-r from-primary to-secondary"
+              >
+                <Link to="/find">Start Exploring</Link>
               </Button>
             </div>
           </CardContent>
@@ -109,8 +115,8 @@ export function PlaceholderPage({ title, description, icon }: PlaceholderPagePro
 
 export default function Placeholder() {
   return (
-    <PlaceholderPage 
-      title="Coming Soon" 
+    <PlaceholderPage
+      title="Coming Soon"
       description="This feature is currently under development."
     />
   );

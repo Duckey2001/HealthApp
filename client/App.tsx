@@ -28,7 +28,7 @@ const App = () => (
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            
+
             {/* Protected App Routes */}
             <Route
               path="/app/*"
@@ -48,13 +48,16 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
-            
+
             {/* Legacy redirects for backward compatibility */}
             <Route path="/find" element={<Navigate to="/app/find" replace />} />
             <Route path="/book" element={<Navigate to="/app/book" replace />} />
             <Route path="/chat" element={<Navigate to="/app/chat" replace />} />
-            <Route path="/video" element={<Navigate to="/app/video" replace />} />
-            
+            <Route
+              path="/video"
+              element={<Navigate to="/app/video" replace />}
+            />
+
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

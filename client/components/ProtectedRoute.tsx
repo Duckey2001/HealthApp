@@ -1,15 +1,18 @@
-import { ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '@/contexts/AuthContext';
-import { Card, CardContent } from '@/components/ui/card';
-import { Loader2, Heart, Shield } from 'lucide-react';
+import { ReactNode } from "react";
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { Card, CardContent } from "@/components/ui/card";
+import { Loader2, Heart, Shield } from "lucide-react";
 
 interface ProtectedRouteProps {
   children: ReactNode;
-  requiredRole?: 'patient' | 'provider' | 'admin';
+  requiredRole?: "patient" | "provider" | "admin";
 }
 
-export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) {
+export function ProtectedRoute({
+  children,
+  requiredRole,
+}: ProtectedRouteProps) {
   const { user, isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
 
@@ -25,7 +28,9 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
             <div className="space-y-4">
               <div className="flex items-center justify-center space-x-2">
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                <span className="text-lg font-medium text-health-text">Loading HealthConnect+</span>
+                <span className="text-lg font-medium text-health-text">
+                  Loading HealthConnect+
+                </span>
               </div>
               <p className="text-muted-foreground">
                 Verifying your credentials...
@@ -56,12 +61,18 @@ export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) 
               <Shield className="w-8 h-8 text-white" />
             </div>
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold text-health-text">Access Restricted</h2>
+              <h2 className="text-xl font-semibold text-health-text">
+                Access Restricted
+              </h2>
               <p className="text-muted-foreground">
-                You don't have permission to access this area. This section is restricted to {requiredRole}s only.
+                You don't have permission to access this area. This section is
+                restricted to {requiredRole}s only.
               </p>
               <p className="text-sm text-muted-foreground">
-                Your current role: <span className="font-medium text-primary capitalize">{user?.role}</span>
+                Your current role:{" "}
+                <span className="font-medium text-primary capitalize">
+                  {user?.role}
+                </span>
               </p>
             </div>
           </CardContent>

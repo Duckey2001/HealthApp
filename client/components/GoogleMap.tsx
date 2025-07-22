@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { Loader } from '@googlemaps/js-api-loader';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { 
-  MapPin, 
-  Navigation, 
-  Loader2, 
+import { useEffect, useRef, useState } from "react";
+import { Loader } from "@googlemaps/js-api-loader";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  MapPin,
+  Navigation,
+  Loader2,
   AlertCircle,
   Star,
   Clock,
@@ -17,8 +17,8 @@ import {
   Pill,
   Activity,
   Shield,
-  AlertTriangle
-} from 'lucide-react';
+  AlertTriangle,
+} from "lucide-react";
 
 interface Provider {
   id: number;
@@ -31,7 +31,7 @@ interface Provider {
   openHours: string;
   phone: string;
   address: string;
-  status: 'Open' | 'Closed' | 'Busy' | 'Emergency Only';
+  status: "Open" | "Closed" | "Busy" | "Emergency Only";
   icon: any;
   coordinates: { x: number; y: number };
   waitTime: string;
@@ -45,7 +45,7 @@ interface Provider {
     cycling: string;
     driving: string;
   };
-  priceRange: '$' | '$$' | '$$$';
+  priceRange: "$" | "$$" | "$$$";
   lastUpdated: string;
   // For Google Maps - lat/lng coordinates
   lat?: number;
@@ -72,23 +72,28 @@ const convertMockToLatLng = (mockCoords: { x: number; y: number }) => {
   return { lat, lng };
 };
 
-export function GoogleMap({ 
-  providers, 
-  onProviderSelect, 
-  center = DEFAULT_CENTER, 
+export function GoogleMap({
+  providers,
+  onProviderSelect,
+  center = DEFAULT_CENTER,
   zoom = DEFAULT_ZOOM,
-  height = "600px"
+  height = "600px",
 }: GoogleMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [markers, setMarkers] = useState<google.maps.Marker[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
-  const [infoWindow, setInfoWindow] = useState<google.maps.InfoWindow | null>(null);
+  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(
+    null,
+  );
+  const [infoWindow, setInfoWindow] = useState<google.maps.InfoWindow | null>(
+    null,
+  );
 
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
-  const isGoogleMapsEnabled = import.meta.env.VITE_ENABLE_GOOGLE_MAPS === 'true';
+  const isGoogleMapsEnabled =
+    import.meta.env.VITE_ENABLE_GOOGLE_MAPS === "true";
 
   // Initialize Google Maps
   useEffect(() => {
@@ -100,32 +105,46 @@ export function GoogleMap({
     // Check if Google Maps is enabled
     if (!isGoogleMapsEnabled) {
       setIsLoading(false);
-      setError('Google Maps is disabled. Enable VITE_ENABLE_GOOGLE_MAPS=true in environment variables.');
+      setError(
+        "Google Maps is disabled. Enable VITE_ENABLE_GOOGLE_MAPS=true in environment variables.",
+      );
       return;
     }
 
     // Validate API key
-    if (!apiKey || apiKey.trim() === '' || apiKey.includes('demo') || apiKey.includes('your_') || apiKey.includes('replace') || apiKey.length < 20) {
+    if (
+      !apiKey ||
+      apiKey.trim() === "" ||
+      apiKey.includes("demo") ||
+      apiKey.includes("your_") ||
+      apiKey.includes("replace") ||
+      apiKey.length < 20
+    ) {
       setIsLoading(false);
-      setError('Invalid Google Maps API key. Please configure a valid API key in your .env.local file.');
+      setError(
+        "Invalid Google Maps API key. Please configure a valid API key in your .env.local file.",
+      );
       return;
     }
 
     // Add global error handler for Google Maps
     window.gm_authFailure = () => {
-      setError('Google Maps authentication failed. Please check your API key and billing settings.');
+      setError(
+        "Google Maps authentication failed. Please check your API key and billing settings.",
+      );
       setIsLoading(false);
     };
 
     const loader = new Loader({
       apiKey: apiKey,
-      version: 'weekly',
-      libraries: ['places'],
+      version: "weekly",
+      libraries: ["places"],
       retries: 3,
-      timeout: 10000
+      timeout: 10000,
     });
 
-    loader.load()
+    loader
+      .load()
       .then(() => {
         try {
           const mapInstance = new google.maps.Map(mapRef.current!, {
@@ -137,58 +156,75 @@ export function GoogleMap({
             zoomControl: true,
             styles: [
               {
-                featureType: 'poi.medical',
-                elementType: 'geometry',
-                stylers: [{ color: '#ffeaa7' }]
+                featureType: "poi.medical",
+                elementType: "geometry",
+                stylers: [{ color: "#ffeaa7" }],
               },
               {
-                featureType: 'poi.medical',
-                elementType: 'labels.text.fill',
-                stylers: [{ color: '#d63031' }]
-              }
-            ]
+                featureType: "poi.medical",
+                elementType: "labels.text.fill",
+                stylers: [{ color: "#d63031" }],
+              },
+            ],
           });
 
           // Test if map is working by adding a listener
-          const testListener = google.maps.event.addListener(mapInstance, 'tilesloaded', () => {
-            google.maps.event.removeListener(testListener);
-            setMap(mapInstance);
-            setIsLoading(false);
-            setError(null);
+          const testListener = google.maps.event.addListener(
+            mapInstance,
+            "tilesloaded",
+            () => {
+              google.maps.event.removeListener(testListener);
+              setMap(mapInstance);
+              setIsLoading(false);
+              setError(null);
 
-            // Initialize InfoWindow
-            const infoWindowInstance = new google.maps.InfoWindow();
-            setInfoWindow(infoWindowInstance);
-          });
+              // Initialize InfoWindow
+              const infoWindowInstance = new google.maps.InfoWindow();
+              setInfoWindow(infoWindowInstance);
+            },
+          );
 
           // Timeout fallback
           setTimeout(() => {
             if (isLoading) {
-              setError('Google Maps is taking too long to load. Please check your internet connection.');
+              setError(
+                "Google Maps is taking too long to load. Please check your internet connection.",
+              );
               setIsLoading(false);
             }
           }, 15000);
-
         } catch (mapError) {
-          console.error('Error creating Google Map instance:', mapError);
-          setError('Failed to create map instance. Please check your API key permissions.');
+          console.error("Error creating Google Map instance:", mapError);
+          setError(
+            "Failed to create map instance. Please check your API key permissions.",
+          );
           setIsLoading(false);
         }
       })
       .catch((error) => {
-        console.error('Error loading Google Maps API:', error);
+        console.error("Error loading Google Maps API:", error);
 
         // Provide specific error messages based on error type
-        if (error.message.includes('InvalidKeyMapError')) {
-          setError('Invalid Google Maps API key. Please check your API key in the Google Cloud Console.');
-        } else if (error.message.includes('RefererNotAllowedMapError')) {
-          setError('API key domain restriction error. Please add your domain to the API key restrictions.');
-        } else if (error.message.includes('QuotaExceededError')) {
-          setError('Google Maps API quota exceeded. Please check your billing and usage limits.');
-        } else if (error.message.includes('RequestDeniedMapError')) {
-          setError('Google Maps API request denied. Please check that Maps JavaScript API is enabled.');
+        if (error.message.includes("InvalidKeyMapError")) {
+          setError(
+            "Invalid Google Maps API key. Please check your API key in the Google Cloud Console.",
+          );
+        } else if (error.message.includes("RefererNotAllowedMapError")) {
+          setError(
+            "API key domain restriction error. Please add your domain to the API key restrictions.",
+          );
+        } else if (error.message.includes("QuotaExceededError")) {
+          setError(
+            "Google Maps API quota exceeded. Please check your billing and usage limits.",
+          );
+        } else if (error.message.includes("RequestDeniedMapError")) {
+          setError(
+            "Google Maps API request denied. Please check that Maps JavaScript API is enabled.",
+          );
         } else {
-          setError(`Google Maps error: ${error.message}. Please check your API configuration.`);
+          setError(
+            `Google Maps error: ${error.message}. Please check your API configuration.`,
+          );
         }
 
         setIsLoading(false);
@@ -206,30 +242,34 @@ export function GoogleMap({
     if (!map || !providers.length) return;
 
     // Clear existing markers
-    markers.forEach(marker => marker.setMap(null));
+    markers.forEach((marker) => marker.setMap(null));
     setMarkers([]);
 
     const newMarkers: google.maps.Marker[] = [];
 
     providers.forEach((provider) => {
       // Convert mock coordinates to real lat/lng
-      const position = provider.lat && provider.lng 
-        ? { lat: provider.lat, lng: provider.lng }
-        : convertMockToLatLng(provider.coordinates);
+      const position =
+        provider.lat && provider.lng
+          ? { lat: provider.lat, lng: provider.lng }
+          : convertMockToLatLng(provider.coordinates);
 
       // Create custom marker icon based on provider type
       const getMarkerIcon = (provider: Provider) => {
-        let color = '#3b82f6'; // default blue
-        if (provider.isEmergency) color = '#ef4444'; // red for emergency
-        else if (provider.type === 'Hospital') color = '#059669'; // green for hospitals
-        else if (provider.type === 'Pharmacy') color = '#7c3aed'; // purple for pharmacies
-        else if (provider.verified) color = '#0891b2'; // cyan for verified
+        let color = "#3b82f6"; // default blue
+        if (provider.isEmergency)
+          color = "#ef4444"; // red for emergency
+        else if (provider.type === "Hospital")
+          color = "#059669"; // green for hospitals
+        else if (provider.type === "Pharmacy")
+          color = "#7c3aed"; // purple for pharmacies
+        else if (provider.verified) color = "#0891b2"; // cyan for verified
 
         return {
           path: google.maps.SymbolPath.CIRCLE,
           fillColor: color,
           fillOpacity: 1,
-          strokeColor: '#ffffff',
+          strokeColor: "#ffffff",
           strokeWeight: 2,
           scale: provider.isEmergency ? 12 : 8,
         };
@@ -244,7 +284,7 @@ export function GoogleMap({
       });
 
       // Add click listener to marker
-      marker.addListener('click', () => {
+      marker.addListener("click", () => {
         setSelectedProvider(provider);
         onProviderSelect?.(provider);
 
@@ -265,10 +305,10 @@ export function GoogleMap({
   // Create info window content
   const createInfoWindowContent = (provider: Provider) => {
     const getIconHtml = (provider: Provider) => {
-      if (provider.type === 'Hospital') return '🏥';
-      if (provider.type === 'Pharmacy') return '💊';
-      if (provider.type === 'Clinic') return '🏥';
-      return '❤️';
+      if (provider.type === "Hospital") return "🏥";
+      if (provider.type === "Pharmacy") return "💊";
+      if (provider.type === "Clinic") return "🏥";
+      return "❤️";
     };
 
     return `
@@ -278,20 +318,20 @@ export function GoogleMap({
           <div>
             <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: #1f2937;">
               ${provider.name}
-              ${provider.verified ? '<span style="color: #059669; font-size: 12px;">✓</span>' : ''}
+              ${provider.verified ? '<span style="color: #059669; font-size: 12px;">✓</span>' : ""}
             </h3>
             <p style="margin: 0; font-size: 12px; color: #6b7280;">${provider.type}</p>
           </div>
         </div>
         
         <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
-          <span style="background: ${provider.status === 'Open' ? '#dcfce7' : '#fee2e2'}; 
-                       color: ${provider.status === 'Open' ? '#166534' : '#991b1b'}; 
+          <span style="background: ${provider.status === "Open" ? "#dcfce7" : "#fee2e2"}; 
+                       color: ${provider.status === "Open" ? "#166534" : "#991b1b"}; 
                        padding: 2px 6px; border-radius: 4px; font-size: 11px;">
             ${provider.status}
           </span>
-          ${provider.is24x7 ? '<span style="background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px; font-size: 11px;">24/7</span>' : ''}
-          ${provider.isEmergency ? '<span style="background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-size: 11px;">Emergency</span>' : ''}
+          ${provider.is24x7 ? '<span style="background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px; font-size: 11px;">24/7</span>' : ""}
+          ${provider.isEmergency ? '<span style="background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-size: 11px;">Emergency</span>' : ""}
         </div>
         
         <div style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">
@@ -302,7 +342,7 @@ export function GoogleMap({
         </div>
         
         <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">
-          Services: ${provider.services.slice(0, 3).join(', ')}${provider.services.length > 3 ? '...' : ''}
+          Services: ${provider.services.slice(0, 3).join(", ")}${provider.services.length > 3 ? "..." : ""}
         </div>
         
         <button onclick="window.openDirections('${provider.lat || convertMockToLatLng(provider.coordinates).lat}', '${provider.lng || convertMockToLatLng(provider.coordinates).lng}')" 
@@ -317,42 +357,57 @@ export function GoogleMap({
   useEffect(() => {
     (window as any).openDirections = (lat: number, lng: number) => {
       const url = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-      window.open(url, '_blank');
+      window.open(url, "_blank");
     };
   }, []);
 
   // Fallback UI when Google Maps is not available
   if (!isGoogleMapsEnabled || error) {
-    const isApiKeyIssue = error && (error.includes('API key') || error.includes('authentication') || error.includes('Invalid'));
+    const isApiKeyIssue =
+      error &&
+      (error.includes("API key") ||
+        error.includes("authentication") ||
+        error.includes("Invalid"));
 
     return (
       <Card className="h-full min-h-[400px]">
         <CardContent className="flex flex-col items-center justify-center h-full p-8 text-center">
-          <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
-            isApiKeyIssue ? 'bg-red-100' : 'bg-gray-100'
-          }`}>
+          <div
+            className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${
+              isApiKeyIssue ? "bg-red-100" : "bg-gray-100"
+            }`}
+          >
             {isApiKeyIssue ? (
               <AlertCircle className="w-8 h-8 text-red-500" />
             ) : (
               <MapPin className="w-8 h-8 text-gray-400" />
             )}
           </div>
-          <h3 className={`text-lg font-semibold mb-2 ${
-            isApiKeyIssue ? 'text-red-900' : 'text-gray-900'
-          }`}>
-            {isApiKeyIssue ? 'Google Maps Configuration Error' : 'Interactive Map Preview'}
+          <h3
+            className={`text-lg font-semibold mb-2 ${
+              isApiKeyIssue ? "text-red-900" : "text-gray-900"
+            }`}
+          >
+            {isApiKeyIssue
+              ? "Google Maps Configuration Error"
+              : "Interactive Map Preview"}
           </h3>
-          <p className={`mb-4 max-w-md ${
-            isApiKeyIssue ? 'text-red-600' : 'text-gray-600'
-          }`}>
-            {error || 'Configure Google Maps API key to enable interactive map with real-time location data.'}
+          <p
+            className={`mb-4 max-w-md ${
+              isApiKeyIssue ? "text-red-600" : "text-gray-600"
+            }`}
+          >
+            {error ||
+              "Configure Google Maps API key to enable interactive map with real-time location data."}
           </p>
-          
+
           {/* Show providers list instead */}
           <div className="w-full max-w-md space-y-2">
-            <h4 className="font-medium text-gray-700 mb-3">Available Providers:</h4>
+            <h4 className="font-medium text-gray-700 mb-3">
+              Available Providers:
+            </h4>
             {providers.slice(0, 3).map((provider) => (
-              <div 
+              <div
                 key={provider.id}
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100"
                 onClick={() => onProviderSelect?.(provider)}
@@ -363,10 +418,15 @@ export function GoogleMap({
                   </div>
                   <div>
                     <p className="font-medium text-sm">{provider.name}</p>
-                    <p className="text-xs text-gray-500">{provider.distance} away</p>
+                    <p className="text-xs text-gray-500">
+                      {provider.distance} away
+                    </p>
                   </div>
                 </div>
-                <Badge variant={provider.status === 'Open' ? 'default' : 'secondary'} className="text-xs">
+                <Badge
+                  variant={provider.status === "Open" ? "default" : "secondary"}
+                  className="text-xs"
+                >
                   {provider.status}
                 </Badge>
               </div>
@@ -377,34 +437,59 @@ export function GoogleMap({
               </p>
             )}
           </div>
-          
-          <div className={`mt-6 p-4 rounded-lg ${
-            isApiKeyIssue ? 'bg-red-50 border border-red-200' : 'bg-blue-50'
-          }`}>
-            <h5 className={`font-medium mb-2 ${
-              isApiKeyIssue ? 'text-red-900' : 'text-blue-900'
-            }`}>
-              {isApiKeyIssue ? 'Fix Google Maps Setup' : 'Enable Google Maps'}
+
+          <div
+            className={`mt-6 p-4 rounded-lg ${
+              isApiKeyIssue ? "bg-red-50 border border-red-200" : "bg-blue-50"
+            }`}
+          >
+            <h5
+              className={`font-medium mb-2 ${
+                isApiKeyIssue ? "text-red-900" : "text-blue-900"
+              }`}
+            >
+              {isApiKeyIssue ? "Fix Google Maps Setup" : "Enable Google Maps"}
             </h5>
-            <p className={`text-sm mb-3 ${
-              isApiKeyIssue ? 'text-red-700' : 'text-blue-700'
-            }`}>
-              {isApiKeyIssue ? 'Follow these steps to fix the API key error:' : 'To see providers on an interactive map:'}
+            <p
+              className={`text-sm mb-3 ${
+                isApiKeyIssue ? "text-red-700" : "text-blue-700"
+              }`}
+            >
+              {isApiKeyIssue
+                ? "Follow these steps to fix the API key error:"
+                : "To see providers on an interactive map:"}
             </p>
-            <ol className={`text-xs space-y-1 text-left ${
-              isApiKeyIssue ? 'text-red-600' : 'text-blue-600'
-            }`}>
-              <li>1. Go to <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" className="underline">Google Cloud Console</a></li>
-              <li>2. Create/select a project and enable "Maps JavaScript API"</li>
+            <ol
+              className={`text-xs space-y-1 text-left ${
+                isApiKeyIssue ? "text-red-600" : "text-blue-600"
+              }`}
+            >
+              <li>
+                1. Go to{" "}
+                <a
+                  href="https://console.cloud.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  Google Cloud Console
+                </a>
+              </li>
+              <li>
+                2. Create/select a project and enable "Maps JavaScript API"
+              </li>
               <li>3. Create an API key with proper restrictions</li>
               <li>4. Add billing information (required for Maps API)</li>
-              <li>5. Update your .env.local: VITE_GOOGLE_MAPS_API_KEY=your_key</li>
+              <li>
+                5. Update your .env.local: VITE_GOOGLE_MAPS_API_KEY=your_key
+              </li>
               <li>6. Set VITE_ENABLE_GOOGLE_MAPS=true</li>
               <li>7. Restart your development server</li>
             </ol>
             {isApiKeyIssue && (
               <div className="mt-3 p-2 bg-red-100 rounded text-xs text-red-800">
-                <strong>Common issues:</strong> Invalid key format, API not enabled, billing not set up, domain restrictions
+                <strong>Common issues:</strong> Invalid key format, API not
+                enabled, billing not set up, domain restrictions
               </div>
             )}
           </div>
@@ -420,20 +505,22 @@ export function GoogleMap({
           <div className="flex items-center justify-center h-96">
             <div className="text-center">
               <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-2" />
-              <p className="text-sm text-gray-600">Loading interactive map...</p>
+              <p className="text-sm text-gray-600">
+                Loading interactive map...
+              </p>
             </div>
           </div>
         )}
-        
-        <div 
-          ref={mapRef} 
-          style={{ 
+
+        <div
+          ref={mapRef}
+          style={{
             height: height,
-            width: '100%',
-            display: isLoading ? 'none' : 'block'
-          }} 
+            width: "100%",
+            display: isLoading ? "none" : "block",
+          }}
         />
-        
+
         {/* Map Controls */}
         {map && !isLoading && (
           <div className="absolute top-4 right-4 space-y-2">
@@ -446,24 +533,24 @@ export function GoogleMap({
                   navigator.geolocation.getCurrentPosition((position) => {
                     const userLocation = {
                       lat: position.coords.latitude,
-                      lng: position.coords.longitude
+                      lng: position.coords.longitude,
                     };
                     map.setCenter(userLocation);
                     map.setZoom(15);
-                    
+
                     // Add user location marker
                     new google.maps.Marker({
                       position: userLocation,
                       map: map,
-                      title: 'Your Location',
+                      title: "Your Location",
                       icon: {
                         path: google.maps.SymbolPath.CIRCLE,
-                        fillColor: '#4285f4',
+                        fillColor: "#4285f4",
                         fillOpacity: 1,
-                        strokeColor: '#ffffff',
+                        strokeColor: "#ffffff",
                         strokeWeight: 2,
                         scale: 8,
-                      }
+                      },
                     });
                   });
                 }
@@ -474,7 +561,7 @@ export function GoogleMap({
             </Button>
           </div>
         )}
-        
+
         {/* Legend */}
         {map && !isLoading && (
           <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">

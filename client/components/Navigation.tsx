@@ -11,11 +11,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { 
-  MapPin, 
-  Calendar, 
-  MessageCircle, 
-  Video, 
+import {
+  MapPin,
+  Calendar,
+  MessageCircle,
+  Video,
   Heart,
   Menu,
   X,
@@ -27,7 +27,7 @@ import {
   Settings,
   LogOut,
   Shield,
-  UserCheck
+  UserCheck,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -44,78 +44,96 @@ export function Navigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate("/");
   };
 
   const navItems = [
-    { 
-      name: "Find Healthcare", 
-      href: "/app/find", 
-      icon: MapPin, 
+    {
+      name: "Find Healthcare",
+      href: "/app/find",
+      icon: MapPin,
       badge: "200+",
-      description: "Discover nearby providers"
+      description: "Discover nearby providers",
     },
-    { 
-      name: "Book Appointment", 
-      href: "/app/book", 
-      icon: Calendar, 
+    {
+      name: "Book Appointment",
+      href: "/app/book",
+      icon: Calendar,
       badge: "New",
-      description: "Schedule your visit"
+      description: "Schedule your visit",
     },
-    { 
-      name: "AI Assistant", 
-      href: "/app/chat", 
-      icon: MessageCircle, 
+    {
+      name: "AI Assistant",
+      href: "/app/chat",
+      icon: MessageCircle,
       badge: "24/7",
-      description: "Instant health guidance"
+      description: "Instant health guidance",
     },
-    { 
-      name: "Video Calls", 
-      href: "/app/video", 
-      icon: Video, 
+    {
+      name: "Video Calls",
+      href: "/app/video",
+      icon: Video,
       badge: "HD",
-      description: "Remote consultations"
+      description: "Remote consultations",
     },
   ];
 
   const getUserInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    return name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase();
   };
 
   const getRoleColor = (role: string) => {
     switch (role) {
-      case 'provider': return 'bg-green-500';
-      case 'admin': return 'bg-purple-500';
-      default: return 'bg-primary';
+      case "provider":
+        return "bg-green-500";
+      case "admin":
+        return "bg-purple-500";
+      default:
+        return "bg-primary";
     }
   };
 
   const getRoleBadge = (role: string) => {
     switch (role) {
-      case 'provider': return { label: 'Provider', icon: UserCheck };
-      case 'admin': return { label: 'Admin', icon: Shield };
-      default: return { label: 'Patient', icon: User };
+      case "provider":
+        return { label: "Provider", icon: UserCheck };
+      case "admin":
+        return { label: "Admin", icon: Shield };
+      default:
+        return { label: "Patient", icon: User };
     }
   };
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/95 backdrop-blur-md border-b border-health-border shadow-lg' 
-        : 'bg-white/95 backdrop-blur-sm border-b border-health-border'
-    }`}>
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-health-border shadow-lg"
+          : "bg-white/95 backdrop-blur-sm border-b border-health-border"
+      }`}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo with Animation */}
-          <Link to="/app" className="flex items-center space-x-2 font-bold text-xl text-health-text group">
+          <Link
+            to="/app"
+            className="flex items-center space-x-2 font-bold text-xl text-health-text group"
+          >
             <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
-              <Heart className="w-5 h-5 text-white group-hover:animate-pulse" fill="currentColor" />
+              <Heart
+                className="w-5 h-5 text-white group-hover:animate-pulse"
+                fill="currentColor"
+              />
             </div>
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent group-hover:from-secondary group-hover:to-primary transition-all duration-300">
               HealthConnect+
@@ -138,20 +156,24 @@ export function Navigation() {
                         : "text-health-text hover:bg-health-bg-light hover:text-primary hover:shadow-md"
                     }`}
                   >
-                    <Icon className={`w-4 h-4 transition-all duration-300 ${isActive ? 'animate-pulse' : 'group-hover:scale-110'}`} />
+                    <Icon
+                      className={`w-4 h-4 transition-all duration-300 ${isActive ? "animate-pulse" : "group-hover:scale-110"}`}
+                    />
                     <span>{item.name}</span>
                     {item.badge && (
-                      <Badge 
-                        variant="secondary" 
+                      <Badge
+                        variant="secondary"
                         className={`text-xs px-1.5 py-0.5 transition-all duration-300 ${
-                          isActive ? 'bg-primary/20 text-primary' : 'bg-secondary/20 text-secondary'
+                          isActive
+                            ? "bg-primary/20 text-primary"
+                            : "bg-secondary/20 text-secondary"
                         }`}
                       >
                         {item.badge}
                       </Badge>
                     )}
                   </Link>
-                  
+
                   {/* Tooltip */}
                   <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 px-3 py-2 bg-black/80 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
                     {item.description}
@@ -166,7 +188,11 @@ export function Navigation() {
           <div className="hidden md:flex items-center space-x-3">
             {/* Notifications */}
             <div className="relative">
-              <Button variant="ghost" size="sm" className="relative hover:bg-primary/5 transition-colors">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="relative hover:bg-primary/5 transition-colors"
+              >
                 <Bell className="w-4 h-4" />
                 {hasNotifications && (
                   <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse">
@@ -185,15 +211,24 @@ export function Navigation() {
             {/* User Menu */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center space-x-2 p-2 hover:bg-primary/5 transition-colors">
+                <Button
+                  variant="ghost"
+                  className="flex items-center space-x-2 p-2 hover:bg-primary/5 transition-colors"
+                >
                   <Avatar className="w-8 h-8">
-                    <AvatarFallback className={`${getRoleColor(user?.role || 'patient')} text-white text-sm font-semibold`}>
-                      {user ? getUserInitials(user.name) : 'U'}
+                    <AvatarFallback
+                      className={`${getRoleColor(user?.role || "patient")} text-white text-sm font-semibold`}
+                    >
+                      {user ? getUserInitials(user.name) : "U"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="text-left hidden lg:block">
-                    <div className="text-sm font-medium text-health-text">{user?.name}</div>
-                    <div className="text-xs text-muted-foreground capitalize">{user?.role}</div>
+                    <div className="text-sm font-medium text-health-text">
+                      {user?.name}
+                    </div>
+                    <div className="text-xs text-muted-foreground capitalize">
+                      {user?.role}
+                    </div>
                   </div>
                   <ChevronDown className="w-4 h-4 text-muted-foreground" />
                 </Button>
@@ -202,21 +237,29 @@ export function Navigation() {
                 <DropdownMenuLabel>
                   <div className="flex items-center space-x-2">
                     <Avatar className="w-10 h-10">
-                      <AvatarFallback className={`${getRoleColor(user?.role || 'patient')} text-white`}>
-                        {user ? getUserInitials(user.name) : 'U'}
+                      <AvatarFallback
+                        className={`${getRoleColor(user?.role || "patient")} text-white`}
+                      >
+                        {user ? getUserInitials(user.name) : "U"}
                       </AvatarFallback>
                     </Avatar>
                     <div>
                       <p className="font-medium">{user?.name}</p>
-                      <p className="text-sm text-muted-foreground">{user?.email}</p>
+                      <p className="text-sm text-muted-foreground">
+                        {user?.email}
+                      </p>
                       <div className="flex items-center space-x-1 mt-1">
                         {(() => {
-                          const roleBadge = getRoleBadge(user?.role || 'patient');
+                          const roleBadge = getRoleBadge(
+                            user?.role || "patient",
+                          );
                           const RoleIcon = roleBadge.icon;
                           return (
                             <>
                               <RoleIcon className="w-3 h-3" />
-                              <span className="text-xs capitalize">{roleBadge.label}</span>
+                              <span className="text-xs capitalize">
+                                {roleBadge.label}
+                              </span>
                               {user?.isVerified && (
                                 <Shield className="w-3 h-3 text-green-500" />
                               )}
@@ -247,7 +290,7 @@ export function Navigation() {
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem 
+                <DropdownMenuItem
                   onClick={handleLogout}
                   className="cursor-pointer text-red-600 focus:text-red-600"
                 >
@@ -264,10 +307,14 @@ export function Navigation() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <div className="relative w-5 h-5">
-              <div className={`absolute inset-0 transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 opacity-0' : 'rotate-0 opacity-100'}`}>
+              <div
+                className={`absolute inset-0 transition-all duration-300 ${isMobileMenuOpen ? "rotate-45 opacity-0" : "rotate-0 opacity-100"}`}
+              >
                 <Menu className="w-5 h-5" />
               </div>
-              <div className={`absolute inset-0 transition-all duration-300 ${isMobileMenuOpen ? 'rotate-0 opacity-100' : '-rotate-45 opacity-0'}`}>
+              <div
+                className={`absolute inset-0 transition-all duration-300 ${isMobileMenuOpen ? "rotate-0 opacity-100" : "-rotate-45 opacity-0"}`}
+              >
                 <X className="w-5 h-5" />
               </div>
             </div>
@@ -275,29 +322,39 @@ export function Navigation() {
         </div>
 
         {/* Mobile Navigation with Slide Animation */}
-        <div className={`md:hidden overflow-hidden transition-all duration-300 ${
-          isMobileMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-        }`}>
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-300 ${
+            isMobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
           <div className="py-4 border-t border-health-border">
             {/* User Info */}
             <div className="px-4 pb-4 border-b border-health-border">
               <div className="flex items-center space-x-3">
                 <Avatar className="w-12 h-12">
-                  <AvatarFallback className={`${getRoleColor(user?.role || 'patient')} text-white`}>
-                    {user ? getUserInitials(user.name) : 'U'}
+                  <AvatarFallback
+                    className={`${getRoleColor(user?.role || "patient")} text-white`}
+                  >
+                    {user ? getUserInitials(user.name) : "U"}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <div className="font-medium text-health-text">{user?.name}</div>
-                  <div className="text-sm text-muted-foreground">{user?.email}</div>
+                  <div className="font-medium text-health-text">
+                    {user?.name}
+                  </div>
+                  <div className="text-sm text-muted-foreground">
+                    {user?.email}
+                  </div>
                   <div className="flex items-center space-x-1 mt-1">
                     {(() => {
-                      const roleBadge = getRoleBadge(user?.role || 'patient');
+                      const roleBadge = getRoleBadge(user?.role || "patient");
                       const RoleIcon = roleBadge.icon;
                       return (
                         <>
                           <RoleIcon className="w-3 h-3" />
-                          <span className="text-xs capitalize">{roleBadge.label}</span>
+                          <span className="text-xs capitalize">
+                            {roleBadge.label}
+                          </span>
                           {user?.isVerified && (
                             <Shield className="w-3 h-3 text-green-500" />
                           )}
@@ -317,9 +374,9 @@ export function Navigation() {
                   <div
                     key={item.href}
                     className={`transform transition-all duration-300 ${
-                      isMobileMenuOpen 
-                        ? 'translate-x-0 opacity-100' 
-                        : 'translate-x-full opacity-0'
+                      isMobileMenuOpen
+                        ? "translate-x-0 opacity-100"
+                        : "translate-x-full opacity-0"
                     }`}
                     style={{ transitionDelay: `${index * 100}ms` }}
                   >
@@ -336,7 +393,9 @@ export function Navigation() {
                         <Icon className="w-5 h-5" />
                         <div>
                           <div>{item.name}</div>
-                          <div className="text-xs text-muted-foreground">{item.description}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {item.description}
+                          </div>
                         </div>
                       </div>
                       {item.badge && (
@@ -348,14 +407,16 @@ export function Navigation() {
                   </div>
                 );
               })}
-              
+
               {/* Mobile Actions */}
-              <div className={`flex flex-col space-y-2 pt-4 border-t border-health-border transform transition-all duration-500 ${
-                isMobileMenuOpen 
-                  ? 'translate-x-0 opacity-100' 
-                  : 'translate-x-full opacity-0'
-              }`}>
-                <Link 
+              <div
+                className={`flex flex-col space-y-2 pt-4 border-t border-health-border transform transition-all duration-500 ${
+                  isMobileMenuOpen
+                    ? "translate-x-0 opacity-100"
+                    : "translate-x-full opacity-0"
+                }`}
+              >
+                <Link
                   to="/app/profile"
                   className="flex items-center px-4 py-2 text-sm text-muted-foreground hover:text-health-text"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -363,7 +424,7 @@ export function Navigation() {
                   <User className="w-4 h-4 mr-2" />
                   Profile
                 </Link>
-                <Link 
+                <Link
                   to="/app/settings"
                   className="flex items-center px-4 py-2 text-sm text-muted-foreground hover:text-health-text"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -371,8 +432,8 @@ export function Navigation() {
                   <Settings className="w-4 h-4 mr-2" />
                   Settings
                 </Link>
-                <Button 
-                  variant="ghost" 
+                <Button
+                  variant="ghost"
                   className="justify-start mx-2 text-red-600 hover:text-red-700 hover:bg-red-50"
                   onClick={() => {
                     setIsMobileMenuOpen(false);

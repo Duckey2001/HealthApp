@@ -19,7 +19,7 @@ import {
   Loader2,
   Zap,
   Shield,
-  Sparkles
+  Sparkles,
 } from "lucide-react";
 
 export default function Login() {
@@ -34,12 +34,15 @@ export default function Login() {
 
   const [formData, setFormData] = useState({
     email: prefillEmail,
-    password: ""
+    password: "",
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
+  const [validationErrors, setValidationErrors] = useState<
+    Record<string, string>
+  >({});
   const [isFormValid, setIsFormValid] = useState(false);
-  const [showSuccessMessage, setShowSuccessMessage] = useState(!!registrationSuccess);
+  const [showSuccessMessage, setShowSuccessMessage] =
+    useState(!!registrationSuccess);
 
   useEffect(() => {
     clearError();
@@ -48,17 +51,21 @@ export default function Login() {
   useEffect(() => {
     // Validate form
     const errors: Record<string, string> = {};
-    
+
     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       errors.email = "Please enter a valid email address";
     }
-    
+
     if (formData.password && formData.password.length < 6) {
       errors.password = "Password must be at least 6 characters";
     }
-    
+
     setValidationErrors(errors);
-    setIsFormValid(formData.email.length > 0 && formData.password.length > 0 && Object.keys(errors).length === 0);
+    setIsFormValid(
+      formData.email.length > 0 &&
+        formData.password.length > 0 &&
+        Object.keys(errors).length === 0,
+    );
   }, [formData]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -69,17 +76,19 @@ export default function Login() {
     const success = await login(formData.email, formData.password);
     if (success) {
       // Check user role and redirect accordingly
-      const userData = JSON.parse(localStorage.getItem('healthconnect_user') || '{}');
-      if (userData.role === 'provider') {
-        navigate('/provider');
+      const userData = JSON.parse(
+        localStorage.getItem("healthconnect_user") || "{}",
+      );
+      if (userData.role === "provider") {
+        navigate("/provider");
       } else {
-        navigate('/app');
+        navigate("/app");
       }
     }
   };
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
     clearError();
   };
 
@@ -88,7 +97,10 @@ export default function Login() {
       {/* Animated Background */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float" style={{animationDelay: '2s'}}></div>
+        <div
+          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float"
+          style={{ animationDelay: "2s" }}
+        ></div>
       </div>
 
       {/* Header */}
@@ -107,7 +119,7 @@ export default function Login() {
                 HealthConnect+
               </span>
             </Link>
-            
+
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <Shield className="w-4 h-4" />
               <span>Secure Login</span>
@@ -138,16 +150,22 @@ export default function Login() {
             <CardContent className="p-4">
               <div className="flex items-center space-x-2 mb-3">
                 <Sparkles className="w-4 h-4 text-primary" />
-                <span className="font-medium text-sm text-health-text">Demo Credentials</span>
+                <span className="font-medium text-sm text-health-text">
+                  Demo Credentials
+                </span>
               </div>
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between items-center p-2 bg-white/50 rounded">
                   <span className="text-muted-foreground">Patient:</span>
-                  <code className="text-primary">demo@healthconnect.ls / demo123</code>
+                  <code className="text-primary">
+                    demo@healthconnect.ls / demo123
+                  </code>
                 </div>
                 <div className="flex justify-between items-center p-2 bg-white/50 rounded">
                   <span className="text-muted-foreground">Doctor:</span>
-                  <code className="text-primary">doctor@healthconnect.ls / doctor123</code>
+                  <code className="text-primary">
+                    doctor@healthconnect.ls / doctor123
+                  </code>
                 </div>
               </div>
             </CardContent>
@@ -185,7 +203,10 @@ export default function Login() {
 
                 {/* Email Field */}
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-health-text font-medium">
+                  <Label
+                    htmlFor="email"
+                    className="text-health-text font-medium"
+                  >
                     Email Address
                   </Label>
                   <div className="relative">
@@ -194,11 +215,16 @@ export default function Login() {
                       id="email"
                       type="email"
                       value={formData.email}
-                      onChange={(e) => handleInputChange('email', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("email", e.target.value)
+                      }
                       placeholder="your.email@example.com"
                       className={`pl-10 h-12 transition-all duration-300 ${
-                        validationErrors.email ? 'border-red-300 focus:ring-red-500' : 
-                        formData.email && !validationErrors.email ? 'border-green-300 focus:ring-green-500' : ''
+                        validationErrors.email
+                          ? "border-red-300 focus:ring-red-500"
+                          : formData.email && !validationErrors.email
+                            ? "border-green-300 focus:ring-green-500"
+                            : ""
                       }`}
                       disabled={isLoading}
                     />
@@ -207,13 +233,18 @@ export default function Login() {
                     )}
                   </div>
                   {validationErrors.email && (
-                    <p className="text-red-500 text-sm animate-fade-in">{validationErrors.email}</p>
+                    <p className="text-red-500 text-sm animate-fade-in">
+                      {validationErrors.email}
+                    </p>
                   )}
                 </div>
 
                 {/* Password Field */}
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-health-text font-medium">
+                  <Label
+                    htmlFor="password"
+                    className="text-health-text font-medium"
+                  >
                     Password
                   </Label>
                   <div className="relative">
@@ -222,11 +253,16 @@ export default function Login() {
                       id="password"
                       type={showPassword ? "text" : "password"}
                       value={formData.password}
-                      onChange={(e) => handleInputChange('password', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("password", e.target.value)
+                      }
                       placeholder="Enter your password"
                       className={`pl-10 pr-10 h-12 transition-all duration-300 ${
-                        validationErrors.password ? 'border-red-300 focus:ring-red-500' : 
-                        formData.password && !validationErrors.password ? 'border-green-300 focus:ring-green-500' : ''
+                        validationErrors.password
+                          ? "border-red-300 focus:ring-red-500"
+                          : formData.password && !validationErrors.password
+                            ? "border-green-300 focus:ring-green-500"
+                            : ""
                       }`}
                       disabled={isLoading}
                     />
@@ -235,11 +271,17 @@ export default function Login() {
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-health-text transition-colors"
                     >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {showPassword ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        <Eye className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
                   {validationErrors.password && (
-                    <p className="text-red-500 text-sm animate-fade-in">{validationErrors.password}</p>
+                    <p className="text-red-500 text-sm animate-fade-in">
+                      {validationErrors.password}
+                    </p>
                   )}
                 </div>
 
@@ -251,11 +293,17 @@ export default function Login() {
                       id="remember"
                       className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
-                    <Label htmlFor="remember" className="text-sm text-muted-foreground">
+                    <Label
+                      htmlFor="remember"
+                      className="text-sm text-muted-foreground"
+                    >
                       Remember me
                     </Label>
                   </div>
-                  <Button variant="link" className="text-sm text-primary hover:text-secondary p-0">
+                  <Button
+                    variant="link"
+                    className="text-sm text-primary hover:text-secondary p-0"
+                  >
                     Forgot password?
                   </Button>
                 </div>
@@ -265,8 +313,8 @@ export default function Login() {
                   type="submit"
                   className={`w-full h-12 text-white font-medium transition-all duration-300 transform ${
                     isFormValid && !isLoading
-                      ? 'bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg hover:shadow-xl hover:scale-105'
-                      : 'bg-gray-300 cursor-not-allowed'
+                      ? "bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg hover:shadow-xl hover:scale-105"
+                      : "bg-gray-300 cursor-not-allowed"
                   }`}
                   disabled={!isFormValid || isLoading}
                 >
@@ -316,8 +364,8 @@ export default function Login() {
             <CardContent className="p-6 text-center">
               <p className="text-muted-foreground">
                 Don't have an account?{" "}
-                <Link 
-                  to="/register" 
+                <Link
+                  to="/register"
                   className="text-primary hover:text-secondary font-medium transition-colors"
                 >
                   Create one now

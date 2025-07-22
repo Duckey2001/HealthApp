@@ -17,7 +17,8 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Connecting you to quality healthcare across Lesotho. Find, book, and consult with healthcare providers easily.
+              Connecting you to quality healthcare across Lesotho. Find, book,
+              and consult with healthcare providers easily.
             </p>
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <MapPin className="w-4 h-4" />
@@ -30,22 +31,34 @@ export function Footer() {
             <h3 className="font-semibold text-health-text">Quick Links</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/find" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/find"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Find Healthcare
                 </Link>
               </li>
               <li>
-                <Link to="/book" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/book"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Book Appointment
                 </Link>
               </li>
               <li>
-                <Link to="/chat" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/chat"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   AI Health Assistant
                 </Link>
               </li>
               <li>
-                <Link to="/video" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/video"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Video Consultations
                 </Link>
               </li>
@@ -57,17 +70,26 @@ export function Footer() {
             <h3 className="font-semibold text-health-text">For Providers</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/provider-register" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/provider-register"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Register Your Practice
                 </Link>
               </li>
               <li>
-                <Link to="/provider-dashboard" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/provider-dashboard"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Provider Dashboard
                 </Link>
               </li>
               <li>
-                <Link to="/admin" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/admin"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   Admin Portal
                 </Link>
               </li>
@@ -87,13 +109,22 @@ export function Footer() {
                 <span>support@healthconnect.ls</span>
               </div>
               <div className="space-y-2">
-                <Link to="/help" className="block text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/help"
+                  className="block text-muted-foreground hover:text-primary transition-colors"
+                >
                   Help Center
                 </Link>
-                <Link to="/privacy" className="block text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/privacy"
+                  className="block text-muted-foreground hover:text-primary transition-colors"
+                >
                   Privacy Policy
                 </Link>
-                <Link to="/terms" className="block text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  to="/terms"
+                  className="block text-muted-foreground hover:text-primary transition-colors"
+                >
                   Terms of Service
                 </Link>
               </div>
