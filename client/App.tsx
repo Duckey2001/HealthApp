@@ -26,7 +26,7 @@ const App = () => (
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/find" element={<Placeholder />} />
+              <Route path="/find" element={<FindHealthcare />} />
               <Route path="/book" element={<Placeholder />} />
               <Route path="/chat" element={<Placeholder />} />
               <Route path="/video" element={<Placeholder />} />
