@@ -174,6 +174,8 @@ export default function FindHealthcare() {
   const [showFilters, setShowFilters] = useState(false);
   const [onlyVerified, setOnlyVerified] = useState(false);
   const [onlyOpen, setOnlyOpen] = useState(false);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [providerToBook, setProviderToBook] = useState<any>(null);
 
   // Real-time search with debouncing
   const [debouncedSearch, setDebouncedSearch] = useState(searchQuery);
