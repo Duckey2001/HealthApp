@@ -55,8 +55,20 @@ export default function AIChat() {
   const [inputMessage, setInputMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Initialize OpenAI (client-side - for demo only, should be server-side in production)
+  const apiKey = import.meta.env.VITE_OPENAI_API_KEY;
+  const isAIEnabled = import.meta.env.VITE_ENABLE_AI_CHAT === 'true';
+
+  const openai = apiKey && !apiKey.includes('demo') && !apiKey.includes('your_')
+    ? new OpenAI({
+        apiKey: apiKey,
+        dangerouslyAllowBrowser: true // Only for demo - use server-side in production
+      })
+    : null;
 
   useEffect(() => {
     // Welcome message
