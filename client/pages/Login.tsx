@@ -157,6 +157,22 @@ export default function Login() {
           <Card className="border-0 bg-white/90 backdrop-blur-sm shadow-2xl animate-slide-up">
             <CardContent className="p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Registration Success Alert */}
+                {showSuccessMessage && successMessage && (
+                  <Alert className="border-green-200 bg-green-50 animate-fade-in">
+                    <CheckCircle2 className="h-4 w-4 text-green-600" />
+                    <AlertDescription className="text-green-700">
+                      {successMessage}
+                    </AlertDescription>
+                    <button
+                      onClick={() => setShowSuccessMessage(false)}
+                      className="absolute top-2 right-2 text-green-600 hover:text-green-800"
+                    >
+                      ×
+                    </button>
+                  </Alert>
+                )}
+
                 {/* Error Alert */}
                 {error && (
                   <Alert className="border-red-200 bg-red-50 animate-shake">
