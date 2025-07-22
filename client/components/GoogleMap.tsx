@@ -372,16 +372,35 @@ export function GoogleMap({
             )}
           </div>
           
-          <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-            <h5 className="font-medium text-blue-900 mb-2">Enable Google Maps</h5>
-            <p className="text-sm text-blue-700 mb-3">
-              To see providers on an interactive map:
+          <div className={`mt-6 p-4 rounded-lg ${
+            isApiKeyIssue ? 'bg-red-50 border border-red-200' : 'bg-blue-50'
+          }`}>
+            <h5 className={`font-medium mb-2 ${
+              isApiKeyIssue ? 'text-red-900' : 'text-blue-900'
+            }`}>
+              {isApiKeyIssue ? 'Fix Google Maps Setup' : 'Enable Google Maps'}
+            </h5>
+            <p className={`text-sm mb-3 ${
+              isApiKeyIssue ? 'text-red-700' : 'text-blue-700'
+            }`}>
+              {isApiKeyIssue ? 'Follow these steps to fix the API key error:' : 'To see providers on an interactive map:'}
             </p>
-            <ol className="text-xs text-blue-600 space-y-1 text-left">
-              <li>1. Get a Google Maps API key</li>
-              <li>2. Add it to your .env.local file</li>
-              <li>3. Set VITE_ENABLE_GOOGLE_MAPS=true</li>
+            <ol className={`text-xs space-y-1 text-left ${
+              isApiKeyIssue ? 'text-red-600' : 'text-blue-600'
+            }`}>
+              <li>1. Go to <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer" className="underline">Google Cloud Console</a></li>
+              <li>2. Create/select a project and enable "Maps JavaScript API"</li>
+              <li>3. Create an API key with proper restrictions</li>
+              <li>4. Add billing information (required for Maps API)</li>
+              <li>5. Update your .env.local: VITE_GOOGLE_MAPS_API_KEY=your_key</li>
+              <li>6. Set VITE_ENABLE_GOOGLE_MAPS=true</li>
+              <li>7. Restart your development server</li>
             </ol>
+            {isApiKeyIssue && (
+              <div className="mt-3 p-2 bg-red-100 rounded text-xs text-red-800">
+                <strong>Common issues:</strong> Invalid key format, API not enabled, billing not set up, domain restrictions
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
