@@ -45,6 +45,7 @@ import {
   Footprints,
   Shield,
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   MessageSquare,
   Video,
