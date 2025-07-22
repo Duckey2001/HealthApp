@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BackButton, HomeButton, Breadcrumb } from "@/components/BackButton";
 import { useAuth } from "@/contexts/AuthContext";
+import { RealTimeStatus } from "@/components/RealTimeStatus";
+import { RealTimeNotifications } from "@/components/RealTimeNotifications";
 import { 
   Heart, 
   User, 
