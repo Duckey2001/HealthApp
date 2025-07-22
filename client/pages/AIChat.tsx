@@ -338,6 +338,38 @@ export default function AIChat() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
+      {/* Page Header with Navigation */}
+      <PageHeader
+        title="AI Health Assistant"
+        subtitle="Get instant health guidance 24/7 with advanced AI"
+        showBackButton={true}
+        backTo="/app"
+        backLabel="Dashboard"
+        breadcrumbs={[
+          { label: "Dashboard", href: "/app" },
+          { label: "AI Chat", active: true }
+        ]}
+        actions={
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setMessages([])}
+            >
+              Clear Chat
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={toggleVoiceInput}
+              className={isListening ? "bg-red-50 text-red-600" : ""}
+            >
+              {isListening ? "Stop" : "Voice"}
+            </Button>
+          </div>
+        }
+      />
+
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-8">
