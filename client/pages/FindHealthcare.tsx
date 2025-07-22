@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { GoogleMap } from "@/components/GoogleMap";
+import { ApiStatus } from "@/components/ApiStatus";
 import { BookingModal } from "@/components/BookingModal";
 import {
   Select,
