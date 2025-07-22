@@ -62,6 +62,10 @@ const App = () => (
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+
+          {/* Global Navigation Components */}
+          <FloatingActionButtons />
+          <QuickNavigation />
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>
