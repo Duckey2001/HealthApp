@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { InteractiveMap } from "@/components/InteractiveMap";
+import { GoogleMap } from "@/components/GoogleMap";
 import { BookingModal } from "@/components/BookingModal";
 import {
   Select,
