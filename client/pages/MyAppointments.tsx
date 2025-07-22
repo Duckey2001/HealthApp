@@ -893,6 +893,9 @@ function AppointmentsList({
           </Card>
         );
       })}
+
+      {/* Back to Top Button */}
+      <BackToTop />
     </div>
   );
 }
