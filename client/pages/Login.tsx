@@ -24,15 +24,22 @@ import {
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, error, isLoading, clearError } = useAuth();
-  
+
+  // Handle registration success state
+  const registrationSuccess = location.state?.registrationSuccess;
+  const successMessage = location.state?.message;
+  const prefillEmail = location.state?.email || "";
+
   const [formData, setFormData] = useState({
-    email: "",
+    email: prefillEmail,
     password: ""
   });
   const [showPassword, setShowPassword] = useState(false);
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const [isFormValid, setIsFormValid] = useState(false);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(!!registrationSuccess);
 
   useEffect(() => {
     clearError();
