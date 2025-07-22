@@ -849,12 +849,15 @@ export default function FindHealthcare() {
             )}
           </div>
 
-          {/* Enhanced Interactive Map */}
+          {/* Enhanced Google Maps */}
           <div className={`${viewMode === "map" ? "lg:col-span-2" : "lg:col-span-1"}`}>
             <div className="sticky top-24">
-              <InteractiveMap 
-                providers={filteredAndSortedProviders} 
+              <GoogleMap
+                providers={filteredAndSortedProviders}
                 onProviderSelect={setSelectedProvider}
+                center={{ lat: -29.3151, lng: 27.4869 }} // Maseru, Lesotho
+                zoom={13}
+                height={viewMode === "map" ? "700px" : "400px"}
               />
             </div>
           </div>
