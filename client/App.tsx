@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Placeholder from "./pages/Placeholder";
+import FindHealthcare from "./pages/FindHealthcare";
 
 const queryClient = new QueryClient();
 
