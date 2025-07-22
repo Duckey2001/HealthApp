@@ -214,7 +214,7 @@ export default function AIChat() {
     };
   };
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!inputMessage.trim()) return;
 
     const userMessage: Message = {
@@ -225,15 +225,28 @@ export default function AIChat() {
     };
 
     setMessages(prev => [...prev, userMessage]);
+    const currentMessage = inputMessage;
     setInputMessage("");
     setIsTyping(true);
+    setApiError(null);
 
-    // Simulate AI thinking time
-    setTimeout(() => {
-      const aiResponse = generateAIResponse(inputMessage);
+    try {
+      // Generate AI response (with real API or fallback)
+      const aiResponse = await generateAIResponse(currentMessage);
       setMessages(prev => [...prev, aiResponse]);
+    } catch (error) {
+      console.error('Error generating AI response:', error);
+      const errorMessage: Message = {
+        id: Date.now().toString(),
+        text: "I'm sorry, I'm having trouble processing your request right now. Please try again or contact our support team if the issue persists.",
+        sender: "ai",
+        timestamp: new Date(),
+        suggestions: ["Try again", "Contact support", "Find healthcare"]
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
       setIsTyping(false);
-    }, 1500 + Math.random() * 1000);
+    }
   };
 
   const handleSuggestionClick = (suggestion: string) => {
