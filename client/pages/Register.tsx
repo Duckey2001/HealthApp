@@ -111,13 +111,15 @@ export default function Register() {
     });
     
     if (success) {
-      // Check user role and redirect accordingly
-      const userData = JSON.parse(localStorage.getItem('healthconnect_user') || '{}');
-      if (userData.role === 'provider') {
-        navigate('/provider');
-      } else {
-        navigate('/app');
-      }
+      // SECURITY ENHANCEMENT: Redirect to login page for separate authentication
+      // Show success message and require user to login for security
+      navigate('/login', {
+        state: {
+          message: 'Registration successful! Please log in with your credentials for security verification.',
+          email: formData.email,
+          registrationSuccess: true
+        }
+      });
     }
   };
 
