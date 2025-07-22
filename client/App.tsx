@@ -18,6 +18,56 @@ import ProviderDashboard from "./pages/ProviderDashboard";
 
 const queryClient = new QueryClient();
 
+function AppContent() {
+  useKeyboardShortcuts(); // Enable keyboard shortcuts globally
+  return (
+    <>
+      <Routes>
+        {/* Public Routes */}
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Protected App Routes */}
+        <Route
+          path="/app/*"
+          element={
+            <ProtectedRoute>
+              <MainApp />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Provider Dashboard Routes */}
+        <Route
+          path="/provider/*"
+          element={
+            <ProtectedRoute requiredRole="provider">
+              <ProviderDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Legacy redirects for backward compatibility */}
+        <Route path="/find" element={<Navigate to="/app/find" replace />} />
+        <Route path="/book" element={<Navigate to="/app/book" replace />} />
+        <Route path="/chat" element={<Navigate to="/app/chat" replace />} />
+        <Route
+          path="/video"
+          element={<Navigate to="/app/video" replace />}
+        />
+
+        {/* Catch all - redirect to landing */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
+      {/* Global Navigation Components */}
+      <FloatingActionButtons />
+      <QuickNavigation />
+    </>
+  );
+}
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
