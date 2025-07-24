@@ -29,6 +29,7 @@ import {
 export default function Landing() {
   const [currentFeature, setCurrentFeature] = useState(0);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [currentHealthSection, setCurrentHealthSection] = useState(0);
   const [animatedNumbers, setAnimatedNumbers] = useState({
     providers: 0,
     appointments: 0,
