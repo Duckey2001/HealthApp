@@ -21,46 +21,48 @@ export function KeyboardShortcutsHelp() {
     {
       keys: ["Alt", "H"],
       description: "Go to Dashboard",
-      condition: () => !!user
+      condition: () => !!user,
     },
     {
       keys: ["Alt", "F"],
       description: "Find Healthcare",
-      condition: () => user?.role === 'patient'
+      condition: () => user?.role === "patient",
     },
     {
       keys: ["Alt", "C"],
       description: "AI Chat Assistant",
-      condition: () => !!user
+      condition: () => !!user,
     },
     {
       keys: ["Alt", "A"],
       description: "View Appointments",
-      condition: () => !!user
+      condition: () => !!user,
     },
     {
       keys: ["Alt", "E"],
       description: "Emergency Services",
-      condition: () => !!user
+      condition: () => !!user,
     },
     {
       keys: ["Esc"],
       description: "Go Back",
-      condition: () => true
+      condition: () => true,
     },
     {
       keys: ["/"],
       description: "Focus Search",
-      condition: () => true
+      condition: () => true,
     },
     {
       keys: ["Shift", "?"],
       description: "Show this help",
-      condition: () => true
-    }
+      condition: () => true,
+    },
   ];
 
-  const availableShortcuts = shortcuts.filter(shortcut => shortcut.condition());
+  const availableShortcuts = shortcuts.filter((shortcut) =>
+    shortcut.condition(),
+  );
 
   if (!user) return null;
 
@@ -83,10 +85,11 @@ export function KeyboardShortcutsHelp() {
             <span>Keyboard Shortcuts</span>
           </DialogTitle>
           <DialogDescription>
-            Use these keyboard shortcuts to navigate faster through HealthConnect+
+            Use these keyboard shortcuts to navigate faster through
+            HealthConnect+
           </DialogDescription>
         </DialogHeader>
-        
+
         <div className="space-y-3 max-h-96 overflow-y-auto">
           {availableShortcuts.map((shortcut, index) => (
             <Card key={index} className="p-3">
@@ -97,7 +100,10 @@ export function KeyboardShortcutsHelp() {
                 <div className="flex items-center space-x-1">
                   {shortcut.keys.map((key, keyIndex) => (
                     <div key={keyIndex} className="flex items-center space-x-1">
-                      <Badge variant="outline" className="px-2 py-1 text-xs font-mono">
+                      <Badge
+                        variant="outline"
+                        className="px-2 py-1 text-xs font-mono"
+                      >
                         {key}
                       </Badge>
                       {keyIndex < shortcut.keys.length - 1 && (
@@ -113,7 +119,15 @@ export function KeyboardShortcutsHelp() {
 
         <div className="mt-4 p-3 bg-blue-50 rounded-lg">
           <p className="text-xs text-blue-700">
-            💡 <strong>Pro tip:</strong> Press <Badge variant="outline" className="mx-1 text-xs">Shift</Badge> + <Badge variant="outline" className="mx-1 text-xs">?</Badge> anytime to see these shortcuts!
+            💡 <strong>Pro tip:</strong> Press{" "}
+            <Badge variant="outline" className="mx-1 text-xs">
+              Shift
+            </Badge>{" "}
+            +{" "}
+            <Badge variant="outline" className="mx-1 text-xs">
+              ?
+            </Badge>{" "}
+            anytime to see these shortcuts!
           </p>
         </div>
 

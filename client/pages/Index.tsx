@@ -2,7 +2,10 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { PageHeader } from "@/components/PageHeader";
-import { FloatingActionButtons, QuickNavigation } from "@/components/FloatingActions";
+import {
+  FloatingActionButtons,
+  QuickNavigation,
+} from "@/components/FloatingActions";
 import { useRealTime } from "@/contexts/RealTimeContext";
 import { RealTimeStatus } from "@/components/RealTimeStatus";
 import { RealTimeNotifications } from "@/components/RealTimeNotifications";

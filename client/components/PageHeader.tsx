@@ -6,15 +6,15 @@ import { BackButton, HomeButton, Breadcrumb } from "@/components/BackButton";
 import { useAuth } from "@/contexts/AuthContext";
 import { RealTimeStatus } from "@/components/RealTimeStatus";
 import { RealTimeNotifications } from "@/components/RealTimeNotifications";
-import { 
-  Heart, 
-  User, 
-  LogOut, 
+import {
+  Heart,
+  User,
+  LogOut,
   Settings,
   Bell,
   Search,
   Menu,
-  X
+  X,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -43,7 +43,7 @@ export function PageHeader({
   breadcrumbs,
   actions,
   className = "",
-  variant = "default"
+  variant = "default",
 }: PageHeaderProps) {
   const { user, logout } = useAuth();
   const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -51,11 +51,13 @@ export function PageHeader({
   const headerStyles = {
     default: "bg-white/80 backdrop-blur-md border-b border-white/20",
     transparent: "bg-transparent",
-    solid: "bg-white border-b border-gray-200"
+    solid: "bg-white border-b border-gray-200",
   };
 
   return (
-    <header className={`sticky top-0 z-50 ${headerStyles[variant]} ${className}`}>
+    <header
+      className={`sticky top-0 z-50 ${headerStyles[variant]} ${className}`}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Left side - Logo and Navigation */}
@@ -105,7 +107,11 @@ export function PageHeader({
           {/* Right side - Actions and User Menu */}
           <div className="flex items-center space-x-2">
             {/* Custom Actions */}
-            {actions && <div className="hidden sm:flex items-center space-x-2">{actions}</div>}
+            {actions && (
+              <div className="hidden sm:flex items-center space-x-2">
+                {actions}
+              </div>
+            )}
 
             {/* User Menu for Authenticated Users */}
             {user ? (
@@ -121,11 +127,17 @@ export function PageHeader({
                 {/* User Dropdown */}
                 <div className="flex items-center space-x-2">
                   <Badge variant="secondary" className="hidden md:block">
-                    {user.role === 'provider' ? 'Provider' : 'Patient'}
+                    {user.role === "provider" ? "Provider" : "Patient"}
                   </Badge>
-                  <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="flex items-center space-x-2"
+                  >
                     <User className="w-4 h-4" />
-                    <span className="hidden sm:block">{user.name.split(' ')[0]}</span>
+                    <span className="hidden sm:block">
+                      {user.name.split(" ")[0]}
+                    </span>
                   </Button>
                   <Button
                     variant="ghost"
@@ -148,7 +160,10 @@ export function PageHeader({
                   Sign In
                 </Link>
                 <Link to="/register">
-                  <Button size="sm" className="bg-gradient-to-r from-primary to-secondary">
+                  <Button
+                    size="sm"
+                    className="bg-gradient-to-r from-primary to-secondary"
+                  >
                     Get Started
                   </Button>
                 </Link>
@@ -162,7 +177,11 @@ export function PageHeader({
               className="sm:hidden"
               onClick={() => setShowMobileMenu(!showMobileMenu)}
             >
-              {showMobileMenu ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {showMobileMenu ? (
+                <X className="w-4 h-4" />
+              ) : (
+                <Menu className="w-4 h-4" />
+              )}
             </Button>
           </div>
         </div>

@@ -12,14 +12,14 @@ interface BackButtonProps {
   className?: string;
 }
 
-export function BackButton({ 
-  to, 
-  label = "Back", 
-  variant = "ghost", 
+export function BackButton({
+  to,
+  label = "Back",
+  variant = "ghost",
   size = "sm",
   showIcon = true,
   fallbackTo = "/",
-  className = ""
+  className = "",
 }: BackButtonProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -53,10 +53,10 @@ interface HomeButtonProps {
   className?: string;
 }
 
-export function HomeButton({ 
-  variant = "ghost", 
+export function HomeButton({
+  variant = "ghost",
   size = "sm",
-  className = ""
+  className = "",
 }: HomeButtonProps) {
   const navigate = useNavigate();
 
@@ -89,7 +89,9 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
     <nav className={`flex items-center space-x-2 text-sm ${className}`}>
       {items.map((item, index) => (
         <div key={index} className="flex items-center space-x-2">
-          {index > 0 && <ChevronLeft className="w-3 h-3 text-muted-foreground rotate-180" />}
+          {index > 0 && (
+            <ChevronLeft className="w-3 h-3 text-muted-foreground rotate-180" />
+          )}
           {item.href && !item.active ? (
             <button
               onClick={() => navigate(item.href!)}
@@ -98,7 +100,13 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
               {item.label}
             </button>
           ) : (
-            <span className={item.active ? "text-foreground font-medium" : "text-muted-foreground"}>
+            <span
+              className={
+                item.active
+                  ? "text-foreground font-medium"
+                  : "text-muted-foreground"
+              }
+            >
               {item.label}
             </span>
           )}

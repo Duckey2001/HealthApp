@@ -92,12 +92,14 @@ export function OpenStreetMap({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [markers, setMarkers] = useState<any[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(null);
+  const [selectedProvider, setSelectedProvider] = useState<Provider | null>(
+    null,
+  );
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [userMarker, setUserMarker] = useState<any>(null);
   const [routeControl, setRouteControl] = useState<any>(null);
-  const [currentLayer, setCurrentLayer] = useState<'osm' | 'satellite'>('osm');
-  const [baseLayers, setBaseLayers] = useState<{[key: string]: any}>({});
+  const [currentLayer, setCurrentLayer] = useState<"osm" | "satellite">("osm");
+  const [baseLayers, setBaseLayers] = useState<{ [key: string]: any }>({});
 
   // Initialize Leaflet and OpenStreetMap
   useEffect(() => {
@@ -109,34 +111,37 @@ export function OpenStreetMap({
     const loadLeaflet = async () => {
       try {
         setIsLoading(true);
-        
+
         // Add Leaflet CSS if not already present
-        if (!document.getElementById('leaflet-css')) {
-          const link = document.createElement('link');
-          link.id = 'leaflet-css';
-          link.rel = 'stylesheet';
-          link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-          link.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
-          link.crossOrigin = '';
+        if (!document.getElementById("leaflet-css")) {
+          const link = document.createElement("link");
+          link.id = "leaflet-css";
+          link.rel = "stylesheet";
+          link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+          link.integrity =
+            "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+          link.crossOrigin = "";
           document.head.appendChild(link);
         }
 
         // Load Leaflet Routing Machine CSS
-        if (!document.getElementById('leaflet-routing-css')) {
-          const routingLink = document.createElement('link');
-          routingLink.id = 'leaflet-routing-css';
-          routingLink.rel = 'stylesheet';
-          routingLink.href = 'https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css';
+        if (!document.getElementById("leaflet-routing-css")) {
+          const routingLink = document.createElement("link");
+          routingLink.id = "leaflet-routing-css";
+          routingLink.rel = "stylesheet";
+          routingLink.href =
+            "https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css";
           document.head.appendChild(routingLink);
         }
 
         // Load Leaflet JavaScript
         if (!(window as any).L) {
           await new Promise((resolve, reject) => {
-            const script = document.createElement('script');
-            script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-            script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
-            script.crossOrigin = '';
+            const script = document.createElement("script");
+            script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+            script.integrity =
+              "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+            script.crossOrigin = "";
             script.onload = resolve;
             script.onerror = reject;
             document.head.appendChild(script);
@@ -146,8 +151,9 @@ export function OpenStreetMap({
         // Load Leaflet Routing Machine
         if (!(window as any).L.Routing) {
           await new Promise((resolve, reject) => {
-            const routingScript = document.createElement('script');
-            routingScript.src = 'https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js';
+            const routingScript = document.createElement("script");
+            routingScript.src =
+              "https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js";
             routingScript.onload = resolve;
             routingScript.onerror = reject;
             document.head.appendChild(routingScript);
@@ -167,21 +173,29 @@ export function OpenStreetMap({
         });
 
         // Add base layers
-        const osmLayer = LeafletLib.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-          maxZoom: 18,
-          id: 'osm',
-        });
+        const osmLayer = LeafletLib.tileLayer(
+          "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          {
+            attribution:
+              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 18,
+            id: "osm",
+          },
+        );
 
-        const satelliteLayer = LeafletLib.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
-          maxZoom: 18,
-          id: 'satellite',
-        });
+        const satelliteLayer = LeafletLib.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          {
+            attribution:
+              "Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+            maxZoom: 18,
+            id: "satellite",
+          },
+        );
 
         const layers = {
-          'OpenStreetMap': osmLayer,
-          'Satellite': satelliteLayer,
+          OpenStreetMap: osmLayer,
+          Satellite: satelliteLayer,
         };
 
         setBaseLayers(layers);
@@ -191,19 +205,23 @@ export function OpenStreetMap({
         LeafletLib.control.layers(layers).addTo(mapInstance);
 
         // Add custom zoom control
-        LeafletLib.control.zoom({
-          position: 'bottomright'
-        }).addTo(mapInstance);
+        LeafletLib.control
+          .zoom({
+            position: "bottomright",
+          })
+          .addTo(mapInstance);
 
         // Add scale control
-        LeafletLib.control.scale({
-          position: 'bottomleft'
-        }).addTo(mapInstance);
+        LeafletLib.control
+          .scale({
+            position: "bottomleft",
+          })
+          .addTo(mapInstance);
 
         // Add custom styles for healthcare focus
-        const style = document.createElement('style');
-        style.id = 'leaflet-healthcare-styles';
-        if (!document.getElementById('leaflet-healthcare-styles')) {
+        const style = document.createElement("style");
+        style.id = "leaflet-healthcare-styles";
+        if (!document.getElementById("leaflet-healthcare-styles")) {
           style.textContent = `
             .leaflet-popup-content-wrapper {
               border-radius: 12px;
@@ -280,10 +298,9 @@ export function OpenStreetMap({
         setMap(mapInstance);
         setIsLoading(false);
         setError(null);
-
       } catch (err) {
-        console.error('Error loading Leaflet:', err);
-        setError('Failed to load map. Please check your internet connection.');
+        console.error("Error loading Leaflet:", err);
+        setError("Failed to load map. Please check your internet connection.");
         setIsLoading(false);
       }
     };
@@ -298,33 +315,38 @@ export function OpenStreetMap({
   }, [center.lat, center.lng, zoom]);
 
   // Create custom markers
-  const createCustomMarker = useCallback((provider: Provider) => {
-    if (!L) return null;
+  const createCustomMarker = useCallback(
+    (provider: Provider) => {
+      if (!L) return null;
 
-    const getMarkerColor = (provider: Provider) => {
-      if (provider.isEmergency) return '#ef4444';
-      if (provider.type === 'Hospital') return '#059669';
-      if (provider.type === 'Pharmacy') return '#7c3aed';
-      if (provider.verified) return '#0891b2';
-      return '#3b82f6';
-    };
+      const getMarkerColor = (provider: Provider) => {
+        if (provider.isEmergency) return "#ef4444";
+        if (provider.type === "Hospital") return "#059669";
+        if (provider.type === "Pharmacy") return "#7c3aed";
+        if (provider.verified) return "#0891b2";
+        return "#3b82f6";
+      };
 
-    const getProviderEmoji = (provider: Provider) => {
-      switch (provider.type) {
-        case 'Hospital': return '🏥';
-        case 'Pharmacy': return '💊';
-        case 'Clinic': return '🏥';
-        default: return '❤️';
-      }
-    };
+      const getProviderEmoji = (provider: Provider) => {
+        switch (provider.type) {
+          case "Hospital":
+            return "🏥";
+          case "Pharmacy":
+            return "💊";
+          case "Clinic":
+            return "🏥";
+          default:
+            return "❤️";
+        }
+      };
 
-    const color = getMarkerColor(provider);
-    const size = provider.isEmergency ? 24 : 20;
-    const emoji = getProviderEmoji(provider);
+      const color = getMarkerColor(provider);
+      const size = provider.isEmergency ? 24 : 20;
+      const emoji = getProviderEmoji(provider);
 
-    return L.divIcon({
-      className: 'healthcare-marker',
-      html: `
+      return L.divIcon({
+        className: "healthcare-marker",
+        html: `
         <div style="
           width: ${size}px;
           height: ${size}px;
@@ -341,14 +363,16 @@ export function OpenStreetMap({
           position: relative;
         ">
           ${emoji}
-          ${provider.verified ? '<div style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #10b981; border: 2px solid white; border-radius: 50%;"></div>' : ''}
+          ${provider.verified ? '<div style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #10b981; border: 2px solid white; border-radius: 50%;"></div>' : ""}
         </div>
       `,
-      iconSize: [size + 6, size + 6],
-      iconAnchor: [(size + 6) / 2, (size + 6) / 2],
-      popupAnchor: [0, -(size + 6) / 2],
-    });
-  }, [L]);
+        iconSize: [size + 6, size + 6],
+        iconAnchor: [(size + 6) / 2, (size + 6) / 2],
+        popupAnchor: [0, -(size + 6) / 2],
+      });
+    },
+    [L],
+  );
 
   // Create popup content
   const createPopupContent = useCallback((provider: Provider) => {
@@ -356,28 +380,32 @@ export function OpenStreetMap({
       <div style="max-width: 300px; font-size: 14px; font-family: system-ui;">
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
           <span style="font-size: 24px;">${
-            provider.type === 'Hospital' ? '🏥' : 
-            provider.type === 'Pharmacy' ? '💊' : 
-            provider.type === 'Clinic' ? '🏥' : '❤️'
+            provider.type === "Hospital"
+              ? "🏥"
+              : provider.type === "Pharmacy"
+                ? "💊"
+                : provider.type === "Clinic"
+                  ? "🏥"
+                  : "❤️"
           }</span>
           <div style="flex: 1;">
             <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1f2937; line-height: 1.2;">
               ${provider.name}
-              ${provider.verified ? '<span style="color: #10b981; font-size: 14px; margin-left: 4px;">✓</span>' : ''}
+              ${provider.verified ? '<span style="color: #10b981; font-size: 14px; margin-left: 4px;">✓</span>' : ""}
             </h3>
             <p style="margin: 0; font-size: 13px; color: #6b7280; font-weight: 500;">${provider.type}</p>
           </div>
         </div>
         
         <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-          <span style="background: ${provider.status === 'Open' ? '#dcfce7' : provider.status === 'Busy' ? '#fef3c7' : '#fee2e2'}; 
-                       color: ${provider.status === 'Open' ? '#166534' : provider.status === 'Busy' ? '#92400e' : '#991b1b'}; 
+          <span style="background: ${provider.status === "Open" ? "#dcfce7" : provider.status === "Busy" ? "#fef3c7" : "#fee2e2"}; 
+                       color: ${provider.status === "Open" ? "#166534" : provider.status === "Busy" ? "#92400e" : "#991b1b"}; 
                        padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">
             ${provider.status}
           </span>
-          ${provider.is24x7 ? '<span style="background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">24/7</span>' : ''}
-          ${provider.isEmergency ? '<span style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">Emergency</span>' : ''}
-          ${provider.covidTesting ? '<span style="background: #f0f9ff; color: #0369a1; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">COVID-19</span>' : ''}
+          ${provider.is24x7 ? '<span style="background: #dbeafe; color: #1e40af; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">24/7</span>' : ""}
+          ${provider.isEmergency ? '<span style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">Emergency</span>' : ""}
+          ${provider.covidTesting ? '<span style="background: #f0f9ff; color: #0369a1; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600;">COVID-19</span>' : ""}
         </div>
         
         <div style="background: #f9fafb; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
@@ -404,7 +432,7 @@ export function OpenStreetMap({
         <div style="margin-bottom: 12px;">
           <p style="font-size: 12px; color: #6b7280; margin: 0 0 6px 0; font-weight: 600;">Services:</p>
           <div style="font-size: 12px; color: #374151; line-height: 1.4;">
-            ${provider.services.slice(0, 4).join(' • ')}${provider.services.length > 4 ? ' • +' + (provider.services.length - 4) + ' more' : ''}
+            ${provider.services.slice(0, 4).join(" • ")}${provider.services.length > 4 ? " • +" + (provider.services.length - 4) + " more" : ""}
           </div>
         </div>
         
@@ -441,12 +469,13 @@ export function OpenStreetMap({
     const newMarkers: any[] = [];
 
     providers.forEach((provider) => {
-      const position = provider.lat && provider.lng
-        ? [provider.lat, provider.lng]
-        : (() => {
-            const coords = convertMockToLatLng(provider.coordinates);
-            return [coords.lat, coords.lng];
-          })();
+      const position =
+        provider.lat && provider.lng
+          ? [provider.lat, provider.lng]
+          : (() => {
+              const coords = convertMockToLatLng(provider.coordinates);
+              return [coords.lat, coords.lng];
+            })();
 
       const marker = L.marker(position, {
         icon: createCustomMarker(provider),
@@ -455,10 +484,10 @@ export function OpenStreetMap({
       }).addTo(map);
 
       const popupContent = createPopupContent(provider);
-      
+
       marker.bindPopup(popupContent, {
         maxWidth: 320,
-        className: 'healthcare-popup',
+        className: "healthcare-popup",
         closeButton: true,
         autoClose: false,
         keepInView: true,
@@ -466,7 +495,7 @@ export function OpenStreetMap({
       });
 
       // Add click listener
-      marker.on('click', () => {
+      marker.on("click", () => {
         setSelectedProvider(provider);
         onProviderSelect?.(provider);
         map.setView(position, Math.max(map.getZoom(), 14), {
@@ -476,7 +505,7 @@ export function OpenStreetMap({
       });
 
       // Add hover effects
-      marker.on('mouseover', function() {
+      marker.on("mouseover", function () {
         this.openPopup();
       });
 
@@ -494,8 +523,14 @@ export function OpenStreetMap({
         duration: 1,
       });
     }
-
-  }, [map, L, providers, onProviderSelect, createCustomMarker, createPopupContent]);
+  }, [
+    map,
+    L,
+    providers,
+    onProviderSelect,
+    createCustomMarker,
+    createPopupContent,
+  ]);
 
   // Handle global functions for popup interactions
   useEffect(() => {
@@ -503,57 +538,58 @@ export function OpenStreetMap({
       if (routeControl) {
         map.removeControl(routeControl);
       }
-      
-      if ('geolocation' in navigator) {
-        navigator.geolocation.getCurrentPosition((position) => {
-          const userLat = position.coords.latitude;
-          const userLng = position.coords.longitude;
-          
-          const routing = L.Routing.control({
-            waypoints: [
-              L.latLng(userLat, userLng),
-              L.latLng(lat, lng)
-            ],
-            routeWhileDragging: true,
-            addWaypoints: false,
-            createMarker: function() { return null; }, // Don't create default markers
-            lineOptions: {
-              styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }]
-            }
-          }).addTo(map);
-          
-          setRouteControl(routing);
-        }, () => {
-          // Fallback to map center if geolocation fails
-          const routing = L.Routing.control({
-            waypoints: [
-              L.latLng(center.lat, center.lng),
-              L.latLng(lat, lng)
-            ],
-            routeWhileDragging: true,
-            addWaypoints: false,
-            createMarker: function() { return null; },
-            lineOptions: {
-              styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }]
-            }
-          }).addTo(map);
-          
-          setRouteControl(routing);
-        });
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const userLat = position.coords.latitude;
+            const userLng = position.coords.longitude;
+
+            const routing = L.Routing.control({
+              waypoints: [L.latLng(userLat, userLng), L.latLng(lat, lng)],
+              routeWhileDragging: true,
+              addWaypoints: false,
+              createMarker: function () {
+                return null;
+              }, // Don't create default markers
+              lineOptions: {
+                styles: [{ color: "#3b82f6", weight: 4, opacity: 0.8 }],
+              },
+            }).addTo(map);
+
+            setRouteControl(routing);
+          },
+          () => {
+            // Fallback to map center if geolocation fails
+            const routing = L.Routing.control({
+              waypoints: [L.latLng(center.lat, center.lng), L.latLng(lat, lng)],
+              routeWhileDragging: true,
+              addWaypoints: false,
+              createMarker: function () {
+                return null;
+              },
+              lineOptions: {
+                styles: [{ color: "#3b82f6", weight: 4, opacity: 0.8 }],
+              },
+            }).addTo(map);
+
+            setRouteControl(routing);
+          },
+        );
       } else {
         // Open in external map if no geolocation
         const url = `https://www.openstreetmap.org/directions?from=&to=${lat},${lng}#map=${map.getZoom()}/${lat}/${lng}`;
-        window.open(url, '_blank');
+        window.open(url, "_blank");
       }
     };
 
     (window as any).bookHealthcareProvider = (providerId: number) => {
-      const provider = providers.find(p => p.id === providerId);
+      const provider = providers.find((p) => p.id === providerId);
       if (provider) {
         setSelectedProvider(provider);
         onProviderSelect?.(provider);
         // You can trigger booking modal here
-        console.log('Booking provider:', provider.name);
+        console.log("Booking provider:", provider.name);
       }
     };
 
@@ -571,22 +607,22 @@ export function OpenStreetMap({
   // Locate user
   const locateUser = useCallback(() => {
     if (!map || !L) return;
-    
-    if ('geolocation' in navigator) {
+
+    if ("geolocation" in navigator) {
       setIsLoading(true);
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          
+
           // Remove existing user marker
           if (userMarker) {
             map.removeLayer(userMarker);
           }
-          
+
           // Create user location marker
           const newUserMarker = L.marker([latitude, longitude], {
             icon: L.divIcon({
-              className: 'user-location-marker',
+              className: "user-location-marker",
               html: `
                 <div style="
                   width: 20px;
@@ -601,11 +637,11 @@ export function OpenStreetMap({
               iconAnchor: [14, 14],
             }),
           }).addTo(map);
-          
-          newUserMarker.bindPopup('📍 Your Current Location', {
+
+          newUserMarker.bindPopup("📍 Your Current Location", {
             offset: [0, -20],
           });
-          
+
           setUserMarker(newUserMarker);
           map.setView([latitude, longitude], 15, {
             animate: true,
@@ -614,18 +650,20 @@ export function OpenStreetMap({
           setIsLoading(false);
         },
         (error) => {
-          console.error('Geolocation error:', error);
-          setError('Unable to get your location. Please check your browser settings.');
+          console.error("Geolocation error:", error);
+          setError(
+            "Unable to get your location. Please check your browser settings.",
+          );
           setIsLoading(false);
         },
         {
           enableHighAccuracy: true,
           timeout: 10000,
           maximumAge: 60000,
-        }
+        },
       );
     } else {
-      setError('Geolocation is not supported by your browser.');
+      setError("Geolocation is not supported by your browser.");
     }
   }, [map, L, userMarker]);
 
@@ -680,7 +718,9 @@ export function OpenStreetMap({
   }
 
   return (
-    <Card className={`overflow-hidden transition-all duration-300 ${isFullscreen ? 'fixed inset-4 z-50 shadow-2xl' : ''}`}>
+    <Card
+      className={`overflow-hidden transition-all duration-300 ${isFullscreen ? "fixed inset-4 z-50 shadow-2xl" : ""}`}
+    >
       <CardContent className="p-0 relative">
         {isLoading && (
           <div className="flex items-center justify-center h-96 bg-gradient-to-br from-blue-50 to-indigo-50">
@@ -699,7 +739,7 @@ export function OpenStreetMap({
         <div
           ref={mapRef}
           style={{
-            height: isFullscreen ? 'calc(100vh - 8rem)' : height,
+            height: isFullscreen ? "calc(100vh - 8rem)" : height,
             width: "100%",
             display: isLoading ? "none" : "block",
           }}
@@ -719,7 +759,7 @@ export function OpenStreetMap({
                 >
                   <Target className="w-4 h-4" />
                 </Button>
-                
+
                 <Button
                   size="sm"
                   variant="ghost"
@@ -733,7 +773,7 @@ export function OpenStreetMap({
                     <Maximize2 className="w-4 h-4" />
                   )}
                 </Button>
-                
+
                 {routeControl && (
                   <Button
                     size="sm"
@@ -745,7 +785,7 @@ export function OpenStreetMap({
                     <X className="w-4 h-4" />
                   </Button>
                 )}
-                
+
                 <Button
                   size="sm"
                   variant="ghost"
@@ -769,19 +809,27 @@ export function OpenStreetMap({
             </h4>
             <div className="space-y-2 text-xs">
               <div className="flex items-center space-x-3">
-                <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">🚨</div>
+                <div className="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-white text-xs">
+                  🚨
+                </div>
                 <span className="font-medium">Emergency Services</span>
               </div>
               <div className="flex items-center space-x-3">
-                <div className="w-4 h-4 bg-green-600 rounded-full flex items-center justify-center text-white text-xs">🏥</div>
+                <div className="w-4 h-4 bg-green-600 rounded-full flex items-center justify-center text-white text-xs">
+                  🏥
+                </div>
                 <span>Hospitals</span>
               </div>
               <div className="flex items-center space-x-3">
-                <div className="w-4 h-4 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs">💊</div>
+                <div className="w-4 h-4 bg-purple-600 rounded-full flex items-center justify-center text-white text-xs">
+                  💊
+                </div>
                 <span>Pharmacies</span>
               </div>
               <div className="flex items-center space-x-3">
-                <div className="w-4 h-4 bg-cyan-600 rounded-full flex items-center justify-center text-white text-xs">✓</div>
+                <div className="w-4 h-4 bg-cyan-600 rounded-full flex items-center justify-center text-white text-xs">
+                  ✓
+                </div>
                 <span>Verified Providers</span>
               </div>
             </div>
@@ -804,8 +852,12 @@ export function OpenStreetMap({
                   <Heart className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm">{selectedProvider.name}</h4>
-                  <p className="text-xs text-gray-500">{selectedProvider.type}</p>
+                  <h4 className="font-semibold text-sm">
+                    {selectedProvider.name}
+                  </h4>
+                  <p className="text-xs text-gray-500">
+                    {selectedProvider.type}
+                  </p>
                 </div>
               </div>
               <Button
@@ -817,23 +869,26 @@ export function OpenStreetMap({
                 <X className="w-4 h-4" />
               </Button>
             </div>
-            
+
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-2">
-                <Badge 
-                  variant="secondary" 
-                  className={`text-xs ${selectedProvider.status === 'Open' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
+                <Badge
+                  variant="secondary"
+                  className={`text-xs ${selectedProvider.status === "Open" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
                 >
                   {selectedProvider.status}
                 </Badge>
                 {selectedProvider.verified && (
-                  <Badge variant="outline" className="text-xs bg-blue-50 text-blue-700">
+                  <Badge
+                    variant="outline"
+                    className="text-xs bg-blue-50 text-blue-700"
+                  >
                     <Shield className="w-3 h-3 mr-1" />
                     Verified
                   </Badge>
                 )}
               </div>
-              
+
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="flex items-center text-gray-600">
                   <Star className="w-3 h-3 mr-1 text-yellow-500" />
@@ -852,7 +907,7 @@ export function OpenStreetMap({
                   {selectedProvider.distance}
                 </div>
               </div>
-              
+
               <div className="pt-2">
                 <p className="text-xs text-gray-500 mb-1">Quick Actions:</p>
                 <div className="flex space-x-1">

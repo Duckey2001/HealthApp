@@ -196,7 +196,7 @@ export default function Emergency() {
         backLabel="Dashboard"
         breadcrumbs={[
           { label: "Dashboard", href: "/app" },
-          { label: "Emergency", active: true }
+          { label: "Emergency", active: true },
         ]}
         actions={
           <div className="flex items-center space-x-2">
@@ -204,7 +204,7 @@ export default function Emergency() {
               variant="outline"
               size="sm"
               className="text-red-600 border-red-200 hover:bg-red-50"
-              onClick={() => window.location.href = 'tel:911'}
+              onClick={() => (window.location.href = "tel:911")}
             >
               <Phone className="w-4 h-4 mr-2" />
               Call 911

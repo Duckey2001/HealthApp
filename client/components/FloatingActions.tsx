@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { 
-  Plus, 
-  ArrowUp, 
-  MessageSquare, 
-  Phone, 
+import {
+  Plus,
+  ArrowUp,
+  MessageSquare,
+  Phone,
   Calendar,
   Search,
   MapPin,
@@ -13,7 +13,7 @@ import {
   Menu,
   X,
   Home,
-  User
+  User,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -37,40 +37,51 @@ export function FloatingActionButtons() {
     const handleScroll = () => {
       setShowScrollTop(window.scrollY > 300);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const quickActions: FloatingAction[] = [
     {
       icon: Home,
       label: "Dashboard",
-      action: () => navigate(user?.role === 'provider' ? '/provider' : '/app'),
-      show: user && !location.pathname.includes('/app') && !location.pathname.includes('/provider')
+      action: () => navigate(user?.role === "provider" ? "/provider" : "/app"),
+      show:
+        user &&
+        !location.pathname.includes("/app") &&
+        !location.pathname.includes("/provider"),
     },
     {
       icon: Search,
       label: "Find Healthcare",
-      action: () => navigate('/find-healthcare'),
-      show: user?.role === 'patient' && !location.pathname.includes('/find-healthcare')
+      action: () => navigate("/find-healthcare"),
+      show:
+        user?.role === "patient" &&
+        !location.pathname.includes("/find-healthcare"),
     },
     {
       icon: Calendar,
-      label: user?.role === 'provider' ? "Manage Appointments" : "Book Appointment",
-      action: () => navigate(user?.role === 'provider' ? '/provider/appointments' : '/find-healthcare'),
+      label:
+        user?.role === "provider" ? "Manage Appointments" : "Book Appointment",
+      action: () =>
+        navigate(
+          user?.role === "provider"
+            ? "/provider/appointments"
+            : "/find-healthcare",
+        ),
       color: "bg-green-500 hover:bg-green-600",
-      show: user && !location.pathname.includes('/appointments')
+      show: user && !location.pathname.includes("/appointments"),
     },
     {
       icon: MessageSquare,
       label: "AI Assistant",
-      action: () => navigate('/ai-chat'),
+      action: () => navigate("/ai-chat"),
       color: "bg-purple-500 hover:bg-purple-600",
-      show: user && !location.pathname.includes('/ai-chat')
+      show: user && !location.pathname.includes("/ai-chat"),
     },
     {
       icon: Phone,
@@ -79,19 +90,23 @@ export function FloatingActionButtons() {
         if (navigator.vibrate) {
           navigator.vibrate(200); // Haptic feedback for emergency
         }
-        navigate('/emergency');
+        navigate("/emergency");
       },
       color: "bg-red-500 hover:bg-red-600 animate-pulse",
-      show: user && !location.pathname.includes('/emergency')
+      show: user && !location.pathname.includes("/emergency"),
     },
     {
       icon: User,
-      label: user?.role === 'provider' ? "Patient Records" : "My Profile",
-      action: () => navigate(user?.role === 'provider' ? '/provider/patients' : '/profile'),
+      label: user?.role === "provider" ? "Patient Records" : "My Profile",
+      action: () =>
+        navigate(user?.role === "provider" ? "/provider/patients" : "/profile"),
       color: "bg-blue-500 hover:bg-blue-600",
-      show: user && !location.pathname.includes('/profile') && !location.pathname.includes('/patients')
-    }
-  ].filter(action => action.show !== false);
+      show:
+        user &&
+        !location.pathname.includes("/profile") &&
+        !location.pathname.includes("/patients"),
+    },
+  ].filter((action) => action.show !== false);
 
   return (
     <>
@@ -142,8 +157,8 @@ export function FloatingActionButtons() {
           <Button
             onClick={() => setIsExpanded(!isExpanded)}
             className={`w-14 h-14 rounded-full shadow-xl transition-all duration-300 ${
-              isExpanded 
-                ? "bg-red-500 hover:bg-red-600 rotate-45" 
+              isExpanded
+                ? "bg-red-500 hover:bg-red-600 rotate-45"
                 : "bg-primary hover:bg-primary/90"
             }`}
             size="sm"
@@ -165,7 +180,10 @@ interface QuickNavigationProps {
   className?: string;
 }
 
-export function QuickNavigation({ variant = "bottom", className = "" }: QuickNavigationProps) {
+export function QuickNavigation({
+  variant = "bottom",
+  className = "",
+}: QuickNavigationProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -176,46 +194,51 @@ export function QuickNavigation({ variant = "bottom", className = "" }: QuickNav
     {
       icon: Home,
       label: "Home",
-      path: user.role === 'provider' ? '/provider' : '/app',
-      active: location.pathname === '/app' || location.pathname === '/provider'
+      path: user.role === "provider" ? "/provider" : "/app",
+      active: location.pathname === "/app" || location.pathname === "/provider",
     },
     {
       icon: Search,
       label: "Find",
-      path: '/find-healthcare',
-      active: location.pathname.includes('/find-healthcare')
+      path: "/find-healthcare",
+      active: location.pathname.includes("/find-healthcare"),
     },
     {
       icon: Calendar,
       label: "Appointments",
-      path: user.role === 'provider' ? '/provider/appointments' : '/my-appointments',
-      active: location.pathname.includes('/appointments')
+      path:
+        user.role === "provider"
+          ? "/provider/appointments"
+          : "/my-appointments",
+      active: location.pathname.includes("/appointments"),
     },
     {
       icon: MessageSquare,
       label: "AI Chat",
-      path: '/ai-chat',
-      active: location.pathname.includes('/ai-chat')
+      path: "/ai-chat",
+      active: location.pathname.includes("/ai-chat"),
     },
     {
       icon: User,
       label: "Profile",
-      path: user.role === 'provider' ? '/provider/profile' : '/profile',
-      active: location.pathname.includes('/profile')
-    }
+      path: user.role === "provider" ? "/provider/profile" : "/profile",
+      active: location.pathname.includes("/profile"),
+    },
   ];
 
   if (variant === "bottom") {
     return (
-      <nav className={`fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-lg md:hidden ${className}`}>
+      <nav
+        className={`fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-lg md:hidden ${className}`}
+      >
         <div className="flex items-center justify-around py-2">
           {navItems.map((item, index) => (
             <button
               key={index}
               onClick={() => navigate(item.path)}
               className={`flex flex-col items-center space-y-1 p-2 rounded-lg transition-colors ${
-                item.active 
-                  ? "text-primary bg-primary/10" 
+                item.active
+                  ? "text-primary bg-primary/10"
                   : "text-gray-600 hover:text-primary hover:bg-gray-100"
               }`}
             >
@@ -229,14 +252,16 @@ export function QuickNavigation({ variant = "bottom", className = "" }: QuickNav
   }
 
   return (
-    <nav className={`fixed left-4 top-1/2 transform -translate-y-1/2 z-40 bg-white rounded-lg shadow-lg border p-2 space-y-2 hidden lg:block ${className}`}>
+    <nav
+      className={`fixed left-4 top-1/2 transform -translate-y-1/2 z-40 bg-white rounded-lg shadow-lg border p-2 space-y-2 hidden lg:block ${className}`}
+    >
       {navItems.map((item, index) => (
         <button
           key={index}
           onClick={() => navigate(item.path)}
           className={`w-12 h-12 flex items-center justify-center rounded-lg transition-colors ${
-            item.active 
-              ? "text-white bg-primary" 
+            item.active
+              ? "text-white bg-primary"
               : "text-gray-600 hover:text-primary hover:bg-gray-100"
           }`}
           title={item.label}

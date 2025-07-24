@@ -26,7 +26,7 @@ export function BackToTop({ threshold = 300, className = "" }: BackToTopProps) {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
   };
 

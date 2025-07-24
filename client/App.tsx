@@ -9,7 +9,10 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { RealTimeProvider } from "@/contexts/RealTimeContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
-import { FloatingActionButtons, QuickNavigation } from "@/components/FloatingActions";
+import {
+  FloatingActionButtons,
+  QuickNavigation,
+} from "@/components/FloatingActions";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { KeyboardShortcutsHelp } from "@/components/KeyboardShortcutsHelp";
 import Landing from "./pages/Landing";
@@ -54,10 +57,7 @@ function AppContent() {
         <Route path="/find" element={<Navigate to="/app/find" replace />} />
         <Route path="/book" element={<Navigate to="/app/book" replace />} />
         <Route path="/chat" element={<Navigate to="/app/chat" replace />} />
-        <Route
-          path="/video"
-          element={<Navigate to="/app/video" replace />}
-        />
+        <Route path="/video" element={<Navigate to="/app/video" replace />} />
 
         {/* Catch all - redirect to landing */}
         <Route path="*" element={<Navigate to="/" replace />} />

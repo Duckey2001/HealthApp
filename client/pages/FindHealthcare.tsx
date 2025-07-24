@@ -469,7 +469,9 @@ export default function FindHealthcare() {
   // Enhanced booking integration for map functionality
   useEffect(() => {
     (window as any).bookHealthcareProvider = (providerId: number) => {
-      const provider = filteredAndSortedProviders.find(p => p.id === providerId);
+      const provider = filteredAndSortedProviders.find(
+        (p) => p.id === providerId,
+      );
       if (provider) {
         setProviderToBook(provider);
         setBookingModalOpen(true);
@@ -493,7 +495,7 @@ export default function FindHealthcare() {
         backLabel="Dashboard"
         breadcrumbs={[
           { label: "Dashboard", href: "/app" },
-          { label: "Find Healthcare", active: true }
+          { label: "Find Healthcare", active: true },
         ]}
         actions={
           <div className="flex items-center space-x-2">

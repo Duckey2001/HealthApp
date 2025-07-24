@@ -1,5 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { useAuth } from './AuthContext';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
+import { useAuth } from "./AuthContext";
 
 interface RealTimeData {
   // Live statistics
@@ -7,38 +13,41 @@ interface RealTimeData {
   onlineProviders: number;
   todayAppointments: number;
   emergencyAlerts: number;
-  
+
   // Live provider data
-  providersStatus: Record<string, {
-    id: string;
-    name: string;
-    status: 'online' | 'busy' | 'offline';
-    currentPatients: number;
-    waitTime: number;
-    lastUpdate: Date;
-  }>;
-  
+  providersStatus: Record<
+    string,
+    {
+      id: string;
+      name: string;
+      status: "online" | "busy" | "offline";
+      currentPatients: number;
+      waitTime: number;
+      lastUpdate: Date;
+    }
+  >;
+
   // Live appointments
   upcomingAppointments: Array<{
     id: string;
     patientName: string;
     providerName: string;
     time: Date;
-    status: 'scheduled' | 'in-progress' | 'completed' | 'cancelled';
-    urgency: 'low' | 'medium' | 'high' | 'emergency';
+    status: "scheduled" | "in-progress" | "completed" | "cancelled";
+    urgency: "low" | "medium" | "high" | "emergency";
   }>;
-  
+
   // Live notifications
   notifications: Array<{
     id: string;
-    type: 'appointment' | 'emergency' | 'system' | 'message';
+    type: "appointment" | "emergency" | "system" | "message";
     title: string;
     message: string;
     timestamp: Date;
     read: boolean;
-    priority: 'low' | 'medium' | 'high';
+    priority: "low" | "medium" | "high";
   }>;
-  
+
   // Live chat messages
   chatMessages: Array<{
     id: string;
@@ -46,12 +55,12 @@ interface RealTimeData {
     senderName: string;
     message: string;
     timestamp: Date;
-    type: 'text' | 'image' | 'emergency';
+    type: "text" | "image" | "emergency";
   }>;
-  
+
   // System status
   systemStatus: {
-    apiStatus: 'online' | 'offline' | 'degraded';
+    apiStatus: "online" | "offline" | "degraded";
     lastUpdate: Date;
     responseTime: number;
   };
@@ -59,15 +68,22 @@ interface RealTimeData {
 
 interface RealTimeContextType extends RealTimeData {
   isConnected: boolean;
-  connectionStatus: 'connecting' | 'connected' | 'disconnected' | 'error';
+  connectionStatus: "connecting" | "connected" | "disconnected" | "error";
   subscribe: (channel: string) => void;
   unsubscribe: (channel: string) => void;
   sendMessage: (channel: string, data: any) => void;
   markNotificationRead: (id: string) => void;
-  addNotification: (notification: Omit<RealTimeData['notifications'][0], 'id' | 'timestamp' | 'read'>) => void;
+  addNotification: (
+    notification: Omit<
+      RealTimeData["notifications"][0],
+      "id" | "timestamp" | "read"
+    >,
+  ) => void;
 }
 
-const RealTimeContext = createContext<RealTimeContextType | undefined>(undefined);
+const RealTimeContext = createContext<RealTimeContextType | undefined>(
+  undefined,
+);
 
 interface RealTimeProviderProps {
   children: ReactNode;
@@ -76,9 +92,13 @@ interface RealTimeProviderProps {
 export function RealTimeProvider({ children }: RealTimeProviderProps) {
   const { user } = useAuth();
   const [ws, setWs] = useState<WebSocket | null>(null);
-  const [connectionStatus, setConnectionStatus] = useState<'connecting' | 'connected' | 'disconnected' | 'error'>('disconnected');
-  const [subscribedChannels, setSubscribedChannels] = useState<Set<string>>(new Set());
-  
+  const [connectionStatus, setConnectionStatus] = useState<
+    "connecting" | "connected" | "disconnected" | "error"
+  >("disconnected");
+  const [subscribedChannels, setSubscribedChannels] = useState<Set<string>>(
+    new Set(),
+  );
+
   const [realTimeData, setRealTimeData] = useState<RealTimeData>({
     activeUsers: 0,
     onlineProviders: 0,
@@ -89,10 +109,10 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
     notifications: [],
     chatMessages: [],
     systemStatus: {
-      apiStatus: 'online',
+      apiStatus: "online",
       lastUpdate: new Date(),
-      responseTime: 45
-    }
+      responseTime: 45,
+    },
   });
 
   // Initialize mock real-time data
@@ -104,77 +124,77 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
       todayAppointments: 156,
       emergencyAlerts: 2,
       providersStatus: {
-        '1': {
-          id: '1',
+        "1": {
+          id: "1",
           name: "Queen 'Mamohato Memorial Hospital",
-          status: 'online',
+          status: "online",
           currentPatients: 12,
           waitTime: 15,
-          lastUpdate: new Date()
+          lastUpdate: new Date(),
         },
-        '2': {
-          id: '2',
-          name: 'Maluti Adventist Hospital',
-          status: 'busy',
+        "2": {
+          id: "2",
+          name: "Maluti Adventist Hospital",
+          status: "busy",
           currentPatients: 8,
           waitTime: 35,
-          lastUpdate: new Date()
+          lastUpdate: new Date(),
         },
-        '3': {
-          id: '3',
-          name: 'Ha Abia Health Centre',
-          status: 'online',
+        "3": {
+          id: "3",
+          name: "Ha Abia Health Centre",
+          status: "online",
           currentPatients: 3,
           waitTime: 10,
-          lastUpdate: new Date()
-        }
+          lastUpdate: new Date(),
+        },
       },
       upcomingAppointments: [
         {
-          id: '1',
-          patientName: 'Thabo Mofolo',
-          providerName: 'Dr. Lerato Mohapi',
+          id: "1",
+          patientName: "Thabo Mofolo",
+          providerName: "Dr. Lerato Mohapi",
           time: new Date(Date.now() + 30 * 60 * 1000), // 30 minutes from now
-          status: 'scheduled',
-          urgency: 'medium'
+          status: "scheduled",
+          urgency: "medium",
         },
         {
-          id: '2',
-          patientName: 'Nomsa Letuka',
-          providerName: 'Dr. Mpho Molefe',
+          id: "2",
+          patientName: "Nomsa Letuka",
+          providerName: "Dr. Mpho Molefe",
           time: new Date(Date.now() + 60 * 60 * 1000), // 1 hour from now
-          status: 'scheduled',
-          urgency: 'high'
-        }
+          status: "scheduled",
+          urgency: "high",
+        },
       ],
       notifications: [
         {
-          id: '1',
-          type: 'appointment',
-          title: 'Appointment Reminder',
-          message: 'Your appointment with Dr. Lerato is in 30 minutes',
+          id: "1",
+          type: "appointment",
+          title: "Appointment Reminder",
+          message: "Your appointment with Dr. Lerato is in 30 minutes",
           timestamp: new Date(),
           read: false,
-          priority: 'high'
+          priority: "high",
         },
         {
-          id: '2',
-          type: 'system',
-          title: 'System Update',
-          message: 'New features available in your dashboard',
+          id: "2",
+          type: "system",
+          title: "System Update",
+          message: "New features available in your dashboard",
           timestamp: new Date(Date.now() - 10 * 60 * 1000),
           read: false,
-          priority: 'low'
-        }
+          priority: "low",
+        },
       ],
       chatMessages: [],
       systemStatus: {
-        apiStatus: 'online',
+        apiStatus: "online",
         lastUpdate: new Date(),
-        responseTime: 45
-      }
+        responseTime: 45,
+      },
     };
-    
+
     setRealTimeData(mockData);
   }, []);
 
@@ -182,76 +202,93 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
   useEffect(() => {
     if (!user) return;
 
-    setConnectionStatus('connecting');
-    
+    setConnectionStatus("connecting");
+
     // Simulate connection establishment
     const connectTimer = setTimeout(() => {
-      setConnectionStatus('connected');
-      
+      setConnectionStatus("connected");
+
       // Start simulating real-time updates
       const updateInterval = setInterval(() => {
-        setRealTimeData(prev => ({
+        setRealTimeData((prev) => ({
           ...prev,
           activeUsers: prev.activeUsers + Math.floor(Math.random() * 10 - 5),
-          onlineProviders: Math.max(15, prev.onlineProviders + Math.floor(Math.random() * 4 - 2)),
-          todayAppointments: prev.todayAppointments + Math.floor(Math.random() * 3),
+          onlineProviders: Math.max(
+            15,
+            prev.onlineProviders + Math.floor(Math.random() * 4 - 2),
+          ),
+          todayAppointments:
+            prev.todayAppointments + Math.floor(Math.random() * 3),
           systemStatus: {
             ...prev.systemStatus,
             lastUpdate: new Date(),
-            responseTime: 30 + Math.floor(Math.random() * 50)
-          }
+            responseTime: 30 + Math.floor(Math.random() * 50),
+          },
         }));
       }, 5000); // Update every 5 seconds
 
       // Simulate provider status updates
       const providerUpdateInterval = setInterval(() => {
-        setRealTimeData(prev => {
+        setRealTimeData((prev) => {
           const updatedProviders = { ...prev.providersStatus };
-          Object.keys(updatedProviders).forEach(id => {
+          Object.keys(updatedProviders).forEach((id) => {
             const provider = updatedProviders[id];
-            provider.currentPatients = Math.max(0, provider.currentPatients + Math.floor(Math.random() * 3 - 1));
-            provider.waitTime = Math.max(5, provider.waitTime + Math.floor(Math.random() * 10 - 5));
+            provider.currentPatients = Math.max(
+              0,
+              provider.currentPatients + Math.floor(Math.random() * 3 - 1),
+            );
+            provider.waitTime = Math.max(
+              5,
+              provider.waitTime + Math.floor(Math.random() * 10 - 5),
+            );
             provider.lastUpdate = new Date();
-            
+
             // Randomly change status
             if (Math.random() < 0.1) {
-              const statuses: Array<'online' | 'busy' | 'offline'> = ['online', 'busy', 'offline'];
-              provider.status = statuses[Math.floor(Math.random() * statuses.length)];
+              const statuses: Array<"online" | "busy" | "offline"> = [
+                "online",
+                "busy",
+                "offline",
+              ];
+              provider.status =
+                statuses[Math.floor(Math.random() * statuses.length)];
             }
           });
-          
+
           return {
             ...prev,
-            providersStatus: updatedProviders
+            providersStatus: updatedProviders,
           };
         });
       }, 10000); // Update every 10 seconds
 
       // Simulate new notifications
       const notificationInterval = setInterval(() => {
-        if (Math.random() < 0.3) { // 30% chance every 30 seconds
+        if (Math.random() < 0.3) {
+          // 30% chance every 30 seconds
           const notifications = [
             {
-              type: 'appointment' as const,
-              title: 'Appointment Update',
-              message: 'Your appointment has been confirmed',
-              priority: 'medium' as const
+              type: "appointment" as const,
+              title: "Appointment Update",
+              message: "Your appointment has been confirmed",
+              priority: "medium" as const,
             },
             {
-              type: 'system' as const,
-              title: 'Health Tip',
-              message: 'Remember to stay hydrated today!',
-              priority: 'low' as const
+              type: "system" as const,
+              title: "Health Tip",
+              message: "Remember to stay hydrated today!",
+              priority: "low" as const,
             },
             {
-              type: 'emergency' as const,
-              title: 'Emergency Alert',
-              message: 'Emergency services are experiencing high volume',
-              priority: 'high' as const
-            }
+              type: "emergency" as const,
+              title: "Emergency Alert",
+              message: "Emergency services are experiencing high volume",
+              priority: "high" as const,
+            },
           ];
-          
-          const newNotification = notifications[Math.floor(Math.random() * notifications.length)];
+
+          const newNotification =
+            notifications[Math.floor(Math.random() * notifications.length)];
           addNotification(newNotification);
         }
       }, 30000); // Check every 30 seconds
@@ -265,17 +302,17 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
 
     return () => {
       clearTimeout(connectTimer);
-      setConnectionStatus('disconnected');
+      setConnectionStatus("disconnected");
     };
   }, [user]);
 
   const subscribe = (channel: string) => {
-    setSubscribedChannels(prev => new Set([...prev, channel]));
+    setSubscribedChannels((prev) => new Set([...prev, channel]));
     // In real implementation, send subscribe message to WebSocket
   };
 
   const unsubscribe = (channel: string) => {
-    setSubscribedChannels(prev => {
+    setSubscribedChannels((prev) => {
       const newSet = new Set(prev);
       newSet.delete(channel);
       return newSet;
@@ -285,43 +322,46 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
 
   const sendMessage = (channel: string, data: any) => {
     // In real implementation, send message through WebSocket
-    console.log('Sending message to channel:', channel, data);
+    console.log("Sending message to channel:", channel, data);
   };
 
   const markNotificationRead = (id: string) => {
-    setRealTimeData(prev => ({
+    setRealTimeData((prev) => ({
       ...prev,
-      notifications: prev.notifications.map(notification =>
-        notification.id === id 
-          ? { ...notification, read: true }
-          : notification
-      )
+      notifications: prev.notifications.map((notification) =>
+        notification.id === id ? { ...notification, read: true } : notification,
+      ),
     }));
   };
 
-  const addNotification = (notification: Omit<RealTimeData['notifications'][0], 'id' | 'timestamp' | 'read'>) => {
+  const addNotification = (
+    notification: Omit<
+      RealTimeData["notifications"][0],
+      "id" | "timestamp" | "read"
+    >,
+  ) => {
     const newNotification = {
       ...notification,
       id: Date.now().toString(),
       timestamp: new Date(),
-      read: false
+      read: false,
     };
-    
-    setRealTimeData(prev => ({
+
+    setRealTimeData((prev) => ({
       ...prev,
-      notifications: [newNotification, ...prev.notifications.slice(0, 9)] // Keep max 10 notifications
+      notifications: [newNotification, ...prev.notifications.slice(0, 9)], // Keep max 10 notifications
     }));
   };
 
   const value: RealTimeContextType = {
     ...realTimeData,
-    isConnected: connectionStatus === 'connected',
+    isConnected: connectionStatus === "connected",
     connectionStatus,
     subscribe,
     unsubscribe,
     sendMessage,
     markNotificationRead,
-    addNotification
+    addNotification,
   };
 
   return (
@@ -334,7 +374,7 @@ export function RealTimeProvider({ children }: RealTimeProviderProps) {
 export function useRealTime() {
   const context = useContext(RealTimeContext);
   if (context === undefined) {
-    throw new Error('useRealTime must be used within a RealTimeProvider');
+    throw new Error("useRealTime must be used within a RealTimeProvider");
   }
   return context;
 }

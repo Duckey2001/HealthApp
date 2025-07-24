@@ -107,21 +107,39 @@ export default function Landing() {
     {
       title: "Men's Health",
       subtitle: "Comprehensive healthcare for men",
-      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F87bc0275011a4c80b6ab160b151eb674?format=webp&width=800",
-      features: ["Preventive Care", "Diagnostic Services", "Specialized Treatment", "Health Monitoring"]
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F87bc0275011a4c80b6ab160b151eb674?format=webp&width=800",
+      features: [
+        "Preventive Care",
+        "Diagnostic Services",
+        "Specialized Treatment",
+        "Health Monitoring",
+      ],
     },
     {
       title: "Public Health",
       subtitle: "Technology-driven healthcare solutions",
-      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F58eb73730ddb4f999c58e73a43723da0?format=webp&width=800",
-      features: ["Digital Health Records", "Telemedicine", "Health Analytics", "Remote Monitoring"]
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F58eb73730ddb4f999c58e73a43723da0?format=webp&width=800",
+      features: [
+        "Digital Health Records",
+        "Telemedicine",
+        "Health Analytics",
+        "Remote Monitoring",
+      ],
     },
     {
       title: "National Public Health",
       subtitle: "Community health initiatives",
-      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F10030e5b4d8949f9a127c477196db538?format=webp&width=800",
-      features: ["Health Education", "Disease Prevention", "Community Outreach", "Health Promotion"]
-    }
+      image:
+        "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F10030e5b4d8949f9a127c477196db538?format=webp&width=800",
+      features: [
+        "Health Education",
+        "Disease Prevention",
+        "Community Outreach",
+        "Health Promotion",
+      ],
+    },
   ];
 
   const stats = [
@@ -241,7 +259,7 @@ export default function Landing() {
             {/* Background Healthcare Image */}
             <div className="absolute inset-0 z-0">
               <div className="relative h-full">
-                <img 
+                <img
                   src={healthSections[currentHealthSection].image}
                   alt={healthSections[currentHealthSection].title}
                   className="w-full h-full object-cover rounded-3xl opacity-30 transition-all duration-1000"
@@ -271,8 +289,8 @@ export default function Landing() {
 
                     <p className="text-xl text-white/90 leading-relaxed max-w-lg drop-shadow-md">
                       The most advanced healthcare platform in Lesotho. Find
-                      providers, book appointments, get AI assistance, and consult
-                      with doctors - all from your phone.
+                      providers, book appointments, get AI assistance, and
+                      consult with doctors - all from your phone.
                     </p>
                   </div>
 
@@ -353,11 +371,17 @@ export default function Landing() {
                           {healthSections[currentHealthSection].subtitle}
                         </p>
                         <div className="grid grid-cols-2 gap-2">
-                          {healthSections[currentHealthSection].features.map((feature, index) => (
-                            <Badge key={index} variant="outline" className="text-xs">
-                              {feature}
-                            </Badge>
-                          ))}
+                          {healthSections[currentHealthSection].features.map(
+                            (feature, index) => (
+                              <Badge
+                                key={index}
+                                variant="outline"
+                                className="text-xs"
+                              >
+                                {feature}
+                              </Badge>
+                            ),
+                          )}
                         </div>
                       </div>
                     </CardContent>
@@ -377,9 +401,9 @@ export default function Landing() {
               <button
                 key={index}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentHealthSection 
-                    ? 'bg-primary scale-125' 
-                    : 'bg-gray-300 hover:bg-gray-400'
+                  index === currentHealthSection
+                    ? "bg-primary scale-125"
+                    : "bg-gray-300 hover:bg-gray-400"
                 }`}
                 onClick={() => setCurrentHealthSection(index)}
               />
@@ -394,10 +418,14 @@ export default function Landing() {
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
               Revolutionary Healthcare
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Features</span>
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                {" "}
+                Features
+              </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Experience the future of healthcare with our AI-powered platform designed specifically for Lesotho's unique healthcare needs.
+              Experience the future of healthcare with our AI-powered platform
+              designed specifically for Lesotho's unique healthcare needs.
             </p>
           </div>
 
@@ -405,15 +433,19 @@ export default function Landing() {
             {/* Image Section */}
             <div className="relative">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                <img 
+                <img
                   src={healthSections[1].image} // Public Health image
                   alt="Healthcare Technology"
                   className="w-full h-96 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 text-white">
-                  <h3 className="text-2xl font-bold mb-2">Digital Health Revolution</h3>
-                  <p className="text-white/90">Transforming healthcare delivery across Lesotho</p>
+                  <h3 className="text-2xl font-bold mb-2">
+                    Digital Health Revolution
+                  </h3>
+                  <p className="text-white/90">
+                    Transforming healthcare delivery across Lesotho
+                  </p>
                 </div>
               </div>
             </div>
@@ -423,15 +455,19 @@ export default function Landing() {
               {features.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <Card 
+                  <Card
                     key={index}
                     className={`border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
-                      index === currentFeature ? 'bg-gradient-to-r from-primary/5 to-secondary/5 ring-2 ring-primary/20' : ''
+                      index === currentFeature
+                        ? "bg-gradient-to-r from-primary/5 to-secondary/5 ring-2 ring-primary/20"
+                        : ""
                     }`}
                   >
                     <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
-                        <div className={`w-12 h-12 bg-gradient-to-r ${feature.gradient} rounded-xl flex items-center justify-center`}>
+                        <div
+                          className={`w-12 h-12 bg-gradient-to-r ${feature.gradient} rounded-xl flex items-center justify-center`}
+                        >
                           <Icon className="w-6 h-6 text-white" />
                         </div>
                         <div className="flex-1">
@@ -464,11 +500,15 @@ export default function Landing() {
               <div>
                 <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
                   Building Healthier
-                  <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Communities</span>
+                  <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    {" "}
+                    Communities
+                  </span>
                 </h2>
                 <p className="text-xl text-muted-foreground">
-                  Join our mission to create a healthier Lesotho through innovative technology, 
-                  community engagement, and accessible healthcare for all.
+                  Join our mission to create a healthier Lesotho through
+                  innovative technology, community engagement, and accessible
+                  healthcare for all.
                 </p>
               </div>
 
@@ -477,16 +517,24 @@ export default function Landing() {
                   <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Users className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold text-health-text mb-2">Community Outreach</h3>
-                  <p className="text-sm text-muted-foreground">Reaching rural communities with mobile health services</p>
+                  <h3 className="text-lg font-semibold text-health-text mb-2">
+                    Community Outreach
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Reaching rural communities with mobile health services
+                  </p>
                 </div>
 
                 <div className="text-center">
                   <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <Shield className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold text-health-text mb-2">Health Education</h3>
-                  <p className="text-sm text-muted-foreground">Empowering citizens with health knowledge and prevention</p>
+                  <h3 className="text-lg font-semibold text-health-text mb-2">
+                    Health Education
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Empowering citizens with health knowledge and prevention
+                  </p>
                 </div>
               </div>
             </div>
@@ -494,15 +542,19 @@ export default function Landing() {
             {/* National Public Health Image */}
             <div className="relative">
               <div className="relative overflow-hidden rounded-3xl shadow-2xl">
-                <img 
+                <img
                   src={healthSections[2].image} // National Public Health image
                   alt="National Public Health"
                   className="w-full h-96 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 right-6 text-white text-right">
-                  <h3 className="text-2xl font-bold mb-2">National Health Week</h3>
-                  <p className="text-white/90">Promoting wellness across all communities</p>
+                  <h3 className="text-2xl font-bold mb-2">
+                    National Health Week
+                  </h3>
+                  <p className="text-white/90">
+                    Promoting wellness across all communities
+                  </p>
                 </div>
               </div>
             </div>
@@ -516,11 +568,15 @@ export default function Landing() {
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
               Healthcare
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Near You</span>
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                {" "}
+                Near You
+              </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Explore healthcare providers across Lesotho with our interactive OpenStreetMap integration,
-              centered on Maseru with real-time availability.
+              Explore healthcare providers across Lesotho with our interactive
+              OpenStreetMap integration, centered on Maseru with real-time
+              availability.
             </p>
           </div>
 
@@ -548,7 +604,11 @@ export default function Landing() {
                       isEmergency: true,
                       is24x7: true,
                       covidTesting: true,
-                      travelTimes: { walking: "28 min", cycling: "12 min", driving: "8 min" },
+                      travelTimes: {
+                        walking: "28 min",
+                        cycling: "12 min",
+                        driving: "8 min",
+                      },
                       priceRange: "$$$" as const,
                       lastUpdated: "2 min ago",
                     },
@@ -571,10 +631,14 @@ export default function Landing() {
                       isEmergency: false,
                       is24x7: false,
                       covidTesting: false,
-                      travelTimes: { walking: "11 min", cycling: "4 min", driving: "3 min" },
+                      travelTimes: {
+                        walking: "11 min",
+                        cycling: "4 min",
+                        driving: "3 min",
+                      },
                       priceRange: "$" as const,
                       lastUpdated: "30 sec ago",
-                    }
+                    },
                   ]}
                   center={{ lat: -29.626, lng: 28.247 }}
                   zoom={11}
@@ -585,7 +649,10 @@ export default function Landing() {
 
             <div className="text-center mt-8">
               <Link to="/find-healthcare">
-                <Button size="lg" className="bg-gradient-to-r from-primary to-secondary">
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-primary to-secondary"
+                >
                   <MapPin className="w-5 h-5 mr-2" />
                   Explore Full Map
                   <ArrowRight className="w-5 h-5 ml-2" />
@@ -602,7 +669,10 @@ export default function Landing() {
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
               Real Stories from
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Our Users</span>
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                {" "}
+                Our Users
+              </span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Discover how HealthConnect+ is transforming lives across Lesotho
@@ -618,11 +688,11 @@ export default function Landing() {
                       {testimonials[currentTestimonial].avatar}
                     </span>
                   </div>
-                  
+
                   <blockquote className="text-2xl font-medium text-health-text mb-6 leading-relaxed">
                     "{testimonials[currentTestimonial].quote}"
                   </blockquote>
-                  
+
                   <div className="flex justify-center mb-4">
                     {[...Array(5)].map((_, i) => (
                       <Star
@@ -631,13 +701,14 @@ export default function Landing() {
                       />
                     ))}
                   </div>
-                  
+
                   <div className="text-center">
                     <div className="font-semibold text-health-text">
                       {testimonials[currentTestimonial].name}
                     </div>
                     <div className="text-muted-foreground">
-                      {testimonials[currentTestimonial].role} • {testimonials[currentTestimonial].location}
+                      {testimonials[currentTestimonial].role} •{" "}
+                      {testimonials[currentTestimonial].location}
                     </div>
                   </div>
                 </div>
@@ -670,10 +741,10 @@ export default function Landing() {
               Ready to Transform Your Health Journey?
             </h2>
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Join thousands of Basotho who have already discovered better healthcare. 
-              Start your journey to better health today.
+              Join thousands of Basotho who have already discovered better
+              healthcare. Start your journey to better health today.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
@@ -685,7 +756,7 @@ export default function Landing() {
                   Get Started Free
                 </Link>
               </Button>
-              
+
               <Button
                 size="lg"
                 variant="outline"
@@ -711,43 +782,131 @@ export default function Landing() {
                 <span className="font-bold text-xl">HealthConnect+</span>
               </div>
               <p className="text-white/80">
-                Transforming healthcare access across Lesotho with innovative technology and compassionate care.
+                Transforming healthcare access across Lesotho with innovative
+                technology and compassionate care.
               </p>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">For Patients</h4>
               <ul className="space-y-2 text-white/80">
-                <li><Link to="/find-healthcare" className="hover:text-white transition-colors">Find Providers</Link></li>
-                <li><Link to="/register" className="hover:text-white transition-colors">Book Appointments</Link></li>
-                <li><Link to="/ai-chat" className="hover:text-white transition-colors">AI Health Assistant</Link></li>
-                <li><Link to="/emergency" className="hover:text-white transition-colors">Emergency Services</Link></li>
+                <li>
+                  <Link
+                    to="/find-healthcare"
+                    className="hover:text-white transition-colors"
+                  >
+                    Find Providers
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/register"
+                    className="hover:text-white transition-colors"
+                  >
+                    Book Appointments
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/ai-chat"
+                    className="hover:text-white transition-colors"
+                  >
+                    AI Health Assistant
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/emergency"
+                    className="hover:text-white transition-colors"
+                  >
+                    Emergency Services
+                  </Link>
+                </li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">For Providers</h4>
               <ul className="space-y-2 text-white/80">
-                <li><Link to="/provider" className="hover:text-white transition-colors">Provider Portal</Link></li>
-                <li><Link to="/register" className="hover:text-white transition-colors">Join Network</Link></li>
-                <li><Link to="/telemedicine" className="hover:text-white transition-colors">Telemedicine</Link></li>
-                <li><Link to="/analytics" className="hover:text-white transition-colors">Analytics</Link></li>
+                <li>
+                  <Link
+                    to="/provider"
+                    className="hover:text-white transition-colors"
+                  >
+                    Provider Portal
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/register"
+                    className="hover:text-white transition-colors"
+                  >
+                    Join Network
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/telemedicine"
+                    className="hover:text-white transition-colors"
+                  >
+                    Telemedicine
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/analytics"
+                    className="hover:text-white transition-colors"
+                  >
+                    Analytics
+                  </Link>
+                </li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">Support</h4>
               <ul className="space-y-2 text-white/80">
-                <li><Link to="/help" className="hover:text-white transition-colors">Help Center</Link></li>
-                <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+                <li>
+                  <Link
+                    to="/help"
+                    className="hover:text-white transition-colors"
+                  >
+                    Help Center
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/contact"
+                    className="hover:text-white transition-colors"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/privacy"
+                    className="hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/terms"
+                    className="hover:text-white transition-colors"
+                  >
+                    Terms of Service
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
-          
+
           <div className="border-t border-white/20 mt-12 pt-8 text-center text-white/60">
-            <p>&copy; 2024 HealthConnect+. Proudly serving Lesotho's healthcare needs.</p>
+            <p>
+              &copy; 2024 HealthConnect+. Proudly serving Lesotho's healthcare
+              needs.
+            </p>
           </div>
         </div>
       </footer>

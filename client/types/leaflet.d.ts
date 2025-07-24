@@ -7,13 +7,13 @@ declare global {
   }
 }
 
-declare module 'leaflet' {
+declare module "leaflet" {
   namespace Control {
     class Layers extends Control {
       constructor(baseLayers?: any, overlays?: any, options?: any);
     }
   }
-  
+
   namespace Routing {
     interface RoutingControlOptions {
       waypoints: LatLng[];
@@ -24,7 +24,7 @@ declare module 'leaflet' {
         styles: Array<{ color: string; weight: number; opacity: number }>;
       };
     }
-    
+
     function control(options: RoutingControlOptions): Control;
   }
 }

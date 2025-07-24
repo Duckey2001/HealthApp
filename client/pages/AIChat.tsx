@@ -347,15 +347,11 @@ export default function AIChat() {
         backLabel="Dashboard"
         breadcrumbs={[
           { label: "Dashboard", href: "/app" },
-          { label: "AI Chat", active: true }
+          { label: "AI Chat", active: true },
         ]}
         actions={
           <div className="flex items-center space-x-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setMessages([])}
-            >
+            <Button variant="outline" size="sm" onClick={() => setMessages([])}>
               Clear Chat
             </Button>
             <Button

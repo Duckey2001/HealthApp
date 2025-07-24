@@ -306,7 +306,7 @@ export default function MyAppointments() {
         backLabel="Dashboard"
         breadcrumbs={[
           { label: "Dashboard", href: "/app" },
-          { label: "My Appointments", active: true }
+          { label: "My Appointments", active: true },
         ]}
         actions={
           <div className="flex items-center space-x-2">

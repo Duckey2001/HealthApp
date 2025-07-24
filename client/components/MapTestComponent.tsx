@@ -14,7 +14,14 @@ const testProviders = [
     distance: "2.3 km",
     rating: 4.8,
     reviews: 156,
-    services: ["Emergency Care", "Surgery", "Pediatrics", "Cardiology", "ICU", "Laboratory"],
+    services: [
+      "Emergency Care",
+      "Surgery",
+      "Pediatrics",
+      "Cardiology",
+      "ICU",
+      "Laboratory",
+    ],
     openHours: "24/7",
     phone: "+266 2232 3000",
     address: "Maseru, Lesotho",
@@ -40,7 +47,13 @@ const testProviders = [
     distance: "4.1 km",
     rating: 4.6,
     reviews: 89,
-    services: ["General Medicine", "Maternity", "X-Ray", "Laboratory", "Physiotherapy"],
+    services: [
+      "General Medicine",
+      "Maternity",
+      "X-Ray",
+      "Laboratory",
+      "Physiotherapy",
+    ],
     openHours: "24/7",
     phone: "+266 2235 0000",
     address: "Mapoteng, Berea",
@@ -66,7 +79,12 @@ const testProviders = [
     distance: "0.9 km",
     rating: 4.7,
     reviews: 78,
-    services: ["Prescription Drugs", "OTC Medicine", "Health Consultation", "Delivery"],
+    services: [
+      "Prescription Drugs",
+      "OTC Medicine",
+      "Health Consultation",
+      "Delivery",
+    ],
     openHours: "8:00 AM - 8:00 PM",
     phone: "+266 2233 1234",
     address: "Pioneer Mall, Maseru",
@@ -92,7 +110,12 @@ const testProviders = [
     distance: "1.8 km",
     rating: 4.3,
     reviews: 45,
-    services: ["Family Medicine", "Vaccinations", "Basic Surgery", "Consultation"],
+    services: [
+      "Family Medicine",
+      "Vaccinations",
+      "Basic Surgery",
+      "Consultation",
+    ],
     openHours: "8:00 AM - 5:00 PM",
     phone: "+266 2234 5678",
     address: "Ha Abia, Maseru",
@@ -118,27 +141,30 @@ export function MapTestComponent() {
   const [testResults, setTestResults] = useState<string[]>([]);
 
   const addTestResult = (result: string) => {
-    setTestResults(prev => [...prev, `${new Date().toLocaleTimeString()}: ${result}`]);
+    setTestResults((prev) => [
+      ...prev,
+      `${new Date().toLocaleTimeString()}: ${result}`,
+    ]);
   };
 
   const testMapFunctionality = () => {
     setTestResults([]);
     addTestResult("🗺️ Starting map functionality tests...");
-    
+
     // Test global functions
-    if (typeof (window as any).bookHealthcareProvider === 'function') {
+    if (typeof (window as any).bookHealthcareProvider === "function") {
       addTestResult("✅ Global booking function is available");
     } else {
       addTestResult("❌ Global booking function missing");
     }
-    
-    if (typeof (window as any).getDirectionsTo === 'function') {
+
+    if (typeof (window as any).getDirectionsTo === "function") {
       addTestResult("✅ Global directions function is available");
     } else {
       addTestResult("❌ Global directions function missing");
     }
-    
-    if (typeof (window as any).callProvider === 'function') {
+
+    if (typeof (window as any).callProvider === "function") {
       addTestResult("✅ Global call function is available");
     } else {
       addTestResult("❌ Global call function missing");
@@ -147,7 +173,7 @@ export function MapTestComponent() {
     // Test Leaflet loading
     if ((window as any).L) {
       addTestResult("✅ Leaflet.js library loaded successfully");
-      
+
       if ((window as any).L.Routing) {
         addTestResult("✅ Leaflet Routing Machine loaded");
       } else {
@@ -163,14 +189,18 @@ export function MapTestComponent() {
   const testBooking = () => {
     if ((window as any).bookHealthcareProvider) {
       (window as any).bookHealthcareProvider(1);
-      addTestResult("🏥 Triggered booking for Queen 'Mamohato Memorial Hospital");
+      addTestResult(
+        "🏥 Triggered booking for Queen 'Mamohato Memorial Hospital",
+      );
     }
   };
 
   const testDirections = () => {
     if ((window as any).getDirectionsTo) {
       (window as any).getDirectionsTo(-29.616, 28.257);
-      addTestResult("🧭 Triggered directions to Queen 'Mamohato Memorial Hospital");
+      addTestResult(
+        "🧭 Triggered directions to Queen 'Mamohato Memorial Hospital",
+      );
     }
   };
 
@@ -207,7 +237,10 @@ export function MapTestComponent() {
               <CardContent>
                 <div className="space-y-1 max-h-32 overflow-y-auto">
                   {testResults.map((result, index) => (
-                    <div key={index} className="text-xs font-mono bg-gray-50 p-2 rounded">
+                    <div
+                      key={index}
+                      className="text-xs font-mono bg-gray-50 p-2 rounded"
+                    >
                       {result}
                     </div>
                   ))}
@@ -236,10 +269,18 @@ export function MapTestComponent() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="font-semibold">{selectedProvider.name}</h3>
-                    <p className="text-sm text-gray-600">{selectedProvider.type}</p>
+                    <p className="text-sm text-gray-600">
+                      {selectedProvider.type}
+                    </p>
                   </div>
                   <div className="text-right">
-                    <Badge variant={selectedProvider.status === 'Open' ? 'default' : 'secondary'}>
+                    <Badge
+                      variant={
+                        selectedProvider.status === "Open"
+                          ? "default"
+                          : "secondary"
+                      }
+                    >
                       {selectedProvider.status}
                     </Badge>
                     <p className="text-sm text-gray-600 mt-1">
