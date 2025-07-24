@@ -495,6 +495,26 @@ export default function FindHealthcare() {
             >
               Map
             </Button>
+            {viewMode === "map" && (
+              <div className="border-l pl-2 ml-2">
+                <Button
+                  variant={mapType === "openstreet" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setMapType("openstreet")}
+                  className="text-xs"
+                >
+                  OSM
+                </Button>
+                <Button
+                  variant={mapType === "google" ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setMapType("google")}
+                  className="text-xs ml-1"
+                >
+                  Google
+                </Button>
+              </div>
+            )}
           </div>
         }
       />
