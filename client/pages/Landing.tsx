@@ -577,7 +577,7 @@ export default function Landing() {
                     }
                   ]}
                   center={{ lat: -29.626, lng: 28.247 }}
-                  zoom={12}
+                  zoom={11}
                   height="500px"
                 />
               </CardContent>
