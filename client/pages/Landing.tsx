@@ -175,6 +175,14 @@ export default function Landing() {
     return () => clearInterval(interval);
   }, []);
 
+  // Auto-rotate health sections
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentHealthSection((prev) => (prev + 1) % healthSections.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light via-white to-blue-50 overflow-hidden">
       {/* Animated Background Elements */}
