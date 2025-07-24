@@ -42,7 +42,7 @@ export default function Landing() {
       icon: MapPin,
       title: "Find Healthcare Instantly",
       description:
-        "Locate clinics, hospitals, and pharmacies across all 10 districts of Lesotho with real-time GPS directions.",
+        "Locate clinics, hospitals, and pharmacies across all 10 districts of Lesotho using OpenStreetMap with real-time GPS directions centered on Maseru.",
       gradient: "from-blue-500 to-blue-600",
       stats: "200+ Verified Providers",
     },
