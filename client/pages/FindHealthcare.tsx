@@ -345,6 +345,7 @@ export default function FindHealthcare() {
   const [travelMode, setTravelMode] = useState<
     "walking" | "cycling" | "driving"
   >("driving");
+  const [mapType, setMapType] = useState<"google" | "openstreet">("openstreet");
 
   // Real-time search with debouncing
   useEffect(() => {
