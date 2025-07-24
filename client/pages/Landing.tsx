@@ -232,146 +232,133 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-32">
+      {/* Creative Hero Section with Healthcare Images */}
+      <section className="relative py-12 lg:py-20 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8 animate-fade-in">
-              <div className="space-y-6">
-                <Badge className="bg-primary/10 text-primary border-primary/20 animate-bounce">
-                  🇱🇸 Trusted by 50,000+ Basotho
-                </Badge>
-
-                <h1 className="text-4xl lg:text-6xl font-bold text-health-text leading-tight">
-                  Your Health,
-                  <br />
-                  <span className="bg-gradient-to-r from-primary via-secondary to-health-accent bg-clip-text text-transparent animate-glow">
-                    Connected
-                  </span>
-                  <br />
-                  Everywhere
-                </h1>
-
-                <p className="text-xl text-muted-foreground leading-relaxed max-w-lg">
-                  The most advanced healthcare platform in Lesotho. Find
-                  providers, book appointments, get AI assistance, and consult
-                  with doctors - all from your phone.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  size="lg"
-                  asChild
-                  className="bg-gradient-to-r from-primary to-secondary text-white shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-pulse"
-                >
-                  <Link to="/register">
-                    <Zap className="w-5 h-5 mr-2" />
-                    Start Your Health Journey
-                  </Link>
-                </Button>
-
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-primary/30 hover:bg-primary/5 transition-all duration-300 transform hover:scale-105"
-                >
-                  <Play className="w-5 h-5 mr-2" />
-                  Watch Demo
-                </Button>
-              </div>
-
-              {/* Animated Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8">
-                {stats.map((stat, index) => {
-                  const Icon = stat.icon;
-                  const getValue = () => {
-                    switch (stat.label) {
-                      case "Healthcare Providers":
-                        return animatedNumbers.providers;
-                      case "Appointments Booked":
-                        return animatedNumbers.appointments;
-                      case "Districts Covered":
-                        return animatedNumbers.districts;
-                      case "Patient Satisfaction":
-                        return animatedNumbers.satisfaction;
-                      default:
-                        return 0;
-                    }
-                  };
-
-                  return (
-                    <div
-                      key={index}
-                      className="text-center transform hover:scale-110 transition-transform duration-300"
-                    >
-                      <div className="w-12 h-12 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                        <Icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="text-2xl font-bold text-primary">
-                        {getValue()}
-                        {stat.suffix}
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        {stat.label}
-                      </div>
-                    </div>
-                  );
-                })}
+          {/* Main Hero Content */}
+          <div className="relative">
+            {/* Background Healthcare Image */}
+            <div className="absolute inset-0 z-0">
+              <div className="relative h-full">
+                <img 
+                  src={healthSections[currentHealthSection].image}
+                  alt={healthSections[currentHealthSection].title}
+                  className="w-full h-full object-cover rounded-3xl opacity-30 transition-all duration-1000"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-transparent to-secondary/80 rounded-3xl"></div>
               </div>
             </div>
 
-            {/* Interactive Feature Showcase */}
-            <div className="relative animate-slide-up">
-              <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 shadow-2xl">
-                <div className="absolute top-4 right-4 flex space-x-1">
-                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
-                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                </div>
+            {/* Hero Content Overlay */}
+            <div className="relative z-10 py-20 lg:py-32">
+              <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="space-y-8 animate-fade-in">
+                  <div className="space-y-6">
+                    <Badge className="bg-white/90 text-primary border-primary/20 animate-bounce backdrop-blur-sm">
+                      🇱🇸 Trusted by 50,000+ Basotho
+                    </Badge>
 
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <h3 className="text-lg font-semibold text-health-text mb-2">
-                      Experience HealthConnect+
-                    </h3>
-                    <div className="flex justify-center space-x-1 mb-4">
-                      {features.map((_, index) => (
-                        <div
-                          key={index}
-                          className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                            currentFeature === index
-                              ? "bg-primary w-8"
-                              : "bg-gray-300"
-                          }`}
-                        />
-                      ))}
-                    </div>
+                    <h1 className="text-4xl lg:text-6xl font-bold text-white leading-tight drop-shadow-lg">
+                      Your Health,
+                      <br />
+                      <span className="bg-gradient-to-r from-yellow-300 via-white to-blue-300 bg-clip-text text-transparent animate-glow">
+                        Connected
+                      </span>
+                      <br />
+                      Everywhere
+                    </h1>
+
+                    <p className="text-xl text-white/90 leading-relaxed max-w-lg drop-shadow-md">
+                      The most advanced healthcare platform in Lesotho. Find
+                      providers, book appointments, get AI assistance, and consult
+                      with doctors - all from your phone.
+                    </p>
                   </div>
 
-                  <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-xl transform hover:scale-105 transition-all duration-300">
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-4 mb-4">
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button
+                      size="lg"
+                      asChild
+                      className="bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 animate-pulse"
+                    >
+                      <Link to="/register">
+                        <Zap className="w-5 h-5 mr-2" />
+                        Start Your Health Journey
+                      </Link>
+                    </Button>
+
+                    <Button
+                      size="lg"
+                      variant="outline"
+                      className="border-white/50 text-white hover:bg-white/10 backdrop-blur-sm transition-all duration-300 transform hover:scale-105"
+                    >
+                      <Play className="w-5 h-5 mr-2" />
+                      Watch Demo
+                    </Button>
+                  </div>
+
+                  {/* Animated Stats */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8">
+                    {stats.map((stat, index) => {
+                      const Icon = stat.icon;
+                      const getValue = () => {
+                        switch (stat.label) {
+                          case "Healthcare Providers":
+                            return animatedNumbers.providers;
+                          case "Appointments Booked":
+                            return animatedNumbers.appointments;
+                          case "Districts Covered":
+                            return animatedNumbers.districts;
+                          case "Patient Satisfaction":
+                            return animatedNumbers.satisfaction;
+                          default:
+                            return 0;
+                        }
+                      };
+
+                      return (
                         <div
-                          className={`w-12 h-12 bg-gradient-to-br ${features[currentFeature].gradient} rounded-xl flex items-center justify-center animate-pulse`}
+                          key={index}
+                          className="text-center transform hover:scale-110 transition-transform duration-300"
                         >
-                          {(() => {
-                            const Icon = features[currentFeature].icon;
-                            return <Icon className="w-6 h-6 text-white" />;
-                          })()}
+                          <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-2">
+                            <Icon className="w-6 h-6 text-white" />
+                          </div>
+                          <div className="text-2xl font-bold text-white drop-shadow-md">
+                            {getValue()}
+                            {stat.suffix}
+                          </div>
+                          <div className="text-sm text-white/80">
+                            {stat.label}
+                          </div>
                         </div>
-                        <div>
-                          <h4 className="font-semibold text-health-text">
-                            {features[currentFeature].title}
-                          </h4>
-                          <Badge variant="secondary" className="text-xs">
-                            {features[currentFeature].stats}
-                          </Badge>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Rotating Health Section Info */}
+                <div className="lg:ml-auto">
+                  <Card className="bg-white/95 backdrop-blur-sm shadow-2xl border-0 max-w-md animate-slide-up">
+                    <CardContent className="p-8">
+                      <div className="text-center space-y-4">
+                        <div className="w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto animate-pulse">
+                          <Heart className="w-8 h-8 text-white" />
+                        </div>
+                        <h3 className="text-2xl font-bold text-primary">
+                          {healthSections[currentHealthSection].title}
+                        </h3>
+                        <p className="text-muted-foreground">
+                          {healthSections[currentHealthSection].subtitle}
+                        </p>
+                        <div className="grid grid-cols-2 gap-2">
+                          {healthSections[currentHealthSection].features.map((feature, index) => (
+                            <Badge key={index} variant="outline" className="text-xs">
+                              {feature}
+                            </Badge>
+                          ))}
                         </div>
                       </div>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {features[currentFeature].description}
-                      </p>
                     </CardContent>
                   </Card>
                 </div>
@@ -381,121 +368,204 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="py-20 bg-white/50 backdrop-blur-sm relative">
+      {/* Health Section Indicators */}
+      <section className="py-8 bg-white/50 backdrop-blur-sm">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <Badge className="bg-secondary/10 text-secondary border-secondary/20 mb-4">
-              Comprehensive Healthcare Solution
-            </Badge>
-            <h2 className="text-3xl lg:text-4xl font-bold text-health-text mb-4">
-              Everything You Need for Better Health
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              From finding the right doctor to getting instant health advice -
-              we've got you covered.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon;
-              return (
-                <Card
-                  key={index}
-                  className="group border-0 bg-white/70 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2"
-                  style={{ animationDelay: `${index * 200}ms` }}
-                >
-                  <CardContent className="p-6 text-center">
-                    <div
-                      className={`w-16 h-16 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}
-                    >
-                      <Icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-lg font-semibold text-health-text mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm mb-4">
-                      {feature.description}
-                    </p>
-                    <Badge variant="outline" className="text-xs">
-                      {feature.stats}
-                    </Badge>
-                  </CardContent>
-                </Card>
-              );
-            })}
+          <div className="flex justify-center space-x-4">
+            {healthSections.map((_, index) => (
+              <button
+                key={index}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  index === currentHealthSection 
+                    ? 'bg-primary scale-125' 
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+                onClick={() => setCurrentHealthSection(index)}
+              />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-20 relative">
+      {/* Interactive Healthcare Services */}
+      <section className="py-20 bg-gradient-to-br from-white via-blue-50 to-green-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <Badge className="bg-health-accent/10 text-health-accent border-health-accent/20 mb-4">
-              Real Stories from Real People
-            </Badge>
-            <h2 className="text-3xl lg:text-4xl font-bold text-health-text mb-4">
-              Transforming Lives Across Lesotho
+            <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
+              Revolutionary Healthcare
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Features</span>
             </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Experience the future of healthcare with our AI-powered platform designed specifically for Lesotho's unique healthcare needs.
+            </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="relative overflow-hidden rounded-2xl">
-              <div
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{
-                  transform: `translateX(-${currentTestimonial * 100}%)`,
-                }}
-              >
-                {testimonials.map((testimonial, index) => (
-                  <div key={index} className="w-full flex-shrink-0 px-4">
-                    <Card className="bg-gradient-to-br from-white/90 to-gray-50/90 backdrop-blur-sm border-0 shadow-2xl">
-                      <CardContent className="p-12 text-center">
-                        <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-2xl animate-bounce">
-                          {testimonial.avatar}
-                        </div>
-
-                        <div className="flex justify-center mb-6">
-                          {[...Array(testimonial.rating)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className="w-6 h-6 text-health-accent fill-current"
-                            />
-                          ))}
-                        </div>
-
-                        <blockquote className="text-lg text-muted-foreground mb-6 italic leading-relaxed">
-                          "{testimonial.quote}"
-                        </blockquote>
-
-                        <div>
-                          <div className="font-semibold text-health-text text-lg">
-                            {testimonial.name}
-                          </div>
-                          <div className="text-sm text-muted-foreground">
-                            {testimonial.role}
-                          </div>
-                          <div className="text-sm text-primary">
-                            {testimonial.location}
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                ))}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Image Section */}
+            <div className="relative">
+              <div className="relative overflow-hidden rounded-3xl shadow-2xl">
+                <img 
+                  src={healthSections[1].image} // Public Health image
+                  alt="Healthcare Technology"
+                  className="w-full h-96 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+                <div className="absolute bottom-6 left-6 text-white">
+                  <h3 className="text-2xl font-bold mb-2">Digital Health Revolution</h3>
+                  <p className="text-white/90">Transforming healthcare delivery across Lesotho</p>
+                </div>
               </div>
             </div>
 
-            <div className="flex justify-center mt-8 space-x-2">
+            {/* Features Grid */}
+            <div className="space-y-6">
+              {features.map((feature, index) => {
+                const Icon = feature.icon;
+                return (
+                  <Card 
+                    key={index}
+                    className={`border-0 shadow-lg transition-all duration-500 transform hover:scale-105 ${
+                      index === currentFeature ? 'bg-gradient-to-r from-primary/5 to-secondary/5 ring-2 ring-primary/20' : ''
+                    }`}
+                  >
+                    <CardContent className="p-6">
+                      <div className="flex items-start space-x-4">
+                        <div className={`w-12 h-12 bg-gradient-to-r ${feature.gradient} rounded-xl flex items-center justify-center`}>
+                          <Icon className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-semibold text-health-text mb-2">
+                            {feature.title}
+                          </h3>
+                          <p className="text-muted-foreground mb-3">
+                            {feature.description}
+                          </p>
+                          <Badge variant="secondary" className="text-xs">
+                            {feature.stats}
+                          </Badge>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Community Health Section */}
+      <section className="py-20 bg-gradient-to-r from-primary/5 via-secondary/5 to-health-accent/5">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Community Health Info */}
+            <div className="space-y-8">
+              <div>
+                <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
+                  Building Healthier
+                  <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Communities</span>
+                </h2>
+                <p className="text-xl text-muted-foreground">
+                  Join our mission to create a healthier Lesotho through innovative technology, 
+                  community engagement, and accessible healthcare for all.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-6">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-health-text mb-2">Community Outreach</h3>
+                  <p className="text-sm text-muted-foreground">Reaching rural communities with mobile health services</p>
+                </div>
+
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Shield className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-health-text mb-2">Health Education</h3>
+                  <p className="text-sm text-muted-foreground">Empowering citizens with health knowledge and prevention</p>
+                </div>
+              </div>
+            </div>
+
+            {/* National Public Health Image */}
+            <div className="relative">
+              <div className="relative overflow-hidden rounded-3xl shadow-2xl">
+                <img 
+                  src={healthSections[2].image} // National Public Health image
+                  alt="National Public Health"
+                  className="w-full h-96 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
+                <div className="absolute bottom-6 right-6 text-white text-right">
+                  <h3 className="text-2xl font-bold mb-2">National Health Week</h3>
+                  <p className="text-white/90">Promoting wellness across all communities</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
+              Real Stories from
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Our Users</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Discover how HealthConnect+ is transforming lives across Lesotho
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <Card className="border-0 shadow-2xl bg-gradient-to-r from-primary/5 to-secondary/5">
+              <CardContent className="p-12">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span className="text-2xl font-bold text-white">
+                      {testimonials[currentTestimonial].avatar}
+                    </span>
+                  </div>
+                  
+                  <blockquote className="text-2xl font-medium text-health-text mb-6 leading-relaxed">
+                    "{testimonials[currentTestimonial].quote}"
+                  </blockquote>
+                  
+                  <div className="flex justify-center mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className="w-5 h-5 text-yellow-400 fill-current"
+                      />
+                    ))}
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="font-semibold text-health-text">
+                      {testimonials[currentTestimonial].name}
+                    </div>
+                    <div className="text-muted-foreground">
+                      {testimonials[currentTestimonial].role} • {testimonials[currentTestimonial].location}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial indicators */}
+            <div className="flex justify-center space-x-2 mt-8">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    currentTestimonial === index
-                      ? "bg-primary w-8"
-                      : "bg-gray-300"
+                    index === currentTestimonial
+                      ? "bg-primary scale-125"
+                      : "bg-gray-300 hover:bg-gray-400"
                   }`}
                   onClick={() => setCurrentTestimonial(index)}
                 />
@@ -505,135 +575,92 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-primary via-secondary to-health-accent text-white relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-xl animate-float"></div>
-          <div
-            className="absolute bottom-10 right-10 w-48 h-48 bg-white/5 rounded-full blur-xl animate-float"
-            style={{ animationDelay: "2s" }}
-          ></div>
-          <div
-            className="absolute top-1/2 left-1/3 w-24 h-24 bg-white/10 rounded-full blur-xl animate-float"
-            style={{ animationDelay: "4s" }}
-          ></div>
-        </div>
-
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="max-w-3xl mx-auto space-y-8">
-            <div className="space-y-4">
-              <Badge className="bg-white/20 text-white border-white/30 animate-pulse">
-                <Sparkles className="w-3 h-3 mr-1" />
-                Join the Healthcare Revolution
-              </Badge>
-
-              <h2 className="text-3xl lg:text-4xl font-bold">
-                Ready to Experience Healthcare Like Never Before?
-              </h2>
-
-              <p className="text-xl text-white/90 leading-relaxed">
-                Join thousands of Basotho who have already transformed their
-                healthcare experience with HealthConnect+. Your health journey
-                starts with a single click.
-              </p>
-            </div>
-
+      {/* Call to Action */}
+      <section className="py-20 bg-gradient-to-r from-primary via-secondary to-health-accent">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl lg:text-5xl font-bold text-white mb-6">
+              Ready to Transform Your Health Journey?
+            </h2>
+            <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+              Join thousands of Basotho who have already discovered better healthcare. 
+              Start your journey to better health today.
+            </p>
+            
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
                 asChild
-                className="bg-white text-primary hover:bg-gray-100 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="bg-white text-primary hover:bg-white/90 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
               >
                 <Link to="/register">
-                  <Heart className="w-5 h-5 mr-2 animate-pulse" />
-                  Create Free Account
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Get Started Free
                 </Link>
               </Button>
-
+              
               <Button
                 size="lg"
                 variant="outline"
-                asChild
-                className="border-white/30 text-white hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
+                className="border-white/50 text-white hover:bg-white/10 backdrop-blur-sm"
               >
-                <Link to="/login">
-                  Already have an account? Sign In
-                  <ChevronRight className="w-4 h-4 ml-2" />
-                </Link>
+                <Phone className="w-5 h-5 mr-2" />
+                Contact Support
               </Button>
-            </div>
-
-            <div className="flex items-center justify-center space-x-8 text-sm text-white/80 pt-8">
-              <div className="flex items-center transform hover:scale-105 transition-transform">
-                <CheckCircle2 className="w-4 h-4 mr-2" />
-                Free to join
-              </div>
-              <div className="flex items-center transform hover:scale-105 transition-transform">
-                <Shield className="w-4 h-4 mr-2" />
-                Secure & private
-              </div>
-              <div className="flex items-center transform hover:scale-105 transition-transform">
-                <Globe className="w-4 h-4 mr-2" />
-                Available nationwide
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-br from-gray-900 to-black text-white py-12">
+      <footer className="bg-health-text text-white py-16">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center space-x-2">
-                <Heart className="w-6 h-6 text-primary" fill="currentColor" />
-                <span className="font-bold text-lg">HealthConnect+</span>
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                  <Heart className="w-5 h-5 text-white" fill="currentColor" />
+                </div>
+                <span className="font-bold text-xl">HealthConnect+</span>
               </div>
-              <p className="text-gray-400 text-sm">
-                Revolutionizing healthcare access across Lesotho with
-                technology, compassion, and innovation.
+              <p className="text-white/80">
+                Transforming healthcare access across Lesotho with innovative technology and compassionate care.
               </p>
             </div>
-
-            <div className="space-y-4">
-              <h4 className="font-semibold">Platform</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li>Find Healthcare</li>
-                <li>Book Appointments</li>
-                <li>AI Assistant</li>
-                <li>Video Consultations</li>
+            
+            <div>
+              <h4 className="font-semibold mb-4">For Patients</h4>
+              <ul className="space-y-2 text-white/80">
+                <li><Link to="/find-healthcare" className="hover:text-white transition-colors">Find Providers</Link></li>
+                <li><Link to="/register" className="hover:text-white transition-colors">Book Appointments</Link></li>
+                <li><Link to="/ai-chat" className="hover:text-white transition-colors">AI Health Assistant</Link></li>
+                <li><Link to="/emergency" className="hover:text-white transition-colors">Emergency Services</Link></li>
               </ul>
             </div>
-
-            <div className="space-y-4">
-              <h4 className="font-semibold">Support</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li>Help Center</li>
-                <li>Contact Us</li>
-                <li>Privacy Policy</li>
-                <li>Terms of Service</li>
+            
+            <div>
+              <h4 className="font-semibold mb-4">For Providers</h4>
+              <ul className="space-y-2 text-white/80">
+                <li><Link to="/provider" className="hover:text-white transition-colors">Provider Portal</Link></li>
+                <li><Link to="/register" className="hover:text-white transition-colors">Join Network</Link></li>
+                <li><Link to="/telemedicine" className="hover:text-white transition-colors">Telemedicine</Link></li>
+                <li><Link to="/analytics" className="hover:text-white transition-colors">Analytics</Link></li>
               </ul>
             </div>
-
-            <div className="space-y-4">
-              <h4 className="font-semibold">Contact</h4>
-              <div className="space-y-2 text-sm text-gray-400">
-                <div className="flex items-center">
-                  <Phone className="w-4 h-4 mr-2" />
-                  +266 2234 5678
-                </div>
-                <div>support@healthconnect.ls</div>
-                <div>Maseru, Lesotho</div>
-              </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-white/80">
+                <li><Link to="/help" className="hover:text-white transition-colors">Help Center</Link></li>
+                <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
+                <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+              </ul>
             </div>
           </div>
-
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-            <p>
-              &copy; 2024 HealthConnect+. All rights reserved. Made with ❤️ for
-              the people of Lesotho.
-            </p>
+          
+          <div className="border-t border-white/20 mt-12 pt-8 text-center text-white/60">
+            <p>&copy; 2024 HealthConnect+. Proudly serving Lesotho's healthcare needs.</p>
           </div>
         </div>
       </footer>
