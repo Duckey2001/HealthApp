@@ -466,6 +466,22 @@ export default function FindHealthcare() {
     }
   };
 
+  // Enhanced booking integration for map functionality
+  useEffect(() => {
+    (window as any).bookHealthcareProvider = (providerId: number) => {
+      const provider = filteredAndSortedProviders.find(p => p.id === providerId);
+      if (provider) {
+        setProviderToBook(provider);
+        setBookingModalOpen(true);
+        setSelectedProvider(provider);
+      }
+    };
+
+    return () => {
+      delete (window as any).bookHealthcareProvider;
+    };
+  }, [filteredAndSortedProviders]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
       {/* Page Header with Navigation */}
