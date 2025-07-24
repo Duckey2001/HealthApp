@@ -510,8 +510,94 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Interactive Map Preview */}
       <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
+              Healthcare
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"> Near You</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Explore healthcare providers across Lesotho with our interactive OpenStreetMap integration,
+              centered on Maseru with real-time availability.
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto">
+            <Card className="border-0 shadow-2xl overflow-hidden">
+              <CardContent className="p-0">
+                <OpenStreetMap
+                  providers={[
+                    {
+                      id: 1,
+                      name: "Queen 'Mamohato Memorial Hospital",
+                      type: "Hospital",
+                      distance: "2.3 km",
+                      rating: 4.8,
+                      reviews: 156,
+                      services: ["Emergency Care", "Surgery", "ICU"],
+                      openHours: "24/7",
+                      phone: "+266 2232 3000",
+                      address: "Maseru, Lesotho",
+                      status: "Open" as const,
+                      icon: Heart,
+                      coordinates: { x: 45, y: 35 },
+                      waitTime: "15 mins",
+                      verified: true,
+                      isEmergency: true,
+                      is24x7: true,
+                      covidTesting: true,
+                      travelTimes: { walking: "28 min", cycling: "12 min", driving: "8 min" },
+                      priceRange: "$$$" as const,
+                      lastUpdated: "2 min ago",
+                    },
+                    {
+                      id: 2,
+                      name: "Pioneer Pharmacy",
+                      type: "Pharmacy",
+                      distance: "0.9 km",
+                      rating: 4.7,
+                      reviews: 78,
+                      services: ["Prescription Drugs", "OTC Medicine"],
+                      openHours: "8:00 AM - 8:00 PM",
+                      phone: "+266 2233 1234",
+                      address: "Pioneer Mall, Maseru",
+                      status: "Open" as const,
+                      icon: Heart,
+                      coordinates: { x: 55, y: 45 },
+                      waitTime: "5 mins",
+                      verified: true,
+                      isEmergency: false,
+                      is24x7: false,
+                      covidTesting: false,
+                      travelTimes: { walking: "11 min", cycling: "4 min", driving: "3 min" },
+                      priceRange: "$" as const,
+                      lastUpdated: "30 sec ago",
+                    }
+                  ]}
+                  center={{ lat: -29.626, lng: 28.247 }}
+                  zoom={12}
+                  height="500px"
+                />
+              </CardContent>
+            </Card>
+
+            <div className="text-center mt-8">
+              <Link to="/find-healthcare">
+                <Button size="lg" className="bg-gradient-to-r from-primary to-secondary">
+                  <MapPin className="w-5 h-5 mr-2" />
+                  Explore Full Map
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-gradient-to-r from-primary/5 via-secondary/5 to-health-accent/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-5xl font-bold text-health-text mb-6">
