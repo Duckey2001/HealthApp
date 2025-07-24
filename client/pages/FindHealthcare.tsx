@@ -1065,18 +1065,28 @@ export default function FindHealthcare() {
             )}
           </div>
 
-          {/* Enhanced Google Maps */}
+          {/* Enhanced Maps */}
           <div
             className={`${viewMode === "map" ? "lg:col-span-2" : "lg:col-span-1"}`}
           >
             <div className="sticky top-24">
-              <GoogleMap
-                providers={filteredAndSortedProviders}
-                onProviderSelect={setSelectedProvider}
-                center={{ lat: -29.3151, lng: 27.4869 }} // Maseru, Lesotho
-                zoom={13}
-                height={viewMode === "map" ? "700px" : "400px"}
-              />
+              {mapType === "openstreet" ? (
+                <OpenStreetMap
+                  providers={filteredAndSortedProviders}
+                  onProviderSelect={setSelectedProvider}
+                  center={{ lat: -29.626, lng: 28.247 }} // Maseru, Lesotho from OpenStreetMap URL
+                  zoom={12}
+                  height={viewMode === "map" ? "700px" : "400px"}
+                />
+              ) : (
+                <GoogleMap
+                  providers={filteredAndSortedProviders}
+                  onProviderSelect={setSelectedProvider}
+                  center={{ lat: -29.626, lng: 28.247 }} // Maseru, Lesotho
+                  zoom={12}
+                  height={viewMode === "map" ? "700px" : "400px"}
+                />
+              )}
             </div>
           </div>
         </div>
