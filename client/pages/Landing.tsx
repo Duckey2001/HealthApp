@@ -102,6 +102,27 @@ export default function Landing() {
     },
   ];
 
+  const healthSections = [
+    {
+      title: "Men's Health",
+      subtitle: "Comprehensive healthcare for men",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F87bc0275011a4c80b6ab160b151eb674?format=webp&width=800",
+      features: ["Preventive Care", "Diagnostic Services", "Specialized Treatment", "Health Monitoring"]
+    },
+    {
+      title: "Public Health",
+      subtitle: "Technology-driven healthcare solutions",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F58eb73730ddb4f999c58e73a43723da0?format=webp&width=800",
+      features: ["Digital Health Records", "Telemedicine", "Health Analytics", "Remote Monitoring"]
+    },
+    {
+      title: "National Public Health",
+      subtitle: "Community health initiatives",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F7b32f578521d41aebc1d74102196f4ba%2F10030e5b4d8949f9a127c477196db538?format=webp&width=800",
+      features: ["Health Education", "Disease Prevention", "Community Outreach", "Health Promotion"]
+    }
+  ];
+
   const stats = [
     { label: "Healthcare Providers", value: 200, suffix: "+", icon: Heart },
     { label: "Appointments Booked", value: 50000, suffix: "+", icon: Calendar },
