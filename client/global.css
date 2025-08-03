@@ -1,298 +1,293 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 @layer base {
-  /**
+    /**
    * Tailwind CSS theme
    * tailwind.config.ts expects the following color variables to be expressed as HSL values.
    * A different format will require also updating the theme in tailwind.config.ts.
   */
-  :root {
-    --background: 210 50% 98%;
-    --foreground: 210 10% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 210 10% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 10% 12%;
-
-    --primary: 200 95% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 146 65% 55%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 20% 96%;
-    --muted-foreground: 210 10% 45%;
-
-    --accent: 200 95% 92%;
-    --accent-foreground: 200 95% 25%;
-
-    --destructive: 0 85% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 200 95% 45%;
-
-    --radius: 0.75rem;
-
-    --sidebar-background: 210 30% 97%;
-    --sidebar-foreground: 210 10% 25%;
-    --sidebar-primary: 200 95% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 200 95% 92%;
-    --sidebar-accent-foreground: 200 95% 25%;
-    --sidebar-border: 210 20% 88%;
-    --sidebar-ring: 200 95% 45%;
-
-    /* Healthcare specific colors */
-    --health-primary: 200 95% 45%;
-    --health-secondary: 146 65% 55%;
-    --health-accent: 39 100% 55%;
-    --health-bg-light: 210 50% 98%;
-    --health-text: 210 10% 12%;
-    --health-border: 210 20% 88%;
-  }
-
-  .dark {
-    --background: 210 15% 8%;
-    --foreground: 210 40% 95%;
-
-    --card: 210 15% 12%;
-    --card-foreground: 210 40% 95%;
-
-    --popover: 210 15% 12%;
-    --popover-foreground: 210 40% 95%;
-
-    --primary: 200 95% 55%;
-    --primary-foreground: 210 15% 8%;
-
-    --secondary: 146 50% 45%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 210 15% 18%;
-    --muted-foreground: 210 10% 65%;
-
-    --accent: 200 95% 18%;
-    --accent-foreground: 200 95% 75%;
-
-    --destructive: 0 75% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 210 15% 22%;
-    --input: 210 15% 22%;
-    --ring: 200 95% 55%;
-
-    --sidebar-background: 210 15% 10%;
-    --sidebar-foreground: 210 40% 90%;
-    --sidebar-primary: 200 95% 55%;
-    --sidebar-primary-foreground: 210 15% 8%;
-    --sidebar-accent: 200 95% 18%;
-    --sidebar-accent-foreground: 200 95% 75%;
-    --sidebar-border: 210 15% 22%;
-    --sidebar-ring: 200 95% 55%;
-
-    /* Healthcare specific colors - dark mode */
-    --health-primary: 200 95% 55%;
-    --health-secondary: 146 50% 45%;
-    --health-accent: 39 90% 50%;
-    --health-bg-light: 210 15% 12%;
-    --health-text: 210 40% 95%;
-    --health-border: 210 15% 22%;
-  }
+     :root {
+        --background: 210 50% 98%;
+        --foreground: 210 10% 12%;
+        --card: 0 0% 100%;
+        --card-foreground: 210 10% 12%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 10% 12%;
+        --primary: 200 95% 45%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 146 65% 55%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 210 20% 96%;
+        --muted-foreground: 210 10% 45%;
+        --accent: 200 95% 92%;
+        --accent-foreground: 200 95% 25%;
+        --destructive: 0 85% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 210 20% 88%;
+        --input: 210 20% 88%;
+        --ring: 200 95% 45%;
+        --radius: 0.75rem;
+        --sidebar-background: 210 30% 97%;
+        --sidebar-foreground: 210 10% 25%;
+        --sidebar-primary: 200 95% 45%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 200 95% 92%;
+        --sidebar-accent-foreground: 200 95% 25%;
+        --sidebar-border: 210 20% 88%;
+        --sidebar-ring: 200 95% 45%;
+        /* Healthcare specific colors */
+        --health-primary: 200 95% 45%;
+        --health-secondary: 146 65% 55%;
+        --health-accent: 39 100% 55%;
+        --health-bg-light: 210 50% 98%;
+        --health-text: 210 10% 12%;
+        --health-border: 210 20% 88%;
+    }
+    .dark {
+        --background: 210 15% 8%;
+        --foreground: 210 40% 95%;
+        --card: 210 15% 12%;
+        --card-foreground: 210 40% 95%;
+        --popover: 210 15% 12%;
+        --popover-foreground: 210 40% 95%;
+        --primary: 200 95% 55%;
+        --primary-foreground: 210 15% 8%;
+        --secondary: 146 50% 45%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 210 15% 18%;
+        --muted-foreground: 210 10% 65%;
+        --accent: 200 95% 18%;
+        --accent-foreground: 200 95% 75%;
+        --destructive: 0 75% 55%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 210 15% 22%;
+        --input: 210 15% 22%;
+        --ring: 200 95% 55%;
+        --sidebar-background: 210 15% 10%;
+        --sidebar-foreground: 210 40% 90%;
+        --sidebar-primary: 200 95% 55%;
+        --sidebar-primary-foreground: 210 15% 8%;
+        --sidebar-accent: 200 95% 18%;
+        --sidebar-accent-foreground: 200 95% 75%;
+        --sidebar-border: 210 15% 22%;
+        --sidebar-ring: 200 95% 55%;
+        /* Healthcare specific colors - dark mode */
+        --health-primary: 200 95% 55%;
+        --health-secondary: 146 50% 45%;
+        --health-accent: 39 90% 50%;
+        --health-bg-light: 210 15% 12%;
+        --health-text: 210 40% 95%;
+        --health-border: 210 15% 22%;
+    }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
 }
 
 @layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.6s ease-out forwards;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.4s ease-out forwards;
-  }
-
-  .animate-bounce-in {
-    animation: bounceIn 0.8s ease-out forwards;
-  }
-
-  .animate-pulse-slow {
-    animation: pulseSlow 3s ease-in-out infinite;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  .animate-shake {
-    animation: shake 0.5s ease-in-out;
-  }
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+    .animate-slide-up {
+        animation: slideUp 0.6s ease-out forwards;
+    }
+    .animate-scale-in {
+        animation: scaleIn 0.4s ease-out forwards;
+    }
+    .animate-bounce-in {
+        animation: bounceIn 0.8s ease-out forwards;
+    }
+    .animate-pulse-slow {
+        animation: pulseSlow 3s ease-in-out infinite;
+    }
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    .animate-glow {
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    .animate-shake {
+        animation: shake 0.5s ease-in-out;
+    }
+    .delay-2s {
+        animation-delay: 2s;
+    }
+    .delay-4s {
+        animation-delay: 4s;
+    }
+    .delay-0-2s {
+        animation-delay: 0.2s;
+    }
+    .delay-0-4s {
+        animation-delay: 0.4s;
+    }
+    .delay-0-6s {
+        animation-delay: 0.6s;
+    }
+    .delay-0-8s {
+        animation-delay: 0.8s;
+    }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 @keyframes pulseSlow {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 @keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
 @keyframes glow {
-  from {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-  }
-  to {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
-  }
+    from {
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    to {
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+    }
 }
 
 @keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: translateX(-5px);
-  }
-  20%,
-  40%,
-  60%,
-  80% {
-    transform: translateX(5px);
-  }
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
 }
+
 
 /* Smooth scrolling */
+
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
+
 /* Custom scrollbar */
+
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
+    background: hsl(var(--muted));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary));
-  border-radius: 4px;
+    background: hsl(var(--primary));
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.8);
+    background: hsl(var(--primary) / 0.8);
 }
 
+
 /* Enhance focus states */
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
 }
 
+
 /* Loading skeleton animation */
+
 @keyframes skeleton {
-  0% {
-    background-position: -200px 0;
-  }
-  100% {
-    background-position: calc(200px + 100%) 0;
-  }
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 200px 100%;
-  animation: skeleton 1.5s infinite linear;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: skeleton 1.5s infinite linear;
 }

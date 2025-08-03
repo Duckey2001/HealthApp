@@ -72,6 +72,12 @@ const convertMockToLatLng = (mockCoords: { x: number; y: number }) => {
   return { lat, lng };
 };
 
+declare global {
+  interface Window {
+    gm_authFailure?: () => void;
+  }
+}
+
 export function GoogleMap({
   providers,
   onProviderSelect,
@@ -140,7 +146,6 @@ export function GoogleMap({
       version: "weekly",
       libraries: ["places"],
       retries: 3,
-      timeout: 10000,
     });
 
     loader

@@ -10,21 +10,30 @@ import {
   MessageCircle,
   Video,
   Shield,
-  Users,
   Star,
   ChevronRight,
   Play,
   CheckCircle2,
   Zap,
-  Activity,
   Phone,
   ArrowRight,
   Sparkles,
   Globe,
-  Award,
-  Clock,
-  TrendingUp,
 } from "lucide-react";
+
+// Extract animateValue to top-level helper
+function animateValue(start, end, duration, key, setAnimatedNumbers) {
+  const startTime = Date.now();
+  const timer = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const current = Math.floor(start + (end - start) * progress);
+    setAnimatedNumbers((prev) => ({ ...prev, [key]: current }));
+    if (progress === 1) {
+      clearInterval(timer);
+    }
+  }, 16);
+}
 
 export default function Landing() {
   const [currentFeature, setCurrentFeature] = useState(0);
@@ -110,31 +119,11 @@ export default function Landing() {
 
   // Animate numbers on mount
   useEffect(() => {
-    const animateValue = (
-      start: number,
-      end: number,
-      duration: number,
-      key: string,
-    ) => {
-      const startTime = Date.now();
-      const timer = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const current = Math.floor(start + (end - start) * progress);
-
-        setAnimatedNumbers((prev) => ({ ...prev, [key]: current }));
-
-        if (progress === 1) {
-          clearInterval(timer);
-        }
-      }, 16);
-    };
-
     // Start animations with delays
-    setTimeout(() => animateValue(0, 200, 2000, "providers"), 500);
-    setTimeout(() => animateValue(0, 50, 2000, "appointments"), 700);
-    setTimeout(() => animateValue(0, 10, 2000, "districts"), 900);
-    setTimeout(() => animateValue(0, 98, 2000, "satisfaction"), 1100);
+    setTimeout(() => animateValue(0, 200, 2000, "providers", setAnimatedNumbers), 500);
+    setTimeout(() => animateValue(0, 50, 2000, "appointments", setAnimatedNumbers), 700);
+    setTimeout(() => animateValue(0, 10, 2000, "districts", setAnimatedNumbers), 900);
+    setTimeout(() => animateValue(0, 98, 2000, "satisfaction", setAnimatedNumbers), 1100);
   }, []);
 
   // Auto-rotate features
@@ -159,12 +148,10 @@ export default function Landing() {
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl animate-float"></div>
         <div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
+          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float delay-2s"
         ></div>
         <div
-          className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-br from-health-accent/10 to-primary/10 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "4s" }}
+          className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-br from-health-accent/10 to-primary/10 rounded-full blur-3xl animate-float delay-4s"
         ></div>
       </div>
 
@@ -372,7 +359,7 @@ export default function Landing() {
               const Icon = feature.icon;
               return (
                 <Card
-                  key={index}
+                  key={feature.title}
                   className="group border-0 bg-white/70 backdrop-blur-sm shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2"
                   style={{ animationDelay: `${index * 200}ms` }}
                 >
@@ -420,7 +407,7 @@ export default function Landing() {
                 }}
               >
                 {testimonials.map((testimonial, index) => (
-                  <div key={index} className="w-full flex-shrink-0 px-4">
+                  <div key={testimonial.name} className="w-full flex-shrink-0 px-4">
                     <Card className="bg-gradient-to-br from-white/90 to-gray-50/90 backdrop-blur-sm border-0 shadow-2xl">
                       <CardContent className="p-12 text-center">
                         <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-2xl animate-bounce">
@@ -462,6 +449,7 @@ export default function Landing() {
               {testimonials.map((_, index) => (
                 <button
                   key={index}
+                  title={`Go to testimonial ${index + 1}`}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
                     currentTestimonial === index
                       ? "bg-primary w-8"
@@ -480,11 +468,11 @@ export default function Landing() {
         <div className="absolute inset-0">
           <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-xl animate-float"></div>
           <div
-            className="absolute bottom-10 right-10 w-48 h-48 bg-white/5 rounded-full blur-xl animate-float"
+            className="absolute bottom-10 right-10 w-48 h-48 bg-white/5 rounded-full blur-xl animate-float delay-2s"
             style={{ animationDelay: "2s" }}
           ></div>
           <div
-            className="absolute top-1/2 left-1/3 w-24 h-24 bg-white/10 rounded-full blur-xl animate-float"
+            className="absolute top-1/2 left-1/3 w-24 h-24 bg-white/10 rounded-full blur-xl animate-float delay-4s"
             style={{ animationDelay: "4s" }}
           ></div>
         </div>

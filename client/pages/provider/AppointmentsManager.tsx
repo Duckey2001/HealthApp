@@ -35,6 +35,7 @@ import {
   MapPin,
   AlertCircle,
   CalendarPlus,
+  Bell,
 } from "lucide-react";
 
 interface Appointment {
@@ -320,6 +321,9 @@ export default function AppointmentsManager() {
             appointments={getTodayAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
+            getTypeIcon={getTypeIcon}
+            getStatusColor={getStatusColor}
+            getUrgencyColor={getUrgencyColor}
           />
         </TabsContent>
 
@@ -328,6 +332,9 @@ export default function AppointmentsManager() {
             appointments={getUpcomingAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
+            getTypeIcon={getTypeIcon}
+            getStatusColor={getStatusColor}
+            getUrgencyColor={getUrgencyColor}
           />
         </TabsContent>
 
@@ -336,6 +343,9 @@ export default function AppointmentsManager() {
             appointments={getPastAppointments()}
             onStatusChange={handleStatusChange}
             onViewDetails={setSelectedAppointment}
+            getTypeIcon={getTypeIcon}
+            getStatusColor={getStatusColor}
+            getUrgencyColor={getUrgencyColor}
           />
         </TabsContent>
       </Tabs>
@@ -505,12 +515,18 @@ interface AppointmentsListProps {
   appointments: Appointment[];
   onStatusChange: (id: string, status: string) => void;
   onViewDetails: (appointment: Appointment) => void;
+  getTypeIcon: (type: string) => any;
+  getStatusColor: (status: string) => string;
+  getUrgencyColor: (urgency: string) => string;
 }
 
 function AppointmentsList({
   appointments,
   onStatusChange,
   onViewDetails,
+  getTypeIcon,
+  getStatusColor,
+  getUrgencyColor,
 }: AppointmentsListProps) {
   if (appointments.length === 0) {
     return (

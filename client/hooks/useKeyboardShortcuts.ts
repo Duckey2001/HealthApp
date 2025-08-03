@@ -7,7 +7,7 @@ interface KeyboardShortcut {
   ctrlKey?: boolean;
   altKey?: boolean;
   shiftKey?: boolean;
-  action: () => void;
+  action: (e?: KeyboardEvent) => void;
   description: string;
   condition?: () => boolean;
 }

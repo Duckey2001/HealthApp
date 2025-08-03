@@ -111,7 +111,9 @@ export default function Register() {
       return;
     }
 
-    if (!isFormValid) return;
+    if (!isFormValid) {
+      return;
+    }
 
     const success = await register({
       name: formData.name,
@@ -543,10 +545,11 @@ export default function Register() {
                           checked={agreedToTerms}
                           onChange={(e) => setAgreedToTerms(e.target.checked)}
                           className="mt-1 rounded border-gray-300 text-primary focus:ring-primary"
+                          aria-label="I agree to the Terms of Service and Privacy Policy"
                         />
                         <Label
                           htmlFor="terms"
-                          className="text-sm text-muted-foreground leading-relaxed"
+                          className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
                         >
                           I agree to the{" "}
                           <Link

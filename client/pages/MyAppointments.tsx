@@ -38,6 +38,7 @@ import {
   Activity,
   Heart,
   Timer,
+  Bell,
 } from "lucide-react";
 
 interface Appointment {
@@ -449,6 +450,10 @@ export default function MyAppointments() {
               onJoinVideo={handleJoinVideo}
               onViewDetails={setSelectedAppointment}
               type="upcoming"
+              getStatusIcon={getStatusIcon}
+              getStatusColor={getStatusColor}
+              getUrgencyColor={getUrgencyColor}
+              getCountdownText={getCountdownText}
             />
           </TabsContent>
 
@@ -460,6 +465,10 @@ export default function MyAppointments() {
               onJoinVideo={handleJoinVideo}
               onViewDetails={setSelectedAppointment}
               type="completed"
+              getStatusIcon={getStatusIcon}
+              getStatusColor={getStatusColor}
+              getUrgencyColor={getUrgencyColor}
+              getCountdownText={getCountdownText}
             />
           </TabsContent>
 
@@ -471,6 +480,10 @@ export default function MyAppointments() {
               onJoinVideo={handleJoinVideo}
               onViewDetails={setSelectedAppointment}
               type="cancelled"
+              getStatusIcon={getStatusIcon}
+              getStatusColor={getStatusColor}
+              getUrgencyColor={getUrgencyColor}
+              getCountdownText={getCountdownText}
             />
           </TabsContent>
         </Tabs>
@@ -672,6 +685,10 @@ interface AppointmentsListProps {
   onJoinVideo: (id: string) => void;
   onViewDetails: (appointment: Appointment) => void;
   type: "upcoming" | "completed" | "cancelled";
+  getStatusIcon: (status: string) => any;
+  getStatusColor: (status: string) => string;
+  getUrgencyColor: (urgency: string) => string;
+  getCountdownText: (hours?: number) => string;
 }
 
 function AppointmentsList({
@@ -681,6 +698,10 @@ function AppointmentsList({
   onJoinVideo,
   onViewDetails,
   type,
+  getStatusIcon,
+  getStatusColor,
+  getUrgencyColor,
+  getCountdownText,
 }: AppointmentsListProps) {
   if (appointments.length === 0) {
     return (

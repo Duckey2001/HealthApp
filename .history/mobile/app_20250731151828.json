@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "HealthConnect+",
+    "slug": "healthconnect-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.healthconnect.mobile"
+    },
+    "android": {
+      "package": "com.healthconnect.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "scheme": "healthconnect",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

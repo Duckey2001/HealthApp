@@ -45,6 +45,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./client"),
       "@shared": path.resolve(__dirname, "./shared"),
+      "@mobile": path.resolve(__dirname, "./mobile/src"),
     },
   },
   define: {
