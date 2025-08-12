@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { PageHeader } from "@/components/PageHeader";
-import { FloatingActionButtons, QuickNavigation } from "@/components/FloatingActions";
+import { DashboardLayout } from "@/components/DashboardLayout";
 import { useRealTime } from "@/contexts/RealTimeContext";
 import { RealTimeStatus } from "@/components/RealTimeStatus";
 import { RealTimeNotifications } from "@/components/RealTimeNotifications";
@@ -150,7 +149,7 @@ export default function Index() {
       title: "Find Healthcare",
       description: "Locate nearby clinics and hospitals",
       icon: MapPin,
-      href: "/app/find",
+      href: "/app/find-healthcare",
       color: "from-blue-500 to-blue-600",
       badge: "200+ locations",
     },
@@ -166,7 +165,7 @@ export default function Index() {
       title: "AI Health Assistant",
       description: "Get instant medical guidance",
       icon: MessageCircle,
-      href: "/app/chat",
+      href: "/app/ai-chat",
       color: "from-purple-500 to-purple-600",
       badge: "24/7 online",
     },
@@ -174,7 +173,7 @@ export default function Index() {
       title: "Video Consultation",
       description: "Connect with doctors remotely",
       icon: Video,
-      href: "/app/video",
+      href: "/app/video-call",
       color: "from-orange-500 to-orange-600",
       badge: "HD quality",
     },
@@ -190,7 +189,7 @@ export default function Index() {
       title: "My Appointments",
       description: "Manage your healthcare visits",
       icon: FileText,
-      href: "/app/appointments",
+      href: "/app/my-appointments",
       color: "from-indigo-500 to-indigo-600",
       badge: `${upcomingAppointments.length} upcoming`,
     },
@@ -262,13 +261,21 @@ export default function Index() {
     return `in ${days} day${days > 1 ? "s" : ""}`;
   };
 
+  const breadcrumbs = [
+    { label: "Dashboard", active: true }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
-      <div className="container mx-auto px-4 py-8">
+    <DashboardLayout breadcrumbs={breadcrumbs} showApiStatus={true}>
+      <div className="p-6 space-y-8">
+        {/* Real-time components */}
+        <RealTimeStatus />
+        <RealTimeNotifications />
+
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
           <div>
-            <h1 className="text-3xl font-bold text-health-text">
+            <h1 className="text-3xl font-bold text-foreground">
               {getGreeting()}, {user?.name?.split(" ")[0]}!
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -300,7 +307,7 @@ export default function Index() {
         </div>
 
         {/* Health Overview Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {healthStats.map((stat, index) => {
             const Icon = stat.icon;
             return (
@@ -314,7 +321,7 @@ export default function Index() {
                   >
                     <Icon className={`w-6 h-6 ${stat.color}`} />
                   </div>
-                  <div className="text-2xl font-bold text-health-text">
+                  <div className="text-2xl font-bold text-foreground">
                     {stat.value}
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -327,9 +334,9 @@ export default function Index() {
         </div>
 
         {/* Quick Actions */}
-        <div className="mb-8">
+        <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-health-text">
+            <h2 className="text-2xl font-bold text-foreground">
               Quick Actions
             </h2>
             <Badge className="bg-primary/10 text-primary">
@@ -356,7 +363,7 @@ export default function Index() {
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center space-x-2 mb-1">
-                            <h3 className="font-semibold text-health-text">
+                            <h3 className="font-semibold text-foreground">
                               {action.title}
                             </h3>
                             {action.badge && (
@@ -389,7 +396,7 @@ export default function Index() {
                     Upcoming Appointments
                   </div>
                   <Button variant="outline" size="sm" asChild>
-                    <Link to="/app/appointments">View All</Link>
+                    <Link to="/app/my-appointments">View All</Link>
                   </Button>
                 </CardTitle>
               </CardHeader>
@@ -417,7 +424,7 @@ export default function Index() {
 
                         <div className="flex-1">
                           <div className="flex items-center space-x-2 mb-1">
-                            <h4 className="font-medium text-health-text">
+                            <h4 className="font-medium text-foreground">
                               {appointment.providerName}
                             </h4>
                             <Badge
@@ -464,7 +471,7 @@ export default function Index() {
                 ) : (
                   <div className="text-center py-8">
                     <Calendar className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-health-text mb-2">
+                    <h3 className="text-lg font-semibold text-foreground mb-2">
                       No upcoming appointments
                     </h3>
                     <p className="text-muted-foreground mb-4">
@@ -493,7 +500,7 @@ export default function Index() {
                     Nearby Healthcare
                   </div>
                   <Button variant="outline" size="sm" asChild>
-                    <Link to="/app/find">
+                    <Link to="/app/find-healthcare">
                       <Search className="w-4 h-4 mr-2" />
                       Find More
                     </Link>
@@ -509,7 +516,7 @@ export default function Index() {
                     >
                       <div className="flex-1">
                         <div className="flex items-center space-x-2 mb-1">
-                          <h4 className="font-medium text-health-text">
+                          <h4 className="font-medium text-foreground">
                             {facility.name}
                           </h4>
                           <Badge className="bg-green-100 text-green-700 text-xs">
@@ -547,7 +554,7 @@ export default function Index() {
             {/* Health Tip of the Day */}
             <Card className="border-0 shadow-lg bg-gradient-to-br from-primary/5 to-secondary/5">
               <CardHeader>
-                <CardTitle className="flex items-center text-health-text">
+                <CardTitle className="flex items-center text-foreground">
                   <TrendingUp className="w-5 h-5 mr-2" />
                   Daily Health Tip
                 </CardTitle>
@@ -563,7 +570,7 @@ export default function Index() {
                     })()}
                   </div>
                   <div>
-                    <h3 className="font-semibold text-health-text mb-2">
+                    <h3 className="font-semibold text-foreground mb-2">
                       {healthTips[currentTipIndex].title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -580,7 +587,7 @@ export default function Index() {
             {/* Health Score */}
             <Card className="border-0 shadow-lg bg-white/80 backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="flex items-center text-health-text">
+                <CardTitle className="flex items-center text-foreground">
                   <Activity className="w-5 h-5 mr-2" />
                   Health Score
                 </CardTitle>
@@ -620,7 +627,7 @@ export default function Index() {
                 <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <MessageCircle className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="font-semibold text-health-text mb-2">
+                <h3 className="font-semibold text-foreground mb-2">
                   AI Health Assistant
                 </h3>
                 <p className="text-sm text-muted-foreground mb-4">
@@ -630,7 +637,7 @@ export default function Index() {
                   className="w-full bg-gradient-to-r from-purple-500 to-purple-600"
                   asChild
                 >
-                  <Link to="/app/chat">
+                  <Link to="/app/ai-chat">
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Ask AI Doctor
                   </Link>
@@ -640,6 +647,6 @@ export default function Index() {
           </div>
         </div>
       </div>
-    </div>
+    </DashboardLayout>
   );
 }
