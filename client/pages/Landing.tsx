@@ -21,6 +21,12 @@ import {
   Globe,
 } from "lucide-react";
 
+// Images (currently stored in the repository `images/` directory)
+// You can replace these with your own assets. For best practice, place images under `public/images/`.
+// If you move them, update the import paths to: "/images/your-image.webp"
+import heroImg from "../../images/download (3).webp";
+import showcaseImg from "../../images/download (4).webp";
+
 // Extract animateValue to top-level helper
 function animateValue(start, end, duration, key, setAnimatedNumbers) {
   const startTime = Date.now();
@@ -278,60 +284,37 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Interactive Feature Showcase */}
+            {/* Hero Visuals */}
             <div className="relative animate-slide-up">
-              <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 shadow-2xl">
-                <div className="absolute top-4 right-4 flex space-x-1">
-                  <div className="w-3 h-3 bg-red-400 rounded-full"></div>
-                  <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                  <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                </div>
-
-                <div className="space-y-6">
-                  <div className="text-center">
-                    <h3 className="text-lg font-semibold text-health-text mb-2">
-                      Experience HealthConnect+
-                    </h3>
-                    <div className="flex justify-center space-x-1 mb-4">
-                      {features.map((_, index) => (
-                        <div
-                          key={index}
-                          className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                            currentFeature === index
-                              ? "bg-primary w-8"
-                              : "bg-gray-300"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-xl transform hover:scale-105 transition-all duration-300">
-                    <CardContent className="p-6">
-                      <div className="flex items-center space-x-4 mb-4">
-                        <div
-                          className={`w-12 h-12 bg-gradient-to-br ${features[currentFeature].gradient} rounded-xl flex items-center justify-center animate-pulse`}
-                        >
-                          {(() => {
-                            const Icon = features[currentFeature].icon;
-                            return <Icon className="w-6 h-6 text-white" />;
-                          })()}
-                        </div>
-                        <div>
-                          <h4 className="font-semibold text-health-text">
-                            {features[currentFeature].title}
-                          </h4>
-                          <Badge variant="secondary" className="text-xs">
-                            {features[currentFeature].stats}
-                          </Badge>
-                        </div>
+              <div className="relative">
+                <img
+                  src={heroImg}
+                  alt="Patient using HealthConnect app"
+                  className="w-full h-[420px] object-cover rounded-3xl shadow-2xl border border-white/30"
+                  loading="eager"
+                />
+                <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl blur-2xl" />
+                <div className="absolute -top-6 -right-6 w-36 h-36 bg-gradient-to-br from-health-accent/20 to-primary/20 rounded-3xl blur-2xl" />
+              </div>
+              <div className="mt-6">
+                <Card className="bg-white/90 backdrop-blur-md border-0 shadow-xl">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <img
+                      src={showcaseImg}
+                      alt="Care team and facilities"
+                      className="w-16 h-16 object-cover rounded-xl"
+                      loading="lazy"
+                    />
+                    <div>
+                      <div className="text-sm font-semibold text-health-text">
+                        End-to-end care in one place
                       </div>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {features[currentFeature].description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </div>
+                      <div className="text-xs text-muted-foreground">
+                        Book visits, chat with doctors, and get directions.
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>

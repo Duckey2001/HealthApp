@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Healthcare Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+  integrity="sha256-sA+4Fb6I/ve/yGL+co9Uv4VQwqu/f2yKn8PEgk6B6ZI="
+  crossorigin=""
+/>
+<style>
+  html, body, #map {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script
+  src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"
+  integrity="sha256-QVbCIPaewVbWlIbbp3eU4BDuWt7p4bbr9zyB2qP1dYk="
+  crossorigin=""
+></script>
+<script>
+  let map = L.map('map').setView([-29.315, 27.485], 12); // Maseru center default
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+  }).addTo(map);
+
+  let markers = {};
+  let currentFocusMarker = null;
+
+  // Add markers for facilities array [{name, lat, lon}, ...]
+  function addMarkers(facilities) {
+    // Remove existing markers
+    for (let key in markers) {
+      map.removeLayer(markers[key]);
+    }
+    markers = {};
+
+    facilities.forEach(fac => {
+      let marker = L.marker([fac.lat, fac.lon]).addTo(map);
+      marker.bindPopup(fac.name);
+      marker.on('click', function () {
+        // Call Java app method
+        if (window.app && window.app.onMarkerClicked) {
+          window.app.onMarkerClicked(fac.name);
+        }
+      });
+      markers[fac.name] = marker;
+    });
+  }
+
+  // Center map at lat/lon with zoom
+  function centerMap(lat, lon) {
+    map.setView([lat, lon], 12);
+  }
+
+  // Zoom and open popup on a particular facility by name
+  function focusOnFacility(name) {
+    if (markers[name]) {
+      map.setView(markers[name].getLatLng(), 15);
+      markers[name].openPopup();
+    }
+  }
+</script>
+</body>
+</html>

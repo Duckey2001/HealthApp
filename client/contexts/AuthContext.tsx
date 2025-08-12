@@ -27,6 +27,9 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<boolean>;
+  loginWithGoogle: () => Promise<boolean>;
+  sendPhoneOtp: (phone: string) => Promise<boolean>;
+  verifyPhoneOtp: (code: string) => Promise<boolean>;
   register: (data: RegisterData) => Promise<boolean>;
   logout: () => void;
   updateProfile: (data: Partial<User>) => Promise<boolean>;
@@ -77,10 +80,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setError(null);
 
     try {
-      await delay(1500); // Simulate API call with security checks
+      const normalizedEmail = email.trim().toLowerCase();
+      // Firebase email/password if enabled
+      try {
+        const { getFirebaseAuth } = await import("@/lib/firebase");
+        const a = getFirebaseAuth();
+        if (a) {
+          const { signInWithEmailAndPassword } = await import("firebase/auth");
+          const cred = await signInWithEmailAndPassword(a, normalizedEmail, password);
+          const f = cred.user;
+          const userData: User = {
+            id: f.uid,
+            email: f.email || normalizedEmail,
+            name: f.displayName || normalizedEmail.split("@")[0],
+            phone: f.phoneNumber || undefined,
+            role: "patient",
+            isVerified: f.emailVerified || !!f.phoneNumber,
+            createdAt: new Date(),
+          };
+          setUser(userData);
+          localStorage.setItem("healthconnect_user", JSON.stringify(userData));
+          return true;
+        }
+      } catch (_) {
+        // fallthrough to local demo auth
+      }
+
+      await delay(500); // Simulate API latency
 
       // Check demo accounts first
-      if (email === "demo@healthconnect.ls" && password === "demo123") {
+      if (normalizedEmail === "demo@healthconnect.ls" && password === "demo123") {
         const userData: User = {
           id: "1",
           email: email,
@@ -100,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem("healthconnect_user", JSON.stringify(userData));
         return true;
       } else if (
-        email === "doctor@healthconnect.ls" &&
+        normalizedEmail === "doctor@healthconnect.ls" &&
         password === "doctor123"
       ) {
         const doctorData: User = {
@@ -127,7 +156,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           localStorage.getItem("healthconnect_pending_users") || "[]",
         );
         const foundUser = pendingUsers.find(
-          (user: any) => user.email === email && user.password === password,
+          (u: any) => (u.email || "").toLowerCase() === normalizedEmail && u.password === password,
         );
 
         if (foundUser) {
@@ -148,7 +177,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           // Remove from pending users and add to verified users
           const updatedPending = pendingUsers.filter(
-            (user: any) => user.email !== email,
+            (u: any) => (u.email || "").toLowerCase() !== normalizedEmail,
           );
           localStorage.setItem(
             "healthconnect_pending_users",
@@ -157,9 +186,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
           return true;
         } else {
-          setError(
-            "Invalid email or password. Please check your credentials or register first.",
-          );
+          setError("Invalid email or password.");
           return false;
         }
       }
@@ -171,11 +198,64 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const loginWithGoogle = async (): Promise<boolean> => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const { getFirebaseAuth, getGoogleProvider } = await import("@/lib/firebase");
+      const a = getFirebaseAuth();
+      const provider = getGoogleProvider();
+      if (!a || !provider) {
+        setError("Google Sign-In is not configured.");
+        return false;
+      }
+      const { signInWithPopup } = await import("firebase/auth");
+      const cred = await signInWithPopup(a, provider);
+      const f = cred.user;
+      const userData: User = {
+        id: f.uid,
+        email: f.email || "",
+        name: f.displayName || "Google User",
+        avatar: f.photoURL || undefined,
+        phone: f.phoneNumber || undefined,
+        role: "patient",
+        isVerified: f.emailVerified || !!f.phoneNumber,
+        createdAt: new Date(),
+      };
+      setUser(userData);
+      localStorage.setItem("healthconnect_user", JSON.stringify(userData));
+      return true;
+    } catch (e: any) {
+      setError(e?.message || "Google sign-in failed.");
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const register = async (data: RegisterData): Promise<boolean> => {
     setIsLoading(true);
     setError(null);
 
     try {
+      // Firebase email/password if enabled
+      try {
+        const { getFirebaseAuth } = await import("@/lib/firebase");
+        const a = getFirebaseAuth();
+        if (a) {
+          const { createUserWithEmailAndPassword, sendEmailVerification } = await import(
+            "firebase/auth"
+          );
+          const cred = await createUserWithEmailAndPassword(a, data.email.trim().toLowerCase(), data.password);
+          // Send email verification
+          await sendEmailVerification(cred.user);
+          // Do not auto-login: require verification + manual login
+          return true;
+        }
+      } catch (_) {
+        // fall through to local demo behavior
+      }
+
       await delay(2000); // Simulate API call
 
       // Check if email already exists (simple demo validation)
@@ -189,7 +269,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const userData: User = {
         id: Date.now().toString(),
-        email: data.email,
+        email: data.email.trim().toLowerCase(),
         name: data.name,
         phone: data.phone,
         role: data.role || "patient",
@@ -221,6 +301,61 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return true;
     } catch (error) {
       setError("Registration failed. Please try again.");
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Phone OTP (SMS) flow using Firebase
+  let pendingConfirmation: import("@/lib/firebase").ConfirmationResult | null = null;
+
+  const sendPhoneOtp = async (phone: string): Promise<boolean> => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const { getFirebaseAuth, createInvisibleRecaptcha } = await import("@/lib/firebase");
+      const a = getFirebaseAuth();
+      if (!a) {
+        setError("SMS verification is not configured.");
+        return false;
+      }
+      const verifier = createInvisibleRecaptcha("recaptcha-container")!;
+      const { signInWithPhoneNumber } = await import("firebase/auth");
+      pendingConfirmation = await signInWithPhoneNumber(a, phone, verifier);
+      return true;
+    } catch (e: any) {
+      setError(e?.message || "Failed to send OTP.");
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const verifyPhoneOtp = async (code: string): Promise<boolean> => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      if (!pendingConfirmation) {
+        setError("No OTP request in progress.");
+        return false;
+      }
+      const cred = await pendingConfirmation.confirm(code);
+      const f = cred.user;
+      const userData: User = {
+        id: f.uid,
+        email: f.email || "",
+        name: f.displayName || f.phoneNumber || "User",
+        phone: f.phoneNumber || undefined,
+        role: "patient",
+        isVerified: true,
+        createdAt: new Date(),
+      };
+      setUser(userData);
+      localStorage.setItem("healthconnect_user", JSON.stringify(userData));
+      return true;
+    } catch (e: any) {
+      setError(e?.message || "Invalid code.");
       return false;
     } finally {
       setIsLoading(false);
@@ -260,6 +395,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated: !!user,
     isLoading,
     login,
+    loginWithGoogle,
+    sendPhoneOtp,
+    verifyPhoneOtp,
     register,
     logout,
     updateProfile,

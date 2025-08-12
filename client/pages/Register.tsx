@@ -36,7 +36,7 @@ import {
 
 export default function Register() {
   const navigate = useNavigate();
-  const { register, error, isLoading, clearError } = useAuth();
+  const { register, sendPhoneOtp, verifyPhoneOtp, error, isLoading, clearError } = useAuth();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -54,6 +54,8 @@ export default function Register() {
   const [isFormValid, setIsFormValid] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [smsSent, setSmsSent] = useState(false);
+  const [otpCode, setOtpCode] = useState("");
 
   useEffect(() => {
     clearError();
@@ -124,12 +126,17 @@ export default function Register() {
     });
 
     if (success) {
-      // SECURITY ENHANCEMENT: Redirect to login page for separate authentication
-      // Show success message and require user to login for security
+      // Try to send SMS OTP for verification if configured
+      const sent = await sendPhoneOtp(formData.phone);
+      if (sent) {
+        setSmsSent(true);
+        return;
+      }
+      // Fall back to email verification only
       navigate("/login", {
         state: {
           message:
-            "Registration successful! Please log in with your credentials for security verification.",
+            "Registration successful! Please verify your email (if prompted) and then log in.",
           email: formData.email,
           registrationSuccess: true,
         },
@@ -614,6 +621,51 @@ export default function Register() {
                     )}
                   </Button>
                 </div>
+
+                {/* SMS Verification Step (after register) */}
+                {smsSent && (
+                  <div className="space-y-4 mt-6">
+                    <div id="recaptcha-container" />
+                    <Label htmlFor="otp" className="text-health-text font-medium">
+                      Enter SMS Code
+                    </Label>
+                    <Input
+                      id="otp"
+                      value={otpCode}
+                      onChange={(e) => setOtpCode(e.target.value)}
+                      placeholder="6-digit code"
+                      className="h-12"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        className="flex-1 h-12"
+                        onClick={async () => {
+                          const ok = await verifyPhoneOtp(otpCode);
+                          if (ok) {
+                            navigate("/app");
+                          }
+                        }}
+                        disabled={otpCode.length < 4 || isLoading}
+                      >
+                        Verify & Continue
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-12"
+                        onClick={async () => {
+                          await sendPhoneOtp(formData.phone);
+                        }}
+                      >
+                        Resend Code
+                      </Button>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      If SMS verification is unavailable, check your email for a verification link and then log in.
+                    </div>
+                  </div>
+                )}
 
                 {/* Benefits Preview */}
                 {currentStep === 1 && (
