@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { PageHeader } from "@/components/PageHeader";
-import { BackButton } from "@/components/BackButton";
+import { DashboardLayout } from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -464,20 +463,25 @@ export default function FindHealthcare() {
     }
   };
 
+  const breadcrumbs = [
+    { label: "Dashboard", href: "/app" },
+    { label: "Find Healthcare", active: true }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
-      {/* Page Header with Navigation */}
-      <PageHeader
-        title="Find Healthcare"
-        subtitle="Discover providers near you with real-time availability"
-        showBackButton={true}
-        backTo="/app"
-        backLabel="Dashboard"
-        breadcrumbs={[
-          { label: "Dashboard", href: "/app" },
-          { label: "Find Healthcare", active: true }
-        ]}
-        actions={
+    <DashboardLayout breadcrumbs={breadcrumbs} showApiStatus={true}>
+      <div className="p-6 space-y-6">
+        {/* Header with View Mode Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center space-x-2">
+            <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+              <MapPin className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">Live Healthcare Map</h1>
+              <p className="text-muted-foreground">Discover providers near you with real-time availability</p>
+            </div>
+          </div>
           <div className="flex items-center space-x-2">
             <Button
               variant={viewMode === "list" ? "default" : "outline"}
@@ -493,21 +497,18 @@ export default function FindHealthcare() {
             >
               Map
             </Button>
+            <Button
+              variant={viewMode === "split" ? "default" : "outline"}
+              size="sm"
+              onClick={() => setViewMode("split")}
+            >
+              Both
+            </Button>
           </div>
-        }
-      />
-
-      <div className="container mx-auto px-4 py-8">
-        {/* Enhanced Header */}
-        <div className="text-center mb-8">
+        </div>
+        
+        <div className="text-center">
           <div className="flex items-center justify-center space-x-2 mb-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
-              <MapPin className="w-6 h-6 text-white" />
-            </div>
-            <h1 className="text-3xl lg:text-4xl font-bold text-health-text">
-              Live Healthcare Map
-            </h1>
-          </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Discover healthcare providers near you with real-time availability,
             wait times, and instant booking capabilities.
@@ -1060,15 +1061,13 @@ export default function FindHealthcare() {
         </div>
       </div>
 
-      {/* Booking Modal */}
-      <BookingModal
-        isOpen={bookingModalOpen}
-        onClose={() => setBookingModalOpen(false)}
-        provider={providerToBook}
-      />
-
-      {/* API Status for Debugging */}
-      <ApiStatus />
-    </div>
+        {/* Booking Modal */}
+        <BookingModal
+          isOpen={bookingModalOpen}
+          onClose={() => setBookingModalOpen(false)}
+          provider={providerToBook}
+        />
+      </div>
+    </DashboardLayout>
   );
 }

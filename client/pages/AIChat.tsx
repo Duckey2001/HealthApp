@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import OpenAI from "openai";
-import { PageHeader } from "@/components/PageHeader";
-import { BackButton } from "@/components/BackButton";
+import { DashboardLayout } from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -336,20 +335,25 @@ export default function AIChat() {
     }
   };
 
+  const breadcrumbs = [
+    { label: "Dashboard", href: "/app" },
+    { label: "AI Chat", active: true }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-health-bg-light to-white">
-      {/* Page Header with Navigation */}
-      <PageHeader
-        title="AI Health Assistant"
-        subtitle="Get instant health guidance 24/7 with advanced AI"
-        showBackButton={true}
-        backTo="/app"
-        backLabel="Dashboard"
-        breadcrumbs={[
-          { label: "Dashboard", href: "/app" },
-          { label: "AI Chat", active: true }
-        ]}
-        actions={
+    <DashboardLayout breadcrumbs={breadcrumbs}>
+      <div className="p-6">
+        {/* Header with Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div className="flex items-center space-x-3">
+            <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+              <Brain className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">AI Health Assistant</h1>
+              <p className="text-muted-foreground">Get instant health guidance 24/7 with advanced AI</p>
+            </div>
+          </div>
           <div className="flex items-center space-x-2">
             <Button
               variant="outline"
@@ -367,10 +371,7 @@ export default function AIChat() {
               {isListening ? "Stop" : "Voice"}
             </Button>
           </div>
-        }
-      />
-
-      <div className="container mx-auto px-4 py-8">
+        </div>
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center space-x-3 mb-4">
@@ -649,6 +650,6 @@ export default function AIChat() {
           </div>
         </div>
       </div>
-    </div>
+    </DashboardLayout>
   );
 }
