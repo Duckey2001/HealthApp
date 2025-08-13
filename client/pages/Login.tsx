@@ -20,7 +20,6 @@ import {
   Loader2,
   Zap,
   Shield,
-  Sparkles,
 } from "lucide-react";
 
 export default function Login() {
@@ -155,32 +154,6 @@ export default function Login() {
                 Sign in to continue your health journey
               </p>
             </CardHeader>
-          </Card>
-
-          {/* Demo Credentials */}
-              <Card className="mb-6 border-0 bg-gradient-to-r from-blue-50 to-green-50 shadow-lg">
-            <CardContent className="p-4">
-              <div className="flex items-center space-x-2 mb-3">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span className="font-medium text-sm text-health-text">
-                  Demo Credentials
-                </span>
-              </div>
-              <div className="space-y-2 text-xs">
-                <div className="flex justify-between items-center p-2 bg-white/50 rounded">
-                  <span className="text-muted-foreground">Patient:</span>
-                  <code className="text-primary">
-                    demo@healthconnect.ls / demo123
-                  </code>
-                </div>
-                <div className="flex justify-between items-center p-2 bg-white/50 rounded">
-                  <span className="text-muted-foreground">Doctor:</span>
-                  <code className="text-primary">
-                    doctor@healthconnect.ls / doctor123
-                  </code>
-                </div>
-              </div>
-            </CardContent>
           </Card>
 
           {/* Login Form */}
