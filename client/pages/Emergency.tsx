@@ -49,6 +49,7 @@ export default function Emergency() {
   const { user } = useAuth();
   const [userLocation, setUserLocation] = useState("Maseru, Lesotho");
   const [isLocationLoading, setIsLocationLoading] = useState(false);
+  const [nearestHospital, setNearestHospital] = useState<EmergencyContact | null>(null);
 
   // Mock emergency contacts
   const emergencyContacts: EmergencyContact[] = [
@@ -114,8 +115,7 @@ export default function Emergency() {
     },
     {
       title: "Call for Help",
-      description:
-        "Dial emergency numbers immediately for life-threatening situations",
+      description: "Dial emergency numbers immediately for life-threatening situations",
       icon: Phone,
       color: "from-red-500 to-red-600",
     },
@@ -132,6 +132,14 @@ export default function Emergency() {
       color: "from-purple-500 to-purple-600",
     },
   ];
+
+  useEffect(() => {
+    // Set the nearest hospital on component mount
+    const nearest = emergencyContacts.find(contact => contact.type === "hospital" && contact.distance === "2.3 km");
+    if (nearest) {
+      setNearestHospital(nearest);
+    }
+  }, []);
 
   const getContactIcon = (type: string) => {
     switch (type) {
@@ -164,23 +172,43 @@ export default function Emergency() {
   };
 
   const handleEmergencyCall = (phone: string, name: string) => {
-    // In a real app, this would initiate a phone call
     if (confirm(`Call ${name} at ${phone}?`)) {
       window.location.href = `tel:${phone}`;
     }
   };
 
   const handleGetDirections = (address: string) => {
-    // In a real app, this would open maps with directions
-    const googleMapsUrl = `https://maps.google.com/?q=${encodeURIComponent(address)}`;
+    const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
     window.open(googleMapsUrl, "_blank");
   };
 
   const requestLocation = () => {
     setIsLocationLoading(true);
-    // Simulate location request
+    
+    // Simulate location request with different possible locations
+    const locations = [
+      "Ha Abia, Maseru, Lesotho",
+      "Thetsane, Maseru, Lesotho",
+      "Mazenod, Maseru, Lesotho",
+      "Berea, Lesotho"
+    ];
+    
     setTimeout(() => {
-      setUserLocation("Ha Abia, Maseru, Lesotho");
+      const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+      setUserLocation(randomLocation);
+      
+      // Update nearest hospital based on new location
+      const newNearest = emergencyContacts.find(contact => 
+        contact.type === "hospital" && 
+        (randomLocation.includes("Maseru") ? 
+          contact.distance === "2.3 km" : 
+          contact.distance === "4.1 km"
+      );
+      
+      if (newNearest) {
+        setNearestHospital(newNearest);
+      }
+      
       setIsLocationLoading(false);
     }, 2000);
   };
@@ -204,10 +232,10 @@ export default function Emergency() {
               variant="outline"
               size="sm"
               className="text-red-600 border-red-200 hover:bg-red-50"
-              onClick={() => window.location.href = 'tel:911'}
+              onClick={() => handleEmergencyCall("112", "Emergency Services")}
             >
               <Phone className="w-4 h-4 mr-2" />
-              Call 911
+              Call 112
             </Button>
             <Button
               variant="outline"
@@ -295,9 +323,7 @@ export default function Emergency() {
               <p className="text-red-100 mb-4">Emergency medical response</p>
               <Button
                 className="w-full bg-white text-red-600 hover:bg-red-50"
-                onClick={() =>
-                  handleEmergencyCall("112", "Emergency Ambulance")
-                }
+                onClick={() => handleEmergencyCall("112", "Emergency Ambulance")}
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call 112
@@ -311,15 +337,16 @@ export default function Emergency() {
                 <Building className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-2">Nearest Hospital</h3>
-              <p className="text-blue-100 mb-4">Queen 'Mamohato Memorial</p>
+              <p className="text-blue-100 mb-4">
+                {nearestHospital?.name || "Loading..."}
+              </p>
               <Button
                 className="w-full bg-white text-blue-600 hover:bg-blue-50"
-                onClick={() =>
-                  handleEmergencyCall(
-                    "+266 2232 3000",
-                    "Queen 'Mamohato Memorial Hospital",
-                  )
+                onClick={() => 
+                  nearestHospital && 
+                  handleEmergencyCall(nearestHospital.phone, nearestHospital.name)
                 }
+                disabled={!nearestHospital}
               >
                 <Phone className="w-4 h-4 mr-2" />
                 Call Hospital
@@ -336,7 +363,7 @@ export default function Emergency() {
               <p className="text-purple-100 mb-4">Get immediate guidance</p>
               <Button
                 className="w-full bg-white text-purple-600 hover:bg-purple-50"
-                onClick={() => (window.location.href = "/app/chat")}
+                onClick={() => window.location.href = "/app/chat"}
               >
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Chat Now
@@ -519,7 +546,7 @@ export default function Emergency() {
                 <div className="space-y-3 text-sm">
                   <div>
                     <span className="font-medium text-blue-800">Patient:</span>
-                    <span className="ml-2 text-blue-700">{user?.name}</span>
+                    <span className="ml-2 text-blue-700">{user?.name || "Guest User"}</span>
                   </div>
                   <div>
                     <span className="font-medium text-blue-800">Phone:</span>
@@ -545,6 +572,7 @@ export default function Emergency() {
                   variant="outline"
                   size="sm"
                   className="w-full mt-4 border-blue-300 text-blue-700 hover:bg-blue-50"
+                  onClick={() => window.location.href = "/app/profile"}
                 >
                   <ChevronRight className="w-4 h-4 mr-2" />
                   Update Medical Info
