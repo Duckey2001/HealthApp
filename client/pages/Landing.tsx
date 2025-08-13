@@ -19,15 +19,17 @@ import {
   ArrowRight,
   Sparkles,
   Globe,
+  Activity,
+  Award,
+  Clock,
+  Users,
 } from "lucide-react";
 
-// Images (currently stored in the repository `images/` directory)
-// You can replace these with your own assets. For best practice, place images under `public/images/`.
-// If you move them, update the import paths to: "/images/your-image.webp"
+// Images
 import heroImg from "../../images/download (3).webp";
 import showcaseImg from "../../images/download (4).webp";
 
-// Extract animateValue to top-level helper
+// Animation helper
 function animateValue(start, end, duration, key, setAnimatedNumbers) {
   const startTime = Date.now();
   const timer = setInterval(() => {
@@ -54,33 +56,33 @@ export default function Landing() {
   const features = [
     {
       icon: MapPin,
-      title: "Find Healthcare Instantly",
+      title: "Instant Access to Verified Healthcare",
       description:
-        "Locate clinics, hospitals, and pharmacies across all 10 districts of Lesotho with real-time GPS directions.",
+        "Discover accredited clinics, hospitals, and pharmacies across all 10 districts of Lesotho with real-time GPS-enabled directions for your convenience.",
       gradient: "from-blue-500 to-blue-600",
-      stats: "200+ Verified Providers",
+      stats: "200+ Accredited Providers",
     },
     {
       icon: Calendar,
-      title: "Smart Booking System",
+      title: "Streamlined Smart Booking",
       description:
-        "Book appointments 24/7 with instant confirmations and automated reminders via SMS.",
+        "Schedule medical appointments anytime with immediate confirmations and automated SMS reminders — ensuring you never miss a consultation.",
       gradient: "from-green-500 to-green-600",
-      stats: "50K+ Appointments Booked",
+      stats: "50K+ Appointments Managed",
     },
     {
       icon: MessageCircle,
-      title: "AI Health Assistant",
+      title: "Certified AI Medical Guidance",
       description:
-        "Get instant medical guidance from our WHO-certified AI chatbot, available in Sesotho and English.",
+        "Receive reliable health advice from our WHO-certified AI assistant, available in both Sesotho and English, accessible 24/7.",
       gradient: "from-purple-500 to-purple-600",
-      stats: "99.2% Accuracy Rate",
+      stats: "99.2% Response Accuracy",
     },
     {
       icon: Video,
-      title: "Telemedicine Platform",
+      title: "Secure Telemedicine Consultations",
       description:
-        "Connect with doctors via HD video calls, reducing travel time and healthcare costs.",
+        "Connect with licensed healthcare professionals via high-definition video calls — reducing travel time and costs while maintaining care quality.",
       gradient: "from-orange-500 to-orange-600",
       stats: "HD Quality Guaranteed",
     },
@@ -89,29 +91,29 @@ export default function Landing() {
   const testimonials = [
     {
       name: "Mosa Tlali",
-      role: "Teacher",
-      location: "Maseru",
+      role: "High School Teacher",
+      location: "Maseru Urban",
       avatar: "MT",
       quote:
-        "HealthConnect+ saved my life. I was able to get emergency help within minutes through their AI assistant and connect with a doctor immediately.",
+        "During a late-night emergency, HealthConnect+'s AI assistant guided me through first aid while connecting me to the nearest available doctor. This platform truly bridges healthcare gaps in our communities.",
       rating: 5,
     },
     {
       name: "Thabo Mokoena",
-      role: "Farmer",
-      location: "Mafeteng",
+      role: "Agricultural Specialist",
+      location: "Mafeteng District",
       avatar: "TM",
       quote:
-        "Living in a rural area, accessing healthcare was always difficult. Now I can consult with doctors from home and get my medications delivered.",
+        "As someone managing chronic conditions in a rural area, the medication delivery and virtual consultations have transformed my quality of life while saving me hours of travel each month.",
       rating: 5,
     },
     {
       name: "Dr. Palesa Ramohi",
-      role: "General Practitioner",
-      location: "Roma",
+      role: "General Practitioner & Public Health Specialist",
+      location: "Roma Health Center",
       avatar: "PR",
       quote:
-        "This platform revolutionized how I serve my patients. I can now reach people in remote areas and provide better healthcare access.",
+        "Implementing this platform in our practice has increased our patient reach by 40% while reducing no-show rates. The integrated records system improves our continuity of care significantly.",
       rating: 5,
     },
   ];
@@ -123,9 +125,35 @@ export default function Landing() {
     { label: "Patient Satisfaction", value: 98, suffix: "%", icon: Star },
   ];
 
-  // Animate numbers on mount
+  const milestones = [
+    {
+      icon: Users,
+      number: "50K+",
+      title: "Active Users",
+      description: "Trusting our platform for their healthcare needs",
+    },
+    {
+      icon: Activity,
+      number: "24/7",
+      title: "Availability",
+      description: "Round-the-clock access to healthcare services",
+    },
+    {
+      icon: Award,
+      number: "98%",
+      title: "Success Rate",
+      description: "Of appointments completed successfully",
+    },
+    {
+      icon: Clock,
+      number: "15min",
+      title: "Average Response",
+      description: "Time for urgent consultation requests",
+    },
+  ];
+
+  // Animation effects
   useEffect(() => {
-    // Start animations with delays
     setTimeout(() => animateValue(0, 200, 2000, "providers", setAnimatedNumbers), 500);
     setTimeout(() => animateValue(0, 50, 2000, "appointments", setAnimatedNumbers), 700);
     setTimeout(() => animateValue(0, 10, 2000, "districts", setAnimatedNumbers), 900);
@@ -153,12 +181,8 @@ export default function Landing() {
       {/* Animated Background Elements */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl animate-float"></div>
-        <div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float delay-2s"
-        ></div>
-        <div
-          className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-br from-health-accent/10 to-primary/10 rounded-full blur-3xl animate-float delay-4s"
-        ></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-secondary/20 to-health-accent/20 rounded-full blur-3xl animate-float delay-2s"></div>
+        <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-br from-health-accent/10 to-primary/10 rounded-full blur-3xl animate-float delay-4s"></div>
       </div>
 
       {/* Navigation */}
@@ -186,7 +210,7 @@ export default function Landing() {
                 className="bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 <Link to="/register">
-                  Get Started Free
+                  Begin Your Health Transformation
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -202,23 +226,21 @@ export default function Landing() {
             <div className="space-y-8 animate-fade-in">
               <div className="space-y-6">
                 <Badge className="bg-primary/10 text-primary border-primary/20 animate-bounce">
-                  🇱🇸 Trusted by 50,000+ Basotho
+                  🇱🇸 Lesotho's Leading Health Platform
                 </Badge>
 
                 <h1 className="text-4xl lg:text-6xl font-bold text-health-text leading-tight">
-                  Your Health,
+                  Seamlessly Connected Healthcare —
                   <br />
                   <span className="bg-gradient-to-r from-primary via-secondary to-health-accent bg-clip-text text-transparent animate-glow">
-                    Connected
+                    Anytime, Anywhere
                   </span>
-                  <br />
-                  Everywhere
                 </h1>
 
                 <p className="text-xl text-muted-foreground leading-relaxed max-w-lg">
-                  The most advanced healthcare platform in Lesotho. Find
-                  providers, book appointments, get AI assistance, and consult
-                  with doctors - all from your phone.
+                  Lesotho's most comprehensive digital health platform connecting
+                  patients with trusted providers through innovative technology
+                  and compassionate care.
                 </p>
               </div>
 
@@ -230,7 +252,7 @@ export default function Landing() {
                 >
                   <Link to="/register">
                     <Zap className="w-5 h-5 mr-2" />
-                    Start Your Health Journey
+                    Begin Your Health Transformation
                   </Link>
                 </Button>
 
@@ -240,7 +262,7 @@ export default function Landing() {
                   className="border-primary/30 hover:bg-primary/5 transition-all duration-300 transform hover:scale-105"
                 >
                   <Play className="w-5 h-5 mr-2" />
-                  Watch Demo
+                  Watch Platform Overview
                 </Button>
               </div>
 
@@ -307,10 +329,10 @@ export default function Landing() {
                     />
                     <div>
                       <div className="text-sm font-semibold text-health-text">
-                        End-to-end care in one place
+                        Comprehensive care management
                       </div>
                       <div className="text-xs text-muted-foreground">
-                        Book visits, chat with doctors, and get directions.
+                        Unified platform for all your healthcare needs
                       </div>
                     </div>
                   </CardContent>
@@ -329,11 +351,11 @@ export default function Landing() {
               Comprehensive Healthcare Solution
             </Badge>
             <h2 className="text-3xl lg:text-4xl font-bold text-health-text mb-4">
-              Everything You Need for Better Health
+              Our Platform Provides an End-to-End Solution
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              From finding the right doctor to getting instant health advice -
-              we've got you covered.
+              Combining innovative technology with compassionate care to transform
+              healthcare delivery in Lesotho.
             </p>
           </div>
 
@@ -369,15 +391,58 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Milestones Section */}
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <Badge className="bg-health-accent/10 text-health-accent border-health-accent/20 mb-4">
+              Our Impact in Numbers
+            </Badge>
+            <h2 className="text-3xl lg:text-4xl font-bold text-health-text mb-4">
+              Transforming Healthcare Nationwide
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Measurable results demonstrating our commitment to improving
+              healthcare access across Lesotho.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {milestones.map((milestone, index) => {
+              const Icon = milestone.icon;
+              return (
+                <div
+                  key={index}
+                  className="bg-white rounded-xl shadow-lg p-8 text-center transform hover:scale-105 transition-transform duration-300"
+                >
+                  <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <Icon className="w-8 h-8 text-primary" />
+                  </div>
+                  <div className="text-3xl font-bold text-health-text mb-2">
+                    {milestone.number}
+                  </div>
+                  <h3 className="text-lg font-semibold text-health-text mb-2">
+                    {milestone.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
+                    {milestone.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <Badge className="bg-health-accent/10 text-health-accent border-health-accent/20 mb-4">
-              Real Stories from Real People
+              Verified User Experiences
             </Badge>
             <h2 className="text-3xl lg:text-4xl font-bold text-health-text mb-4">
-              Transforming Lives Across Lesotho
+              Trusted by Patients & Professionals Nationwide
             </h2>
           </div>
 
@@ -390,7 +455,10 @@ export default function Landing() {
                 }}
               >
                 {testimonials.map((testimonial, index) => (
-                  <div key={testimonial.name} className="w-full flex-shrink-0 px-4">
+                  <div
+                    key={testimonial.name}
+                    className="w-full flex-shrink-0 px-4"
+                  >
                     <Card className="bg-gradient-to-br from-white/90 to-gray-50/90 backdrop-blur-sm border-0 shadow-2xl">
                       <CardContent className="p-12 text-center">
                         <div className="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6 text-white font-bold text-2xl animate-bounce">
@@ -415,10 +483,7 @@ export default function Landing() {
                             {testimonial.name}
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            {testimonial.role}
-                          </div>
-                          <div className="text-sm text-primary">
-                            {testimonial.location}
+                            {testimonial.role} | {testimonial.location}
                           </div>
                         </div>
                       </CardContent>
@@ -465,7 +530,7 @@ export default function Landing() {
             <div className="space-y-4">
               <Badge className="bg-white/20 text-white border-white/30 animate-pulse">
                 <Sparkles className="w-3 h-3 mr-1" />
-                Join the Healthcare Revolution
+                Be Part of Lesotho's Digital Healthcare Evolution
               </Badge>
 
               <h2 className="text-3xl lg:text-4xl font-bold">
@@ -474,8 +539,9 @@ export default function Landing() {
 
               <p className="text-xl text-white/90 leading-relaxed">
                 Join thousands of Basotho who have already transformed their
-                healthcare experience with HealthConnect+. Your health journey
-                starts with a single click.
+                healthcare experience through HealthConnect+. Experience seamless
+                booking, AI-assisted health advice, and real-time access to
+                trusted providers — all at your fingertips.
               </p>
             </div>
 
