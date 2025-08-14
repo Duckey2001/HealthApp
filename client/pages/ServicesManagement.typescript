@@ -1,0 +1,270 @@
+// src/components/provider/ServicesManagement.tsx
+import { useState, useEffect } from 'react';
+import { Plus, Trash, Edit, Check, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { api } from '@/services/api';
+
+export default function ServicesManagement() {
+  const [services, setServices] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isAdding, setIsAdding] = useState(false);
+  const [newService, setNewService] = useState({
+    name: '',
+    duration: 30,
+    price: 0,
+    description: '',
+    active: true,
+  });
+  const [editingId, setEditingId] = useState(null);
+  const [editData, setEditData] = useState({});
+
+  useEffect(() => {
+    loadServices();
+  }, []);
+
+  const loadServices = async () => {
+    setIsLoading(true);
+    try {
+      const data = await api.getServices();
+      setServices(data);
+    } catch (error) {
+      console.error('Error loading services:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleAddService = async () => {
+    try {
+      await api.createService(newService);
+      setIsAdding(false);
+      setNewService({
+        name: '',
+        duration: 30,
+        price: 0,
+        description: '',
+        active: true,
+      });
+      loadServices();
+    } catch (error) {
+      console.error('Error adding service:', error);
+    }
+  };
+
+  const handleEditService = async (id) => {
+    try {
+      await api.updateService(id, editData);
+      setEditingId(null);
+      loadServices();
+    } catch (error) {
+      console.error('Error updating service:', error);
+    }
+  };
+
+  const handleDeleteService = async (id) => {
+    try {
+      await api.deleteService(id);
+      loadServices();
+    } catch (error) {
+      console.error('Error deleting service:', error);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">Services Management</h2>
+        <Button onClick={() => setIsAdding(true)}>
+          <Plus className="h-4 w-4 mr-2" />
+          Add Service
+        </Button>
+      </div>
+
+      {isAdding && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Add New Service</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium mb-1">Service Name</label>
+              <Input
+                placeholder="Service name"
+                value={newService.name}
+                onChange={(e) => setNewService({...newService, name: e.target.value})}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Duration (minutes)</label>
+                <Input
+                  type="number"
+                  value={newService.duration}
+                  onChange={(e) => setNewService({...newService, duration: parseInt(e.target.value) || 0})}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Price ($)</label>
+                <Input
+                  type="number"
+                  value={newService.price}
+                  onChange={(e) => setNewService({...newService, price: parseFloat(e.target.value) || 0})}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-1">Description</label>
+              <Input
+                placeholder="Service description"
+                value={newService.description}
+                onChange={(e) => setNewService({...newService, description: e.target.value})}
+              />
+            </div>
+          </CardContent>
+          <CardContent className="flex justify-end space-x-2 border-t pt-4">
+            <Button variant="outline" onClick={() => setIsAdding(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleAddService}>
+              Save Service
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Available Services</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <div className="flex justify-center py-8">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+            </div>
+          ) : services.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              No services available
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Duration</TableHead>
+                  <TableHead>Price</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {services.map((service) => (
+                  <TableRow key={service.id}>
+                    <TableCell className="font-medium">
+                      {editingId === service.id ? (
+                        <Input
+                          value={editData.name || service.name}
+                          onChange={(e) => setEditData({...editData, name: e.target.value})}
+                        />
+                      ) : (
+                        service.name
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {editingId === service.id ? (
+                        <Input
+                          type="number"
+                          value={editData.duration || service.duration}
+                          onChange={(e) => setEditData({...editData, duration: parseInt(e.target.value)})}
+                          className="w-20"
+                        />
+                      ) : (
+                        `${service.duration} mins`
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {editingId === service.id ? (
+                        <Input
+                          type="number"
+                          value={editData.price || service.price}
+                          onChange={(e) => setEditData({...editData, price: parseFloat(e.target.value)})}
+                          className="w-24"
+                        />
+                      ) : (
+                        `$${service.price.toFixed(2)}`
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {editingId === service.id ? (
+                        <select
+                          value={editData.active !== undefined ? editData.active : service.active}
+                          onChange={(e) => setEditData({...editData, active: e.target.value === 'true'})}
+                          className="border rounded px-2 py-1 text-sm"
+                        >
+                          <option value="true">Active</option>
+                          <option value="false">Inactive</option>
+                        </select>
+                      ) : (
+                        <span className={`px-2 py-1 rounded-full text-xs ${
+                          service.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                        }`}>
+                          {service.active ? 'Active' : 'Inactive'}
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {editingId === service.id ? (
+                        <div className="flex space-x-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setEditingId(null)}
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            onClick={() => handleEditService(service.id)}
+                          >
+                            <Check className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="flex space-x-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setEditingId(service.id);
+                              setEditData({
+                                name: service.name,
+                                duration: service.duration,
+                                price: service.price,
+                                active: service.active,
+                              });
+                            }}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleDeleteService(service.id)}
+                          >
+                            <Trash className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
