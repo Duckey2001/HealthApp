@@ -1,0 +1,274 @@
+// src/components/provider/ScheduleManagement.tsx
+import { useState, useEffect } from 'react';
+import { Clock, Check, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { api } from '@/services/api';
+
+const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+export default function ScheduleManagement() {
+  const [schedule, setSchedule] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editData, setEditData] = useState({});
+
+  useEffect(() => {
+    loadSchedule();
+  }, []);
+
+  const loadSchedule = async () => {
+    setIsLoading(true);
+    try {
+      const data = await api.getSchedule();
+      setSchedule(data);
+      setEditData(JSON.parse(JSON.stringify(data))); // Deep clone
+    } catch (error) {
+      console.error('Error loading schedule:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSaveSchedule = async () => {
+    try {
+      await api.updateSchedule(editData);
+      setIsEditing(false);
+      loadSchedule();
+    } catch (error) {
+      console.error('Error updating schedule:', error);
+    }
+  };
+
+  const handleWorkingHoursChange = (day, field, value) => {
+    setEditData({
+      ...editData,
+      workingHours: {
+        ...editData.workingHours,
+        [day]: {
+          ...editData.workingHours[day],
+          [field]: value,
+        },
+      },
+    });
+  };
+
+  const handleAddBreak = () => {
+    setEditData({
+      ...editData,
+      breaks: [
+        ...(editData.breaks || []),
+        { day: 'monday', start: '12:00', end: '13:00' },
+      ],
+    });
+  };
+
+  const handleBreakChange = (index, field, value) => {
+    const updatedBreaks = [...editData.breaks];
+    updatedBreaks[index] = {
+      ...updatedBreaks[index],
+      [field]: value,
+    };
+    setEditData({
+      ...editData,
+      breaks: updatedBreaks,
+    });
+  };
+
+  const handleRemoveBreak = (index) => {
+    setEditData({
+      ...editData,
+      breaks: editData.breaks.filter((_, i) => i !== index),
+    });
+  };
+
+  if (isLoading || !schedule) {
+    return (
+      <div className="flex justify-center py-8">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">Schedule & Working Hours</h2>
+        {isEditing ? (
+          <div className="flex space-x-2">
+            <Button variant="outline" onClick={() => setIsEditing(false)}>
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button onClick={handleSaveSchedule}>
+              <Check className="h-4 w-4 mr-2" />
+              Save Changes
+            </Button>
+          </div>
+        ) : (
+          <Button onClick={() => setIsEditing(true)}>
+            Edit Schedule
+          </Button>
+        )}
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Weekly Working Hours</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-4">
+            {days.map((day) => (
+              <div key={day} className="grid grid-cols-12 items-center gap-4">
+                <div className="col-span-2 font-medium capitalize">
+                  {day}
+                </div>
+                <div className="col-span-4 flex items-center space-x-2">
+                  <span>From:</span>
+                  {isEditing ? (
+                    <Input
+                      type="time"
+                      value={editData.workingHours[day].start}
+                      onChange={(e) => handleWorkingHoursChange(day, 'start', e.target.value)}
+                      className="w-24"
+                    />
+                  ) : (
+                    <span>{schedule.workingHours[day].start || 'Closed'}</span>
+                  )}
+                </div>
+                <div className="col-span-4 flex items-center space-x-2">
+                  <span>To:</span>
+                  {isEditing ? (
+                    <Input
+                      type="time"
+                      value={editData.workingHours[day].end}
+                      onChange={(e) => handleWorkingHoursChange(day, 'end', e.target.value)}
+                      className="w-24"
+                    />
+                  ) : (
+                    <span>{schedule.workingHours[day].end || 'Closed'}</span>
+                  )}
+                </div>
+                <div className="col-span-2 text-sm text-muted-foreground">
+                  {schedule.workingHours[day].start && schedule.workingHours[day].end ? (
+                    <span className="flex items-center">
+                      <Clock className="h-4 w-4 mr-1" />
+                      {calculateDuration(
+                        schedule.workingHours[day].start,
+                        schedule.workingHours[day].end
+                      )}
+                    </span>
+                  ) : (
+                    'Closed'
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Breaks</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isEditing ? (
+            <div className="space-y-4">
+              {editData.breaks?.map((breakItem, index) => (
+                <div key={index} className="grid grid-cols-12 items-center gap-4">
+                  <div className="col-span-3">
+                    <select
+                      value={breakItem.day}
+                      onChange={(e) => handleBreakChange(index, 'day', e.target.value)}
+                      className="border rounded px-2 py-1 w-full"
+                    >
+                      {days.map((day) => (
+                        <option key={day} value={day}>
+                          {capitalizeFirstLetter(day)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="col-span-3">
+                    <Input
+                      type="time"
+                      value={breakItem.start}
+                      onChange={(e) => handleBreakChange(index, 'start', e.target.value)}
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <Input
+                      type="time"
+                      value={breakItem.end}
+                      onChange={(e) => handleBreakChange(index, 'end', e.target.value)}
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => handleRemoveBreak(index)}
+                    >
+                      Remove
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              <Button
+                variant="outline"
+                onClick={handleAddBreak}
+              >
+                Add Break
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {schedule.breaks?.length > 0 ? (
+                schedule.breaks.map((breakItem, index) => (
+                  <div key={index} className="flex items-center space-x-4 py-2 border-b">
+                    <div className="w-32 font-medium capitalize">
+                      {breakItem.day}
+                    </div>
+                    <div className="flex-1">
+                      {breakItem.start} - {breakItem.end}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {calculateDuration(breakItem.start, breakItem.end)}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="text-center py-4 text-muted-foreground">
+                  No breaks scheduled
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function capitalizeFirstLetter(string) {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+function calculateDuration(start, end) {
+  if (!start || !end) return '';
+  
+  const [startHours, startMins] = start.split(':').map(Number);
+  const [endHours, endMins] = end.split(':').map(Number);
+  
+  let hours = endHours - startHours;
+  let mins = endMins - startMins;
+  
+  if (mins < 0) {
+    hours -= 1;
+    mins += 60;
+  }
+  
+  return `${hours}h ${mins}m`;
+}
