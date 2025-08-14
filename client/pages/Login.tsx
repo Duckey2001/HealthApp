@@ -21,6 +21,8 @@ import {
   Zap,
   Shield,
 } from "lucide-react";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -41,8 +43,11 @@ export default function Login() {
     Record<string, string>
   >({});
   const [isFormValid, setIsFormValid] = useState(false);
-  const [showSuccessMessage, setShowSuccessMessage] =
-    useState(!!registrationSuccess);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(!!registrationSuccess);
+  const [resetEmailSent, setResetEmailSent] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [showResetForm, setShowResetForm] = useState(false);
+  const [resetError, setResetError] = useState("");
 
   useEffect(() => {
     clearError();
@@ -87,7 +92,7 @@ export default function Login() {
     }
   };
 
-  const handleGoogle = async () => {
+  const handleGoogleLogin = async () => {
     const ok = await loginWithGoogle();
     if (ok) {
       const userData = JSON.parse(
@@ -106,6 +111,24 @@ export default function Login() {
     clearError();
   };
 
+  const handlePasswordReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setResetError("");
+    
+    if (!resetEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(resetEmail)) {
+      setResetError("Please enter a valid email address");
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, resetEmail);
+      setResetEmailSent(true);
+    } catch (err) {
+      setResetError("Failed to send reset email. Please try again.");
+      console.error("Password reset error:", err);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-health-bg-light via-white to-blue-50 relative overflow-hidden">
       {/* Animated Background */}
@@ -119,8 +142,8 @@ export default function Login() {
 
       {/* Enhanced Header with Navigation */}
       <PageHeader
-        title="Welcome Back"
-        subtitle="Sign in to your HealthConnect+ account"
+        title={showResetForm ? "Reset Password" : "Welcome Back"}
+        subtitle={showResetForm ? "Enter your email to receive a reset link" : "Sign in to your HealthConnect+ account"}
         showBackButton={true}
         backTo="/"
         backLabel="Back to Home"
@@ -148,242 +171,332 @@ export default function Login() {
                 <Heart className="w-8 h-8 text-white" fill="currentColor" />
               </div>
               <CardTitle className="text-2xl font-bold text-health-text">
-                Welcome Back
+                {showResetForm ? "Reset Password" : "Welcome Back"}
               </CardTitle>
               <p className="text-muted-foreground">
-                Sign in to continue your health journey
+                {showResetForm 
+                  ? "We'll send you a link to reset your password"
+                  : "Sign in to continue your health journey"}
               </p>
             </CardHeader>
           </Card>
 
-          {/* Login Form */}
-          <Card className="border-0 bg-white/90 backdrop-blur-sm shadow-2xl animate-slide-up">
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Registration Success Alert */}
-                {showSuccessMessage && successMessage && (
-                  <Alert className="border-green-200 bg-green-50 animate-fade-in">
-                    <CheckCircle2 className="h-4 w-4 text-green-600" />
-                    <AlertDescription className="text-green-700">
-                      {successMessage}
-                    </AlertDescription>
-                    <button
-                      onClick={() => setShowSuccessMessage(false)}
-                      className="absolute top-2 right-2 text-green-600 hover:text-green-800"
-                    >
-                      ×
-                    </button>
-                  </Alert>
-                )}
-
-                {/* Error Alert */}
-                {error && (
-                  <Alert className="border-red-200 bg-red-50 animate-shake">
-                    <AlertCircle className="h-4 w-4 text-red-600" />
-                    <AlertDescription className="text-red-700">
-                      {error}
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                {/* Email Field */}
-                <div className="space-y-2">
-                  <Label
-                    htmlFor="email"
-                    className="text-health-text font-medium"
-                  >
-                    Email Address
-                  </Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) =>
-                        handleInputChange("email", e.target.value)
-                      }
-                      placeholder="your.email@example.com"
-                      className={`pl-10 h-12 transition-all duration-300 ${
-                        validationErrors.email
-                          ? "border-red-300 focus:ring-red-500"
-                          : formData.email && !validationErrors.email
-                            ? "border-green-300 focus:ring-green-500"
-                            : ""
-                      }`}
-                      disabled={isLoading}
-                    />
-                    {formData.email && !validationErrors.email && (
-                      <CheckCircle2 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-500 w-4 h-4" />
+          {showResetForm ? (
+            <Card className="border-0 bg-white/90 backdrop-blur-sm shadow-2xl animate-slide-up">
+              <CardContent className="p-8">
+                {resetEmailSent ? (
+                  <div className="space-y-6 text-center">
+                    <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto" />
+                    <h3 className="text-xl font-semibold">Password Reset Email Sent</h3>
+                    <p className="text-muted-foreground">
+                      We've sent an email to <span className="font-medium">{resetEmail}</span> with instructions to reset your password.
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      Didn't receive the email? Check your spam folder or try again.
+                    </p>
+                    <div className="flex gap-4 pt-4">
+                      <Button
+                        variant="outline"
+                        className="flex-1"
+                        onClick={() => {
+                          setShowResetForm(false);
+                          setResetEmailSent(false);
+                        }}
+                      >
+                        Back to Login
+                      </Button>
+                      <Button
+                        className="flex-1"
+                        onClick={() => {
+                          setResetEmailSent(false);
+                        }}
+                      >
+                        Resend Email
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handlePasswordReset} className="space-y-6">
+                    {resetError && (
+                      <Alert className="border-red-200 bg-red-50 animate-shake">
+                        <AlertCircle className="h-4 w-4 text-red-600" />
+                        <AlertDescription className="text-red-700">
+                          {resetError}
+                        </AlertDescription>
+                      </Alert>
                     )}
-                  </div>
-                  {validationErrors.email && (
-                    <p className="text-red-500 text-sm animate-fade-in">
-                      {validationErrors.email}
-                    </p>
-                  )}
-                </div>
 
-                {/* Password Field */}
-                <div className="space-y-2">
-                  <Label
-                    htmlFor="password"
-                    className="text-health-text font-medium"
-                  >
-                    Password
-                  </Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                    <Input
-                      id="password"
-                      type={showPassword ? "text" : "password"}
-                      value={formData.password}
-                      onChange={(e) =>
-                        handleInputChange("password", e.target.value)
-                      }
-                      placeholder="Enter your password"
-                      className={`pl-10 pr-10 h-12 transition-all duration-300 ${
-                        validationErrors.password
-                          ? "border-red-300 focus:ring-red-500"
-                          : formData.password && !validationErrors.password
-                            ? "border-green-300 focus:ring-green-500"
-                            : ""
-                      }`}
-                      disabled={isLoading}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-health-text transition-colors"
+                    <div className="space-y-2">
+                      <Label htmlFor="reset-email" className="text-health-text font-medium">
+                        Email Address
+                      </Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                        <Input
+                          id="reset-email"
+                          type="email"
+                          value={resetEmail}
+                          onChange={(e) => setResetEmail(e.target.value)}
+                          placeholder="your.email@example.com"
+                          className="pl-10 h-12"
+                        />
+                      </div>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      className="w-full h-12 text-white font-medium bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg"
                     >
-                      {showPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
+                      Send Reset Link
+                    </Button>
+
+                    <Button
+                      variant="link"
+                      className="w-full text-primary hover:text-secondary"
+                      onClick={() => setShowResetForm(false)}
+                    >
+                      Back to Login
+                    </Button>
+                  </form>
+                )}
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              {/* Login Form */}
+              <Card className="border-0 bg-white/90 backdrop-blur-sm shadow-2xl animate-slide-up">
+                <CardContent className="p-8">
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Registration Success Alert */}
+                    {showSuccessMessage && successMessage && (
+                      <Alert className="border-green-200 bg-green-50 animate-fade-in">
+                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        <AlertDescription className="text-green-700">
+                          {successMessage}
+                        </AlertDescription>
+                        <button
+                          onClick={() => setShowSuccessMessage(false)}
+                          className="absolute top-2 right-2 text-green-600 hover:text-green-800"
+                        >
+                          ×
+                        </button>
+                      </Alert>
+                    )}
+
+                    {/* Error Alert */}
+                    {error && (
+                      <Alert className="border-red-200 bg-red-50 animate-shake">
+                        <AlertCircle className="h-4 w-4 text-red-600" />
+                        <AlertDescription className="text-red-700">
+                          {error}
+                        </AlertDescription>
+                      </Alert>
+                    )}
+
+                    {/* Email Field */}
+                    <div className="space-y-2">
+                      <Label
+                        htmlFor="email"
+                        className="text-health-text font-medium"
+                      >
+                        Email Address
+                      </Label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                        <Input
+                          id="email"
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) =>
+                            handleInputChange("email", e.target.value)
+                          }
+                          placeholder="your.email@example.com"
+                          className={`pl-10 h-12 transition-all duration-300 ${
+                            validationErrors.email
+                              ? "border-red-300 focus:ring-red-500"
+                              : formData.email && !validationErrors.email
+                                ? "border-green-300 focus:ring-green-500"
+                                : ""
+                          }`}
+                          disabled={isLoading}
+                        />
+                        {formData.email && !validationErrors.email && (
+                          <CheckCircle2 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-green-500 w-4 h-4" />
+                        )}
+                      </div>
+                      {validationErrors.email && (
+                        <p className="text-red-500 text-sm animate-fade-in">
+                          {validationErrors.email}
+                        </p>
                       )}
-                    </button>
-                  </div>
-                  {validationErrors.password && (
-                    <p className="text-red-500 text-sm animate-fade-in">
-                      {validationErrors.password}
-                    </p>
-                  )}
-                </div>
+                    </div>
 
-                {/* Remember Me & Forgot Password */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <input
-                      type="checkbox"
-                      id="remember"
-                      aria-label="Remember me"
-                      className="rounded border-gray-300 text-primary focus:ring-primary"
-                    />
-                    <Label
-                      htmlFor="remember"
-                      className="text-sm text-muted-foreground"
+                    {/* Password Field */}
+                    <div className="space-y-2">
+                      <Label
+                        htmlFor="password"
+                        className="text-health-text font-medium"
+                      >
+                        Password
+                      </Label>
+                      <div className="relative">
+                        <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+                        <Input
+                          id="password"
+                          type={showPassword ? "text" : "password"}
+                          value={formData.password}
+                          onChange={(e) =>
+                            handleInputChange("password", e.target.value)
+                          }
+                          placeholder="Enter your password"
+                          className={`pl-10 pr-10 h-12 transition-all duration-300 ${
+                            validationErrors.password
+                              ? "border-red-300 focus:ring-red-500"
+                              : formData.password && !validationErrors.password
+                                ? "border-green-300 focus:ring-green-500"
+                                : ""
+                          }`}
+                          disabled={isLoading}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-health-text transition-colors"
+                        >
+                          {showPassword ? (
+                            <EyeOff className="w-4 h-4" />
+                          ) : (
+                            <Eye className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
+                      {validationErrors.password && (
+                        <p className="text-red-500 text-sm animate-fade-in">
+                          {validationErrors.password}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Remember Me & Forgot Password */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="remember"
+                          aria-label="Remember me"
+                          className="rounded border-gray-300 text-primary focus:ring-primary"
+                        />
+                        <Label
+                          htmlFor="remember"
+                          className="text-sm text-muted-foreground"
+                        >
+                          Remember me
+                        </Label>
+                      </div>
+                      <Button 
+                        variant="link" 
+                        className="text-sm text-primary hover:text-secondary p-0"
+                        onClick={() => setShowResetForm(true)}
+                      >
+                        Forgot password?
+                      </Button>
+                    </div>
+
+                    {/* Submit Button */}
+                    <Button
+                      type="submit"
+                      className={`w-full h-12 text-white font-medium transition-all duration-300 transform ${
+                        isFormValid && !isLoading
+                          ? "bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg hover:shadow-xl hover:scale-105"
+                          : "bg-gray-300 cursor-not-allowed"
+                      }`}
+                      disabled={!isFormValid || isLoading}
                     >
-                      Remember me
-                    </Label>
-                  </div>
-                  <Button variant="link" className="text-sm text-primary hover:text-secondary p-0">
-                    Forgot password?
-                  </Button>
-                </div>
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Signing in...
+                        </>
+                      ) : (
+                        <>
+                          <Zap className="w-4 h-4 mr-2" />
+                          Sign In to HealthConnect+
+                        </>
+                      )}
+                    </Button>
 
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  className={`w-full h-12 text-white font-medium transition-all duration-300 transform ${
-                    isFormValid && !isLoading
-                      ? "bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg hover:shadow-xl hover:scale-105"
-                      : "bg-gray-300 cursor-not-allowed"
-                  }`}
-                  disabled={!isFormValid || isLoading}
-                >
-                  {isLoading ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Signing in...
-                    </>
-                  ) : (
-                    <>
-                      <Zap className="w-4 h-4 mr-2" />
-                      Sign In to HealthConnect+
-                    </>
-                  )}
-                </Button>
+                    {/* Or divider */}
+                    <div className="relative py-2 text-center">
+                      <span className="px-2 text-xs text-muted-foreground bg-white/90 relative z-10">
+                        or
+                      </span>
+                      <div className="absolute left-0 right-0 top-1/2 h-px bg-gray-200" />
+                    </div>
 
-                {/* Or divider */}
-                <div className="relative py-2 text-center">
-                  <span className="px-2 text-xs text-muted-foreground bg-white/90 relative z-10">
-                    or
-                  </span>
-                  <div className="absolute left-0 right-0 top-1/2 h-px bg-gray-200" />
-                </div>
+                    {/* Google Sign-In */}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full h-12"
+                      onClick={handleGoogleLogin}
+                      disabled={isLoading}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-5 h-5 mr-2">
+                        <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.4 32.6 29 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+                        <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.2 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34.6 6.1 29.6 4 24 4 16.1 4 9.2 8.5 6.3 14.7z"/>
+                        <path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.6l-6.5-5.3C29.4 34.3 26.8 35 24 35c-5 0-9.3-3.2-10.8-7.6l-6.7 5.2C9.3 39.5 16.1 44 24 44z"/>
+                        <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3.1 5.2-5.7 6.8l.1.1 6.5 5.3c-.5.5 7.8-5.7 7.8-16.2 0-1.3-.1-2.7-.4-3.9z"/>
+                      </svg>
+                      Continue with Google
+                    </Button>
 
-                {/* Google Sign-In */}
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full h-12"
-                  onClick={handleGoogle}
-                  disabled={isLoading}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-5 h-5 mr-2">
-                    <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.4 32.6 29 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
-                    <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16.2 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34.6 6.1 29.6 4 24 4 16.1 4 9.2 8.5 6.3 14.7z"/>
-                    <path fill="#4CAF50" d="M24 44c5.4 0 10.3-2.1 14-5.6l-6.5-5.3C29.4 34.3 26.8 35 24 35c-5 0-9.3-3.2-10.8-7.6l-6.7 5.2C9.3 39.5 16.1 44 24 44z"/>
-                    <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1 2.9-3.1 5.2-5.7 6.8l.1.1 6.5 5.3c-.5.5 7.8-5.7 7.8-16.2 0-1.3-.1-2.7-.4-3.9z"/>
-                  </svg>
-                  Continue with Google
-                </Button>
+                    {/* Features Preview */}
+                    <div className="pt-6 border-t">
+                      <p className="text-center text-sm text-muted-foreground mb-4">
+                        Once you sign in, you'll have access to:
+                      </p>
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-3 h-3 text-green-500" />
+                          <span>Find Healthcare</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-3 h-3 text-green-500" />
+                          <span>Book Appointments</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-3 h-3 text-green-500" />
+                          <span>AI Health Assistant</span>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                          <CheckCircle2 className="w-3 h-3 text-green-500" />
+                          <span>Video Consultations</span>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
 
-                {/* Features Preview */}
-                <div className="pt-6 border-t">
-                  <p className="text-center text-sm text-muted-foreground mb-4">
-                    Once you sign in, you'll have access to:
+              {/* Sign Up Link */}
+              <Card className="mt-6 border-0 bg-white/60 backdrop-blur-sm shadow-lg">
+                <CardContent className="p-6 text-center">
+                  <p className="text-muted-foreground">
+                    Don't have an account?{" "}
+                    <Link
+                      to="/register"
+                      className="text-primary hover:text-secondary font-medium transition-colors"
+                    >
+                      Create one now
+                    </Link>
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-3 h-3 text-green-500" />
-                      <span>Find Healthcare</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-3 h-3 text-green-500" />
-                      <span>Book Appointments</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-3 h-3 text-green-500" />
-                      <span>AI Health Assistant</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle2 className="w-3 h-3 text-green-500" />
-                      <span>Video Consultations</span>
-                    </div>
-                  </div>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-
-          {/* Sign Up Link */}
-          <Card className="mt-6 border-0 bg-white/60 backdrop-blur-sm shadow-lg">
-            <CardContent className="p-6 text-center">
-              <p className="text-muted-foreground">
-                Don't have an account?{" "}
-                <Link
-                  to="/register"
-                  className="text-primary hover:text-secondary font-medium transition-colors"
-                >
-                  Create one now
-                </Link>
-              </p>
-              <Badge className="mt-2 bg-green-100 text-green-700 hover:bg-green-200">
-                ✨ It's free and takes less than 2 minutes
-              </Badge>
-            </CardContent>
-          </Card>
+                  <Badge className="mt-2 bg-green-100 text-green-700 hover:bg-green-200">
+                    ✨ It's free and takes less than 2 minutes
+                  </Badge>
+                </CardContent>
+              </Card>
+            </>
+          )}
         </div>
       </div>
     </div>
