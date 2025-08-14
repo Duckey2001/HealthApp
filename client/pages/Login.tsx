@@ -21,13 +21,19 @@ import {
   Zap,
   Shield,
 } from "lucide-react";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { toast } from "@/components/ui/use-toast";
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, loginWithGoogle, error, isLoading, clearError } = useAuth();
+  const { 
+    login, 
+    loginWithGoogle, 
+    resetPassword,
+    error, 
+    isLoading, 
+    clearError 
+  } = useAuth();
 
   // Handle registration success state
   const registrationSuccess = location.state?.registrationSuccess;
@@ -48,6 +54,8 @@ export default function Login() {
   const [resetEmail, setResetEmail] = useState("");
   const [showResetForm, setShowResetForm] = useState(false);
   const [resetError, setResetError] = useState("");
+  const [needsVerification, setNeedsVerification] = useState(false);
+  const [verificationEmail, setVerificationEmail] = useState("");
 
   useEffect(() => {
     clearError();
@@ -78,8 +86,8 @@ export default function Login() {
 
     if (!isFormValid) return;
 
-    const success = await login(formData.email, formData.password);
-    if (success) {
+    const result = await login(formData.email, formData.password);
+    if (result.success) {
       // Check user role and redirect accordingly
       const userData = JSON.parse(
         localStorage.getItem("healthconnect_user") || "{}",
@@ -89,6 +97,20 @@ export default function Login() {
       } else {
         navigate("/app");
       }
+    } else if (result.message.includes("verify your email")) {
+      setNeedsVerification(true);
+      setVerificationEmail(formData.email);
+      toast({
+        title: "Verification Required",
+        description: result.message,
+        variant: "default",
+      });
+    } else {
+      toast({
+        title: "Login Failed",
+        description: result.message,
+        variant: "destructive",
+      });
     }
   };
 
@@ -103,6 +125,12 @@ export default function Login() {
       } else {
         navigate("/app");
       }
+    } else {
+      toast({
+        title: "Google Login Failed",
+        description: error || "Failed to login with Google",
+        variant: "destructive",
+      });
     }
   };
 
@@ -120,12 +148,21 @@ export default function Login() {
       return;
     }
 
-    try {
-      await sendPasswordResetEmail(auth, resetEmail);
+    const result = await resetPassword(resetEmail);
+    if (result.success) {
       setResetEmailSent(true);
-    } catch (err) {
-      setResetError("Failed to send reset email. Please try again.");
-      console.error("Password reset error:", err);
+      toast({
+        title: "Email Sent",
+        description: result.message,
+        variant: "default",
+      });
+    } else {
+      setResetError(result.message);
+      toast({
+        title: "Password Reset Failed",
+        description: result.message,
+        variant: "destructive",
+      });
     }
   };
 
@@ -209,6 +246,7 @@ export default function Login() {
                         className="flex-1"
                         onClick={() => {
                           setResetEmailSent(false);
+                          handlePasswordReset(e as any);
                         }}
                       >
                         Resend Email
@@ -246,8 +284,13 @@ export default function Login() {
                     <Button
                       type="submit"
                       className="w-full h-12 text-white font-medium bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-primary shadow-lg"
+                      disabled={isLoading}
                     >
-                      Send Reset Link
+                      {isLoading ? (
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      ) : (
+                        "Send Reset Link"
+                      )}
                     </Button>
 
                     <Button
@@ -280,6 +323,41 @@ export default function Login() {
                         >
                           ×
                         </button>
+                      </Alert>
+                    )}
+
+                    {/* Email Verification Required Alert */}
+                    {needsVerification && (
+                      <Alert className="border-blue-200 bg-blue-50 animate-fade-in">
+                        <AlertCircle className="h-4 w-4 text-blue-600" />
+                        <AlertDescription>
+                          Please verify your email first. We've sent a new verification email to {verificationEmail}.
+                          <Button 
+                            variant="link" 
+                            className="ml-2 p-0 h-auto text-blue-600"
+                            onClick={async () => {
+                              try {
+                                const { sendVerificationEmail } = useAuth();
+                                const result = await sendVerificationEmail();
+                                if (result.success) {
+                                  toast({
+                                    title: "Email Sent",
+                                    description: result.message,
+                                    variant: "default",
+                                  });
+                                }
+                              } catch (error) {
+                                toast({
+                                  title: "Error",
+                                  description: "Failed to resend verification email",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
+                            Resend Email
+                          </Button>
+                        </AlertDescription>
                       </Alert>
                     )}
 
