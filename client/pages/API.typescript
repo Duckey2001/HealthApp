@@ -1,0 +1,128 @@
+// src/services/api.ts
+import { v4 as uuidv4 } from 'uuid';
+
+// Mock database
+let appointments = [
+  {
+    id: uuidv4(),
+    patientId: 'pat-001',
+    serviceId: 'serv-001',
+    date: '2023-12-15',
+    time: '09:00',
+    duration: 30,
+    status: 'confirmed',
+    notes: 'Regular checkup',
+  },
+];
+
+let patients = [
+  {
+    id: 'pat-001',
+    name: 'John Doe',
+    email: 'john@example.com',
+    phone: '+1234567890',
+    dob: '1985-05-15',
+    gender: 'male',
+    address: '123 Main St',
+    medicalHistory: ['Hypertension', 'Type 2 Diabetes'],
+  },
+];
+
+let services = [
+  {
+    id: 'serv-001',
+    name: 'General Consultation',
+    duration: 30,
+    price: 100,
+    description: 'Standard doctor consultation',
+    active: true,
+  },
+];
+
+let schedule = {
+  workingHours: {
+    monday: { start: '09:00', end: '17:00' },
+    tuesday: { start: '09:00', end: '17:00' },
+    wednesday: { start: '09:00', end: '17:00' },
+    thursday: { start: '09:00', end: '17:00' },
+    friday: { start: '09:00', end: '17:00' },
+    saturday: { start: '10:00', end: '14:00' },
+    sunday: { start: '', end: '' },
+  },
+  breaks: [
+    { day: 'monday', start: '12:00', end: '13:00' },
+  ],
+};
+
+// API methods
+export const api = {
+  // Appointments
+  getAppointments: () => Promise.resolve(appointments),
+  createAppointment: (data) => {
+    const newAppt = { id: uuidv4(), ...data };
+    appointments.push(newAppt);
+    return Promise.resolve(newAppt);
+  },
+  updateAppointment: (id, data) => {
+    appointments = appointments.map(a => a.id === id ? { ...a, ...data } : a);
+    return Promise.resolve(appointments.find(a => a.id === id));
+  },
+  deleteAppointment: (id) => {
+    appointments = appointments.filter(a => a.id !== id);
+    return Promise.resolve();
+  },
+
+  // Patients
+  getPatients: () => Promise.resolve(patients),
+  getPatient: (id) => Promise.resolve(patients.find(p => p.id === id)),
+  createPatient: (data) => {
+    const newPatient = { id: `pat-${uuidv4().substring(0, 8)}`, ...data };
+    patients.push(newPatient);
+    return Promise.resolve(newPatient);
+  },
+  updatePatient: (id, data) => {
+    patients = patients.map(p => p.id === id ? { ...p, ...data } : p);
+    return Promise.resolve(patients.find(p => p.id === id));
+  },
+
+  // Services
+  getServices: () => Promise.resolve(services),
+  createService: (data) => {
+    const newService = { id: `serv-${uuidv4().substring(0, 8)}`, ...data };
+    services.push(newService);
+    return Promise.resolve(newService);
+  },
+  updateService: (id, data) => {
+    services = services.map(s => s.id === id ? { ...s, ...data } : s);
+    return Promise.resolve(services.find(s => s.id === id));
+  },
+  deleteService: (id) => {
+    services = services.filter(s => s.id !== id);
+    return Promise.resolve();
+  },
+
+  // Schedule
+  getSchedule: () => Promise.resolve(schedule),
+  updateSchedule: (data) => {
+    schedule = { ...schedule, ...data };
+    return Promise.resolve(schedule);
+  },
+
+  // Analytics
+  getAnalytics: () => Promise.resolve({
+    appointments: {
+      total: 124,
+      completed: 98,
+      cancelled: 12,
+      upcoming: 14,
+    },
+    revenue: {
+      monthly: 12500,
+      yearly: 148000,
+    },
+    patients: {
+      new: 24,
+      returning: 86,
+    },
+  }),
+};
