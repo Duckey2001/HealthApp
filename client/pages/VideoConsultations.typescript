@@ -1,0 +1,184 @@
+// src/components/provider/VideoConsultations.tsx
+import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { Video, Phone, PhoneOff, MessageSquare, User, Calendar, Clock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+
+export default function VideoConsultations() {
+  const [isCallActive, setIsCallActive] = useState(false);
+  const [callDuration, setCallDuration] = useState(0);
+  const location = useLocation();
+  const navigate = useNavigate();
+  
+  // Get appointment ID from URL query params
+  const queryParams = new URLSearchParams(location.search);
+  const appointmentId = queryParams.get('appointment');
+
+  useEffect(() => {
+    let interval;
+    if (isCallActive) {
+      interval = setInterval(() => {
+        setCallDuration(prev => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isCallActive]);
+
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  };
+
+  const handleStartCall = () => {
+    setIsCallActive(true);
+    setCallDuration(0);
+  };
+
+  const handleEndCall = () => {
+    setIsCallActive(false);
+    // Here you would typically update the appointment status
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">Video Consultations</h2>
+        <Button onClick={() => navigate('/provider/appointments')}>
+          Schedule New Session
+        </Button>
+      </div>
+
+      {appointmentId ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              {isCallActive ? 'Ongoing Consultation' : 'Consultation Ready'}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col lg:flex-row gap-8">
+              <div className="flex-1">
+                {isCallActive ? (
+                  <div className="bg-black rounded-lg aspect-video flex items-center justify-center">
+                    <div className="text-center text-white">
+                      <div className="text-2xl mb-2">Live Video</div>
+                      <div className="text-lg">{formatTime(callDuration)}</div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-gray-100 rounded-lg aspect-video flex items-center justify-center">
+                    <div className="text-center">
+                      <Video className="h-12 w-12 mx-auto text-gray-400 mb-2" />
+                      <div className="text-xl">Consultation Ready</div>
+                      <div className="text-sm text-muted-foreground">
+                        Waiting for patient to join
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex justify-center mt-4 space-x-4">
+                  {isCallActive ? (
+                    <Button
+                      variant="destructive"
+                      size="lg"
+                      onClick={handleEndCall}
+                    >
+                      <PhoneOff className="h-5 w-5 mr-2" />
+                      End Call
+                    </Button>
+                  ) : (
+                    <Button
+                      size="lg"
+                      onClick={handleStartCall}
+                    >
+                      <Phone className="h-5 w-5 mr-2" />
+                      Start Call
+                    </Button>
+                  )}
+                  <Button variant="outline" size="lg">
+                    <MessageSquare className="h-5 w-5 mr-2" />
+                    Chat
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:w-80 space-y-4">
+                <div className="space-y-2">
+                  <h3 className="font-medium flex items-center">
+                    <User className="h-4 w-4 mr-2" />
+                    Patient Information
+                  </h3>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <div className="font-medium">John Doe</div>
+                    <div className="text-sm text-muted-foreground">
+                      Age: 38
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Conditions: Hypertension, Diabetes
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-medium flex items-center">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Appointment Details
+                  </h3>
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <div className="font-medium">General Consultation</div>
+                    <div className="text-sm text-muted-foreground flex items-center">
+                      <Clock className="h-3 w-3 mr-1" />
+                      30 minutes
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      Notes: Regular checkup
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-medium">Tools</h3>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button variant="outline" size="sm">
+                      Prescription
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      Notes
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      Records
+                    </Button>
+                    <Button variant="outline" size="sm">
+                      Referral
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card>
+          <CardHeader>
+            <CardTitle>No Active Session</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center py-8">
+              <Video className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+              <h3 className="text-lg font-medium">No consultation scheduled</h3>
+              <p className="text-muted-foreground mt-2">
+                Select an appointment to start a video consultation
+              </p>
+              <Button className="mt-4" onClick={() => navigate('/provider/appointments')}>
+                View Appointments
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
